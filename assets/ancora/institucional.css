@@ -13,7 +13,7 @@
   /* o verde profundo: a mesma marca, mais escura. É o único momento forte de cor do site: o palco da conversa na abertura */
   --profundo: #062F2A; --sobre: #F1F6F5; --sobre-2: #B4CBC6;
   /* os planos claros: o fundo de seção, a fala da assistente em cima do branco e a fala do paciente */
-  --neblina: #F3F6F5; --fala: #EDF2F1; --fala-paciente: #CFE6DF; --risco-claro: rgba(21, 25, 28, .14); --janela-ponto: #C9D3D1;
+  --neblina: #F3F6F5; --fala: #EDF2F1; --fala-paciente: #CFE6DF; --risco-claro: rgba(21, 25, 28, .14);
   /* a sombra da janela do produto: só na tela do painel e na conversa, nunca em cartão de texto */
   --sombra-produto: 0 0 0 1px rgba(6, 47, 42, .09), 0 1px 3px rgba(6, 47, 42, .06), 0 24px 48px -20px rgba(6, 47, 42, .28);
 }
@@ -74,10 +74,8 @@ div.menu-m.aberto { display: block; position: absolute; left: 0; right: 0; top: 
 /* a versão do documento, na Política e no /termos/, logo abaixo do topo e perto do cartão (o -24 px desconta o respiro dele) */
 .doc-versao { box-sizing: border-box; max-width: 56rem; margin: 0 auto -24px; padding: 24px 20px 0; font-size: var(--t-2); line-height: var(--l-2); color: var(--texto-2); }
 
-/* ---------------------------------------------------------------- a janela do produto: a tela do painel com a barra do navegador */
+/* ---------------------------------------------------------------- a janela do produto: a tela do painel */
 .janela { margin: 0; border-radius: var(--r-cartao); overflow: hidden; background: var(--superficie); box-shadow: var(--sombra-produto); position: relative; }
-.janela-barra { display: flex; align-items: center; justify-content: center; height: 34px; background: var(--neblina); border-bottom: 1px solid var(--borda); font-size: var(--t-peq); line-height: var(--l-peq); color: var(--texto-2); position: relative; }
-.janela-barra::before { content: ""; position: absolute; left: 16px; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: var(--janela-ponto); box-shadow: 16px 0 var(--janela-ponto), 32px 0 var(--janela-ponto); }
 .janela img { display: block; width: 100%; height: auto; }
 
 /* ---------------------------------------------------------------- o rodapé: branco, por assunto, com a empresa e o CNPJ

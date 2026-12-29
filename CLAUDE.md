@@ -29,7 +29,7 @@ o lugar natural, quantos toques), o encaixe (árvore, molde, nomes do dicionári
 **Primeiro o fluxo, depois o design; o PR mostra a árvore e os toques** (seção "Fluxo e design" do modelo de PR). As
 regras de fluxo, disposição e design (uma ação principal por tela, até 3 ações rápidas, nunca o `confirm()` do
 navegador, celular 390 e iPad 820 e 1024 px sem rolar para o lado, contraste de 4,5:1, nada abaixo de 12 px, alvos de
-44 px, nunca pizza, animação até 300 ms, 150 a 250 ms no painel) estão na seção "As regras" de lá.
+44 px, nunca pizza, animação até 250 ms) estão na seção "As regras" de lá.
 
 - Site: não usa os moldes do painel; segue a ordem de página de venda (promessa, prova, como funciona, preço, perguntas,
   chamada final), com uma chamada só por página.

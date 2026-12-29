@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-T4mMg4S4XT6jxb7APqsRPVr5YxVwXDcG8Ig5B6cBv6g=' 'self' https://*.googletagmanager.com; style-src 'sha256-6scz7CwDdhHhb2wx4/GkzZjfMw8wpJF8YIXRmh5cnmk=' 'self'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-T4mMg4S4XT6jxb7APqsRPVr5YxVwXDcG8Ig5B6cBv6g=' 'self' https://*.googletagmanager.com; style-src 'sha256-npp/cfX5IQ/5gBPYHIti7v12NsAD7TFKAlBNYIlWbKA=' 'self'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="only light">
     <meta name="theme-color" content="#FFFFFF">
@@ -51,7 +51,7 @@
   --wrap: 1240px; --header-h: 60px;
   --t-abertura: clamp(27px, 8.2vw, 36px); --t-secao: clamp(26px, 7.4vw, 32px); --t-resultado: clamp(52px, 16vw, 72px); --t-preco: 40px;
   --profundo: #062F2A; --sobre: #F1F6F5; --sobre-2: #B4CBC6;
-  --neblina: #F3F6F5; --fala: #EDF2F1; --fala-paciente: #CFE6DF; --risco-claro: rgba(21, 25, 28, .14); --janela-ponto: #C9D3D1;
+  --neblina: #F3F6F5; --fala: #EDF2F1; --fala-paciente: #CFE6DF; --risco-claro: rgba(21, 25, 28, .14);
   --sombra-produto: 0 0 0 1px rgba(6, 47, 42, .09), 0 1px 3px rgba(6, 47, 42, .06), 0 24px 48px -20px rgba(6, 47, 42, .28);
 }
 @media (min-width: 700px) { :root { --header-h: 68px; --t-abertura: 48px; --t-secao: 36px; --t-resultado: 88px; --t-preco: 44px; } }
@@ -100,8 +100,6 @@ div.menu-m.aberto { display: block; position: absolute; left: 0; right: 0; top: 
 @media (max-width: 359px) { .topo .topo-cta, #topo.mostrar-cta .topo-cta { display: none; } }   
 .doc-versao { box-sizing: border-box; max-width: 56rem; margin: 0 auto -24px; padding: 24px 20px 0; font-size: var(--t-2); line-height: var(--l-2); color: var(--texto-2); }
 .janela { margin: 0; border-radius: var(--r-cartao); overflow: hidden; background: var(--superficie); box-shadow: var(--sombra-produto); position: relative; }
-.janela-barra { display: flex; align-items: center; justify-content: center; height: 34px; background: var(--neblina); border-bottom: 1px solid var(--borda); font-size: var(--t-peq); line-height: var(--l-peq); color: var(--texto-2); position: relative; }
-.janela-barra::before { content: ""; position: absolute; left: 16px; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: var(--janela-ponto); box-shadow: 16px 0 var(--janela-ponto), 32px 0 var(--janela-ponto); }
 .janela img { display: block; width: 100%; height: auto; }
 .rodape { background: var(--fundo); color: var(--texto-2); border-top: 1px solid var(--borda); padding: 48px 0 32px; font-size: var(--t-2); line-height: var(--l-2); }
 .rodape-grid { display: grid; gap: 32px 16px; grid-template-columns: 1fr max-content; }
