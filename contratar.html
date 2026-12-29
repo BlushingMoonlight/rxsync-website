@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KPCxqB0RiqyHpeRSrqpvD+/Zfx78/1jP6s/UVyVf17U=' 'self' https://*.googletagmanager.com; style-src 'sha256-5NFz5rnq8SCfyHVVls4FVqGweuZjhhB6bYLh90NSECQ=' 'self'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icones/rxsync-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/icones/rxsync-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icones/rxsync-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RXSync">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://rxsync.com.br/contratar.html">
+<meta property="og:title" content="Comece os 7 dias grátis — RXSync">
+<meta property="og:description" content="Crie a conta com o seu nome, o e-mail e o WhatsApp da clínica, sem cartão e sem plano para escolher agora: a assistente atende os pacientes da clínica no WhatsApp, 24 horas.">
+<meta property="og:image" content="https://rxsync.com.br/assets/og-rxsync.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RXSync: a assistente da clínica que responde e marca consultas no WhatsApp, 24 horas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Comece os 7 dias grátis — RXSync">
+<meta name="twitter:description" content="Crie a conta com o seu nome, o e-mail e o WhatsApp da clínica, sem cartão e sem plano para escolher agora: a assistente atende os pacientes da clínica no WhatsApp, 24 horas.">
+<meta name="twitter:image" content="https://rxsync.com.br/assets/og-rxsync.png">
+<meta name="robots" content="noindex, nofollow">
+<title>Comece os 7 dias grátis — RXSync</title>
+<link rel="stylesheet" href="/assets/fontes/fontes.css">
+<link rel="stylesheet" href="/assets/ancora/tokens.css">
+<!-- Criar a conta (rxsync-sistema DEC-285, o D1 e o D2 do cadastro progressivo): molde F, uma coisa por tela, os passos
+     Conta, Clínica e WhatsApp no alto. Cores, tamanhos e espaços só do assets/ancora/tokens.css. -->
+<style>
+  body { margin: 0; background: var(--superficie-2); line-height: var(--l-corpo); font-size: var(--t-corpo); }
+  .fundo-f { padding: var(--e-6) var(--e-5) var(--e-10); }
+  .cartao-f { box-sizing: border-box; max-width: 480px; margin: 0 auto; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-cartao); padding: var(--e-6) var(--e-5); }
+  .passos-f { display: flex; gap: var(--e-1); list-style: none; margin: 0 0 var(--e-5); padding: 0; }
+  .passos-f li { flex: 1; font-size: var(--t-peq); line-height: var(--l-peq); font-weight: 500; color: var(--texto-2); padding-top: var(--e-2); border-top: 3px solid var(--borda); }
+  .passos-f li.agora { border-top-color: var(--primaria); color: var(--primaria); font-weight: 600; }
+  .cartao-f h1 { font-size: var(--t-titulo); line-height: var(--l-titulo); margin: 0 0 var(--e-2); }
+  .sub { color: var(--texto-2); margin: 0 0 var(--e-5); }
+  .quebra { overflow-wrap: anywhere; }
+  .cf-campo { margin-bottom: var(--e-4); }
+  .cf-campo label { display: block; font-size: var(--t-2); line-height: var(--l-2); font-weight: 500; margin-bottom: 6px; }
+  .entrada { display: block; box-sizing: border-box; width: 100%; min-height: var(--alvo); padding: 10px var(--e-3); border: 1px solid var(--borda-campo); border-radius: var(--r-botao);
+    background: var(--superficie); color: var(--texto); font: inherit; -webkit-appearance: none; appearance: none; }
+  .entrada:focus { outline: 2px solid var(--primaria); outline-offset: 1px; }
+  .entrada.com-erro { border: 2px solid var(--perigo-texto); }
+  #reenviarEspera, .codigo { font-variant-numeric: tabular-nums; }
+  .codigo { letter-spacing: 6px; font-size: var(--t-bloco); text-align: center; }
+  .fone { display: flex; align-items: stretch; }
+  .fone .ddi { display: inline-flex; align-items: center; padding: 0 var(--e-3); border: 1px solid var(--borda-campo); border-right: 0; border-radius: var(--r-botao) 0 0 var(--r-botao); background: var(--superficie-2); color: var(--texto-2); }
+  .fone .entrada { border-radius: 0 var(--r-botao) var(--r-botao) 0; }
+  .dica { font-size: var(--t-2); line-height: var(--l-2); color: var(--texto-2); margin: 6px 0 0; }
+  .erro-txt { font-size: var(--t-2); line-height: var(--l-2); color: var(--perigo-texto); margin: 6px 0 0; }
+  .marcar { display: flex; align-items: flex-start; gap: var(--e-3); min-height: var(--alvo); padding: var(--e-2) 0; cursor: pointer; font-size: var(--t-2); line-height: var(--l-2); }
+  .marcar input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--primaria); }
+  .mudo { color: var(--texto-2); }
+  .aviso-erro { display: flex; gap: var(--e-2); align-items: flex-start; padding: var(--e-3); border-radius: var(--r-cartao); background: var(--perigo-fundo); color: var(--perigo-texto); margin: var(--e-3) 0; font-size: var(--t-2); line-height: var(--l-2); }
+  .aviso-erro svg { flex: none; width: 20px; height: 20px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--e-2); min-height: var(--alvo-principal); padding: 0 var(--e-5); border-radius: var(--r-botao); font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; box-sizing: border-box; }
+  .btn.pri { background: var(--primaria); color: var(--botao-texto); border: 1px solid var(--primaria); }
+  .btn.pri:disabled { opacity: .6; cursor: default; }
+  .btn.plena { width: 100%; margin-top: var(--e-3); }
+  .link { background: none; border: 0; padding: 0; color: var(--primaria); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font: inherit; min-height: var(--alvo); display: inline-flex; align-items: center; }
+  .pe-f { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--e-2); margin-top: var(--e-3); }
+  .legenda-f { font-size: var(--t-2); line-height: var(--l-2); color: var(--texto-2); margin: var(--e-4) 0 0; }
+  .pe-f .legenda-f { margin: 0; }
+  .pe-f .legenda-f:empty { display: none; }
+  .marcar + .erro-txt { margin: 0 0 var(--e-2) var(--e-8); }
+  .voltar { display: inline-flex; align-items: center; gap: var(--e-1); min-height: var(--alvo); padding: 0 var(--e-2) 0 0; border: 0; background: none; color: var(--primaria); font: inherit; font-weight: 500; cursor: pointer; margin-bottom: var(--e-1); }
+  .voltar svg { width: 16px; height: 16px; }
+  .isca { position: absolute; left: -9999px; opacity: 0; height: 0; overflow: hidden; }
+  .pe-pagina { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--e-4); text-align: center; padding: 0 var(--e-5) var(--e-8); }
+  .pe-pagina p { flex-basis: 100%; margin: 0; text-wrap: balance; font-size: var(--t-peq); line-height: var(--l-peq); color: var(--texto-2); }
+  .pe-pagina button { font-size: var(--t-peq); line-height: var(--l-peq); color: var(--texto-2); }
+  [hidden] { display: none !important; }
+  @media (min-width: 768px) { .fundo-f { padding-top: var(--e-10); } .cartao-f { padding: var(--e-8); } }
+</style>
+<link rel="stylesheet" href="/assets/ancora/site.css">
+</head>
+<body>
+
+<!-- Cabeçalho da contratação: o mesmo do onboarding e do conectar (estilo no assets/ancora/site.css; rxsync-sistema #225, item 20). -->
+<header class="topo-f">
+  <div class="topo-f-in">
+    <a href="/" class="topo-f-marca"><span class="topo-f-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>RXSync</a>
+    <a href="/painel/" id="jaTenho" class="topo-f-passo">Já tenho conta</a>
+  </div>
+</header>
+
+<main class="fundo-f">
+  <div class="cartao-f">
+    <ol class="passos-f" aria-label="Passos"><li class="agora" aria-current="step">Conta</li><li>Clínica</li><li>WhatsApp</li></ol>
+
+    <!-- D1. Criar a conta: o nome, o e-mail, o WhatsApp da clínica e o aceite único; sem plano, sem CPF ou CNPJ, sem senha. -->
+    <section id="d1">
+      <h1>Comece os 7 dias grátis</h1>
+      <p class="sub">Sem cartão e sem plano para escolher agora. São 3 passos: a conta, a clínica e o WhatsApp.</p>
+      <!-- rxsync-sistema DEC-299: o link de indicação (?indicacao=) só mostra esta linha e repassa o código; a página não consulta o código nem diz quem indicou (Q-IND-8). -->
+      <p class="sub" id="indicacaoLinha" hidden>Você chegou pela indicação de uma clínica cliente: 15% de desconto na primeira mensalidade, se continuar depois do teste.</p>
+      <form id="formConta" novalidate>
+        <div class="cf-campo"><label for="nome">Seu nome</label><input class="entrada" id="nome" type="text" autocomplete="name" maxlength="120"><p class="erro-txt" id="nomeErro" hidden></p></div>
+        <div class="cf-campo"><label for="email">E-mail</label><input class="entrada" id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="160">
+          <p class="erro-txt" id="emailErro" hidden></p><p class="dica">Um código chega aqui para confirmar. Não há senha para criar.</p></div>
+        <div class="cf-campo"><label for="whatsapp">WhatsApp da clínica</label>
+          <div class="fone"><span class="ddi" aria-hidden="true">+55</span><input class="entrada" id="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" aria-describedby="whatsappDica"></div>
+          <p class="erro-txt" id="whatsappErro" hidden></p><p class="dica" id="whatsappDica">O número em que os pacientes falam com a clínica. É nele que a assistente vai atender.</p></div>
+        <label class="marcar"><input type="checkbox" id="aceite"><span>Li e aceito os <a href="/termos/" target="_blank" rel="noopener">Termos de Uso</a> (com o Acordo de Tratamento de Dados) e a <a href="/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
+        <p class="erro-txt" id="aceiteErro" hidden></p>
+        <label class="marcar"><input type="checkbox" id="aceiteWhatsapp"><span>Aceito que a RXSync fale comigo pelo WhatsApp, inclusive pela assistente virtual dela. <span class="mudo">(opcional)</span></span></label>
+        <div class="isca" aria-hidden="true"><label for="empresa_site">Não preencher</label><input id="empresa_site" tabindex="-1" autocomplete="off"></div>
+        <div id="msgConta" role="alert"></div>
+        <button class="btn pri plena" type="submit" id="btnCriar">Criar a conta</button>
+        <p class="legenda-f">Se parar no meio depois de criar a conta, é só entrar no painel com um código no e-mail: você continua de onde parou.</p>
+      </form>
+    </section>
+
+    <!-- D1. O WhatsApp já fez o teste: entrar na conta, sem segundo teste. -->
+    <section id="dJa" hidden>
+      <h1>Este número já tem uma conta</h1>
+      <p class="sub">Não deu para começar um teste novo com este WhatsApp. Se você já tem conta, entre por ela para continuar; senão, fale com a gente.</p>
+      <a class="btn pri plena" href="/painel/" id="btnEntrarConta">Entrar na conta</a>
+      <div class="pe-f"><button class="link" type="button" id="btnOutroNumero">‹ Usar outro número</button><a class="link" href="mailto:contato@rxsync.com.br">Falar com a RXSync</a></div>
+    </section>
+
+    <!-- D2. O código no e-mail: um campo só, colar funciona, reenviar com espera. -->
+    <section id="d2" hidden>
+      <button class="voltar" type="button" id="btnVoltarD1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Voltar</button>
+      <h1>Confira o seu e-mail</h1>
+      <p class="sub">Mandamos um código de 6 dígitos para <strong class="quebra" id="emailMostrado"></strong>. Ele vale por 15 minutos.</p>
+      <form id="formCodigo" novalidate>
+        <div class="cf-campo"><label for="codigo">Código do e-mail</label><input class="entrada codigo" id="codigo" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7"></div>
+        <div id="msgCodigo" role="alert"></div>
+        <button class="btn pri plena" type="submit" id="btnConfirmar">Confirmar</button>
+        <div class="pe-f"><span class="legenda-f" id="reenviarEspera" aria-live="polite"></span><button class="link" type="button" id="btnReenviar" hidden>Mandar outro código</button><button class="link" type="button" id="btnCorrigir">Corrigir o e-mail</button></div>
+      </form>
+    </section>
+
+    <!-- Conta criada: o painel abre já com a sessão, em "Sobre a clínica". -->
+    <section id="dPronto" hidden>
+      <h1>Conta criada</h1>
+      <p class="sub" role="status">Abrindo o painel para o próximo passo: sobre a clínica.</p>
+      <a class="btn pri plena" href="/painel/">Abrir o painel</a>
+    </section>
+  </div>
+</main>
+
+<footer class="pe-pagina">
+  <p>RXSync Tecnologia e Automação em Saúde · CNPJ&nbsp;52.970.673/0001-78</p>
+  <button type="button" class="link" data-chat-menu>Falar no chat</button>
+  <button type="button" class="link" data-cookies>Preferências de cookies</button>
+</footer>
+
+<!-- Google Analytics só depois de "Aceitar" e chat só no toque (rxsync-sistema DEC-112). O chat abre numa aba nova, na
+     página inicial: a regra de segurança desta página não deixa os estilos que o chat põe na página. -->
+<script src="/assets/consentimento.js" data-chat-fora></script>
+
+<script>
+// Criar a conta (rxsync-sistema DEC-280 e DEC-285): o workflow 20, ações conta_pedir e conta_confirmar. O servidor confere
+// tudo de novo; a página só ajuda a pessoa a acertar antes. Tudo o que vem do servidor entra como texto.
+const WEBHOOK = 'https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io/webhook/cadastro';
+const ORIGEM_CHAVE = 'rxsync-site-2026';
+const VERSAO_TERMOS = '2026-12-v19';
+const VERSAO_POLITICA = '2026-12-v44';
+const $ = id => document.getElementById(id);
+// rxsync-sistema DEC-299: o código de indicação do link (6 letras e números, sem 0, O, 1 e I); o servidor confere.
+const INDICACAO = (s => /^[A-HJ-NP-Z2-9]{6}$/.test(s) ? s : '')(String(new URLSearchParams(location.search).get('indicacao') || '').toUpperCase().replace(/[^A-Z0-9]/g, ''));
+// A linha dos 15% só aparece com o programa ligado (ligado junto com a indicacao_ligada do banco: rxsync-sistema DEC-427, sql/236).
+const INDICACAO_LIGADA = true;
+if (INDICACAO && INDICACAO_LIGADA) $('indicacaoLinha').hidden = false;
+const dig = v => String(v || '').replace(/\D/g, '');
+const ESTADO = { email: '', timer: null, inicio: Date.now(), checkout: false };
+
+function ev(nome, extra) { if (typeof gtag === 'function') gtag('event', nome, extra || {}); }
+function mostrar(id) {
+  ['d1', 'dJa', 'd2', 'dPronto'].forEach(s => { $(s).hidden = s !== id; });
+  window.scrollTo(0, 0);
+  const alvo = $(id).querySelector('input:not([type=checkbox]), h1'); if (alvo && alvo.tagName === 'INPUT') try { alvo.focus(); } catch (e) {}
+}
+// Um aviso só, acima do botão, com ícone e palavra (P12).
+function avisar(box, texto) {
+  box.replaceChildren();
+  if (!texto) return;
+  const p = document.createElement('p'); p.className = 'aviso-erro';
+  const ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg'), c = document.createElementNS(ns, 'path');
+  s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('fill', 'none'); s.setAttribute('stroke', 'currentColor'); s.setAttribute('stroke-width', '1.75');
+  s.setAttribute('stroke-linecap', 'round'); s.setAttribute('aria-hidden', 'true'); c.setAttribute('d', 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M12 8v4M12 16h.01'); s.append(c);
+  const t = document.createElement('span'); t.textContent = texto; p.append(s, t); box.append(p);
+}
+function marcar(id, texto) {
+  const campo = $(id), e = $(id + 'Erro');
+  e.textContent = texto || ''; e.hidden = !texto;
+  if (campo.type !== 'checkbox') campo.classList.toggle('com-erro', !!texto);
+  if (texto) { campo.setAttribute('aria-invalid', 'true'); campo.setAttribute('aria-describedby', id + 'Erro' + (id === 'whatsapp' ? ' whatsappDica' : '')); }
+  else { campo.removeAttribute('aria-invalid'); if (id === 'whatsapp') campo.setAttribute('aria-describedby', 'whatsappDica'); else campo.removeAttribute('aria-describedby'); }
+}
+// O WhatsApp como a pessoa escreve: (41) 99999-0000.
+$('whatsapp').addEventListener('input', e => {
+  let d = dig(e.target.value); if ((d.length === 12 || d.length === 13) && d.slice(0, 2) === '55') d = d.slice(2); d = d.slice(0, 11);
+  e.target.value = d.length > 6 ? '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(-4) : d.length > 2 ? '(' + d.slice(0, 2) + ') ' + d.slice(2) : d;
+});
+async function chamar(acao, dados) {
+  const r = await fetch(WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-rxsync-origem': ORIGEM_CHAVE },
+    body: JSON.stringify({ acao, dados, _armadilha: $('empresa_site').value || '' }) });
+  const j = await r.json().catch(() => null);
+  if (!j) throw new Error('resposta');
+  return j;
+}
+const juntar = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1];
+
+// ---------------------------------------------------------------- D1
+async function pedirCodigo(reenvio) {
+  const nome = $('nome').value.trim(), email = $('email').value.trim(), tel = dig($('whatsapp').value);
+  const dados = { nome, email, whatsapp: tel, aceite: $('aceite').checked, versao_termos: VERSAO_TERMOS, versao_politica: VERSAO_POLITICA,
+    aceite_whatsapp: $('aceiteWhatsapp').checked, origem: location.origin + location.pathname, ...(window.rxOrigem ? window.rxOrigem() : {}),
+    ...(INDICACAO ? { indicacao: INDICACAO } : {}) };
+  return chamar('conta_pedir', dados);
+}
+$('formConta').addEventListener('submit', async e => {
+  e.preventDefault();
+  const falta = [];
+  const nome = $('nome').value.trim(), email = $('email').value.trim(), tel = dig($('whatsapp').value);
+  if (nome.length < 2) { falta.push('o seu nome'); marcar('nome', 'Escreva o seu nome.'); } else marcar('nome', '');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { falta.push('o e-mail'); marcar('email', email.includes('@') ? 'Falta o final do e-mail, como ".com.br".' : 'Escreva o e-mail, com o @, como nome@clinica.com.br.'); } else marcar('email', '');
+  if (!(tel.length === 10 || tel.length === 11) || tel[0] === '0') { falta.push('o WhatsApp'); marcar('whatsapp', 'O número tem o DDD e 8 ou 9 dígitos. Confira.'); } else marcar('whatsapp', '');
+  if (!$('aceite').checked) { falta.push('o aceite dos Termos'); marcar('aceite', 'Para criar a conta, marque que leu e aceita os Termos e a Política.'); } else marcar('aceite', '');
+  if (falta.length) {
+    avisar($('msgConta'), (falta.length === 1 ? 'Falta 1 coisa: ' : 'Faltam ' + falta.length + ' coisas: ') + juntar(falta) + '.');
+    const p = document.querySelector('#formConta [aria-invalid="true"]'); if (p) try { p.focus(); } catch (_) {}
+    return;
+  }
+  avisar($('msgConta'), '');
+  if (!ESTADO.checkout) { ESTADO.checkout = true; ev('begin_checkout', { currency: 'BRL' }); }
+  const b = $('btnCriar'); b.disabled = true; b.textContent = 'Mandando o código…';
+  try {
+    const r = await pedirCodigo(false);
+    if (r.whatsapp_repetido) { mostrar('dJa'); return; }
+    if (r.termos_mudaram) { avisar($('msgConta'), r.mensagem || 'Os Termos mudaram. Recarregue a página para ver a versão nova.'); return; }
+    if (!r.ok) {
+      if (['nome', 'email', 'whatsapp', 'aceite'].includes(r.campo)) marcar(r.campo, r.mensagem);
+      avisar($('msgConta'), r.mensagem || 'Não deu para mandar o código agora. Tente de novo em instantes.');
+      return;
+    }
+    ESTADO.email = email;
+    $('emailMostrado').textContent = r.email || email;
+    $('codigo').value = ''; avisar($('msgCodigo'), '');
+    esperarReenvio(r.reenviar_em || 60);
+    mostrar('d2');
+  } catch (_) {
+    avisar($('msgConta'), 'Sem conexão agora. Confira a internet e toque em Criar a conta de novo.');
+  } finally { b.disabled = false; b.textContent = 'Criar a conta'; }
+});
+$('btnOutroNumero').addEventListener('click', () => { mostrar('d1'); try { $('whatsapp').select(); } catch (_) {} });
+
+// ---------------------------------------------------------------- D2
+function esperarReenvio(s) {
+  clearInterval(ESTADO.timer);
+  const fim = Date.now() + s * 1000, txt = $('reenviarEspera'), b = $('btnReenviar');
+  const passo = () => {
+    const falta = Math.max(0, Math.ceil((fim - Date.now()) / 1000));
+    if (!falta) { clearInterval(ESTADO.timer); txt.textContent = 'Não chegou? Olhe o spam.'; b.hidden = false; return; }
+    b.hidden = true; txt.textContent = 'Não chegou? Olhe o spam. Reenviar em ' + Math.floor(falta / 60) + ':' + String(falta % 60).padStart(2, '0');
+  };
+  passo(); ESTADO.timer = setInterval(passo, 1000);
+}
+$('btnReenviar').addEventListener('click', async () => {
+  const b = $('btnReenviar'); b.disabled = true;
+  try {
+    const r = await pedirCodigo(true);
+    if (r.whatsapp_repetido) { mostrar('dJa'); return; }
+    avisar($('msgCodigo'), r.ok ? '' : (r.mensagem || 'Não deu para mandar outro código agora.'));
+    esperarReenvio(r.reenviar_em || 60);
+  } catch (_) { avisar($('msgCodigo'), 'Sem conexão agora. Confira a internet e tente de novo.'); }
+  finally { b.disabled = false; }
+});
+const voltarD1 = () => { clearInterval(ESTADO.timer); mostrar('d1'); };
+$('btnVoltarD1').addEventListener('click', voltarD1);
+$('btnCorrigir').addEventListener('click', () => { voltarD1(); try { $('email').select(); } catch (_) {} });
+$('formCodigo').addEventListener('submit', async e => {
+  e.preventDefault();
+  const cod = dig($('codigo').value), campo = $('codigo');
+  if (cod.length !== 6) { campo.classList.add('com-erro'); avisar($('msgCodigo'), 'O código tem 6 dígitos. Confira o e-mail e digite de novo.'); return; }
+  const b = $('btnConfirmar'); b.disabled = true; b.textContent = 'Conferindo…';
+  try {
+    const r = await chamar('conta_confirmar', { email: ESTADO.email, codigo: cod, lembrar: false });
+    if (r.ok && /^[0-9a-f]{64}$/.test(r.sessao || '')) {
+      // A sessão do painel (a mesma origem): só nesta aba, como na entrada do painel.
+      try { sessionStorage.setItem('painel_sessao', r.sessao); } catch (_) {}
+      try { if (/^[0-9a-f]{64}$/.test(r.lembranca || '')) localStorage.setItem('painel_lembranca', r.lembranca); } catch (_) {}
+      clearInterval(ESTADO.timer);
+      ev('sign_up', { method: 'codigo_email' });
+      mostrar('dPronto');
+      setTimeout(() => { location.href = '/painel/'; }, 600);
+      return;
+    }
+    if (r.ok) { mostrar('dPronto'); return; }   // conta criada sem a sessão: o "Abrir o painel" leva à entrada
+    if (r.whatsapp_repetido) { mostrar('dJa'); return; }
+    campo.classList.toggle('com-erro', r.campo === 'codigo');
+    if (r.recomecar) { $('btnReenviar').hidden = false; clearInterval(ESTADO.timer); $('reenviarEspera').textContent = ''; }
+    avisar($('msgCodigo'), r.mensagem || 'Este código não confere. Use o do último e-mail ou peça outro.');
+  } catch (_) {
+    avisar($('msgCodigo'), 'Sem conexão agora. Confira a internet e toque em Confirmar de novo.');
+  } finally { b.disabled = false; b.textContent = 'Confirmar'; }
+});
+$('codigo').addEventListener('input', e => { e.target.classList.remove('com-erro'); const d = dig(e.target.value).slice(0, 6); if (d.length === 6 && e.target.value !== d) e.target.value = d; });
+</script>
+</body>
+</html>

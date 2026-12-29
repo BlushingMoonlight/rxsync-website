@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-b17zWczQwqZc+MmNF2jDtA3NX7PaJoV6bhYIXsedTMg='; style-src 'sha256-HQcJPT8zyW3x/63iBcgoNIO0ML6mwIxGadBR1x1G7Zg=' 'self'; font-src 'self'; img-src 'self'; connect-src https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icones/rxsync-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/icones/rxsync-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icones/rxsync-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RXSync">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://rxsync.com.br/parar-de-receber.html">
+<meta property="og:title" content="Parar de receber os lembretes | RXSync">
+<meta property="og:description" content="Pare de receber os e-mails que lembram o cadastro na RXSync.">
+<meta property="og:image" content="https://rxsync.com.br/assets/og-rxsync.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RXSync: a assistente da clínica que responde e marca consultas no WhatsApp, 24 horas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Parar de receber os lembretes | RXSync">
+<meta name="twitter:description" content="Pare de receber os e-mails que lembram o cadastro na RXSync.">
+<meta name="twitter:image" content="https://rxsync.com.br/assets/og-rxsync.png">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Parar de receber os lembretes | RXSync</title>
+<link rel="stylesheet" href="/assets/ancora/tokens.css">
+<!-- O "não quero receber" dos e-mails da retomada do cadastro (rxsync-sistema DEC-303, workflow 47). Sem Google
+     Analytics, sem chat e sem script de fora. O link vem depois do "#" (não vai ao servidor do site) e sai do endereço
+     assim que a página abre; abrir não muda nada (um leitor de e-mail que abre o link sozinho não tira ninguém da lista);
+     o pedido só vale no botão. Nada fica guardado no navegador. -->
+<style>
+  body { margin: 0; background: var(--superficie-2); color: var(--texto); font-family: var(--fonte); font-size: var(--t-corpo); line-height: var(--l-corpo);
+    padding: env(safe-area-inset-top, 0) var(--e-5) env(safe-area-inset-bottom, 0); }
+  * { box-sizing: border-box; }
+  main { max-width: 480px; margin: var(--e-10) auto; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-cartao); padding: var(--e-8) var(--e-5); }
+  @media (min-width: 768px) { main { padding: var(--e-8); } }
+  .marca-ic { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r-botao); background: var(--primaria); color: var(--botao-texto); }
+  .marca { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: var(--ls-bloco); font-size: var(--t-bloco); line-height: var(--l-bloco); margin-bottom: var(--e-4); }
+  h1 { font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--ls-titulo); margin: 0 0 var(--e-3); text-wrap: balance; }
+  p, .caixa, dd { text-wrap: pretty; }
+  p { margin: 0 0 var(--e-3); color: var(--texto-2); }
+  .caixa { border-radius: var(--r-cartao); padding: var(--e-3) var(--e-4); margin: var(--e-4) 0; }
+  .aviso { background: var(--atencao-fundo); }
+  .erro { background: var(--perigo-fundo); color: var(--perigo-texto); }
+  .certo { background: var(--ok-fundo); color: var(--ok-texto); }
+  button { width: 100%; min-height: var(--alvo-principal); border-radius: var(--r-botao); border: 1px solid var(--primaria); background: var(--primaria); color: var(--botao-texto); font: inherit; font-weight: 600; cursor: pointer; margin-top: var(--e-2); }
+  button:disabled { opacity: .6; cursor: progress; }
+  button:focus-visible, a:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+  a { color: var(--primaria); font-weight: 600; }
+  .pe { font-size: var(--t-2); line-height: var(--l-2); color: var(--texto-2); margin-top: var(--e-6); border-top: 1px solid var(--borda); padding-top: var(--e-4); }
+  main > .pe { margin-bottom: 0; }
+</style>
+</head>
+<body>
+<main>
+  <div class="marca"><span class="marca-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>RXSync</div>
+  <h1 id="titulo">Parar de receber os lembretes</h1>
+  <div id="erro" class="caixa erro" role="alert" hidden></div>
+  <div id="pedido">
+    <p>São os e-mails que lembram o cadastro que ficou pela metade na RXSync. Se parar, este e-mail não recebe mais nenhum, nunca mais.</p>
+    <p>Os e-mails da conta (o código para entrar, a cobrança e os avisos do contrato) continuam, porque fazem parte do serviço.</p>
+    <button id="parar" type="button">Parar de receber</button>
+  </div>
+  <div id="feito" class="caixa certo" role="status" hidden></div>
+  <p class="pe">Mudou de ideia? É só continuar o cadastro em <a href="/contratar.html">rxsync.com.br/contratar.html</a>. Dúvidas: <a href="mailto:contato@rxsync.com.br">contato@rxsync.com.br</a>.</p>
+</main>
+<script>
+(function () {
+  "use strict";
+  var PARAR = "https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io/webhook/retomada/parar";
+  var el = function (id) { return document.getElementById(id); };
+  var link = (location.hash || "").slice(1).toLowerCase();
+  try { history.replaceState(null, "", location.pathname); } catch (e) {}   // o link sai do endereço (e do histórico)
+  function erro(t) { el("erro").textContent = t; el("erro").hidden = false; }
+  if (!/^[0-9a-f]{64}$/.test(link)) { el("pedido").hidden = true; erro("Este link não está completo. Abra de novo o link “Não quero receber” no fim do e-mail."); return; }
+  el("parar").addEventListener("click", function () {
+    var b = el("parar"); b.disabled = true; el("erro").hidden = true;
+    fetch(PARAR, { method: "POST", headers: { "Content-Type": "application/json", "x-rxsync-origem": "rxsync-site-2026" },
+      body: JSON.stringify({ t: link }), cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer" })
+      .then(function (r) { return r.json(); })
+      .catch(function () { return { ok: false, mensagem: "Sem conexão. Confira a internet e tente de novo." }; })
+      .then(function (r) {
+        // Recusado: a mensagem aparece e o botão continua, para tentar de novo (o link já saiu do endereço).
+        if (!r || !r.ok) { b.disabled = false; erro((r && r.mensagem) || "Não consegui agora. Tente de novo."); return; }
+        el("pedido").hidden = true; el("titulo").textContent = "Pronto";
+        el("feito").textContent = r.mensagem || "Pronto: você não vai mais receber estes lembretes.";
+        el("feito").hidden = false;
+      });
+  });
+})();
+</script>
+</body>
+</html>

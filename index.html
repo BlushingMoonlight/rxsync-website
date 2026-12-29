@@ -1,0 +1,2085 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-T4mMg4S4XT6jxb7APqsRPVr5YxVwXDcG8Ig5B6cBv6g=' 'self' https://*.googletagmanager.com; style-src 'sha256-6scz7CwDdhHhb2wx4/GkzZjfMw8wpJF8YIXRmh5cnmk=' 'self'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="only light">
+    <meta name="theme-color" content="#FFFFFF">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icones/rxsync-32.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/icones/rxsync-512.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icones/rxsync-180.png">
+
+    <!-- ===================== SEO BÁSICO ===================== -->
+    <title>Secretária virtual com IA no WhatsApp para clínicas | RXSync</title>
+    <meta name="description" content="Assistente virtual com IA que atende pacientes no WhatsApp 24h, marca consultas e manda lembretes. 7 dias grátis, sem cartão. A partir de R$&nbsp;299/mês.">
+    <meta name="author" content="RXSync Tecnologia e Automação em Saúde">
+    <meta name="robots" content="index, follow">
+
+    <meta name="format-detection" content="telephone=no">
+
+    <!-- URL canônica (evita conteúdo duplicado entre www e sem www) -->
+    <link rel="canonical" href="https://rxsync.com.br/">
+
+    <!-- ===================== OPEN GRAPH / REDES SOCIAIS ===================== -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RXSync">
+    <meta property="og:url" content="https://rxsync.com.br/">
+    <meta property="og:title" content="Sua clínica responde e marca consultas no WhatsApp, 24 horas">
+    <meta property="og:description" content="Assistente virtual para clínicas e consultórios. Teste 7 dias grátis no WhatsApp da clínica, sem cartão.">
+    <meta property="og:image" content="https://rxsync.com.br/assets/og-rxsync.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="RXSync: a assistente da clínica que responde e marca consultas no WhatsApp, 24 horas">
+    <meta property="og:locale" content="pt_BR">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sua clínica responde e marca consultas no WhatsApp, 24 horas">
+    <meta name="twitter:description" content="Assistente virtual para clínicas e consultórios. Teste 7 dias grátis no WhatsApp da clínica, sem cartão.">
+    <meta name="twitter:image" content="https://rxsync.com.br/assets/og-rxsync.png">
+
+
+    <!-- Google Analytics só depois de "Aceitar" e chat só no toque (rxsync-sistema DEC-112) -->
+    <script src="/assets/consentimento.js" defer></script>
+    <script src="/assets/inicio-tour.js" defer></script>
+
+    <!-- O Âncora: as cores, as letras (só a Inter, a mesma do painel) e as medidas -->
+    <link rel="stylesheet" href="/assets/ancora/tokens.css">
+    <!-- a cópia do assets/ancora/institucional.css e do assets/css/inicio.css, gravada pelo scripts/montar/inicio_estilo.mjs (não edite à mão) -->
+    <style data-inicio>
+:root {
+  --wrap: 1240px; --header-h: 60px;
+  --t-abertura: clamp(27px, 8.2vw, 36px); --t-secao: clamp(26px, 7.4vw, 32px); --t-resultado: clamp(52px, 16vw, 72px); --t-preco: 40px;
+  --profundo: #062F2A; --sobre: #F1F6F5; --sobre-2: #B4CBC6;
+  --neblina: #F3F6F5; --fala: #EDF2F1; --fala-paciente: #CFE6DF; --risco-claro: rgba(21, 25, 28, .14); --janela-ponto: #C9D3D1;
+  --sombra-produto: 0 0 0 1px rgba(6, 47, 42, .09), 0 1px 3px rgba(6, 47, 42, .06), 0 24px 48px -20px rgba(6, 47, 42, .28);
+}
+@media (min-width: 700px) { :root { --header-h: 68px; --t-abertura: 48px; --t-secao: 36px; --t-resultado: 88px; --t-preco: 44px; } }
+@media (min-width: 1024px) { :root { --t-abertura: clamp(38px, 3.55vw, 54px); --t-secao: clamp(38px, 3vw, 44px); --t-resultado: clamp(88px, 8vw, 116px); } }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pular { position: absolute; left: -9999px; top: var(--e-2); z-index: 60; padding: var(--e-3) var(--e-4); background: var(--fundo); color: var(--texto); border: 1px solid var(--borda-campo); border-radius: var(--r-botao); }
+.pular:focus { left: var(--e-2); }
+.topo { position: sticky; top: 0; z-index: 50; background: var(--fundo); border-bottom: 1px solid var(--borda); transition: border-color var(--mov) var(--ease); }
+#topo { border-bottom-color: transparent; } #topo.rolou { border-bottom-color: var(--borda); }
+.topo .wrap, .topo-faixa, .rodape-faixa { box-sizing: border-box; max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }
+.topo .wrap, .topo-faixa { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); gap: 16px; }
+.marca { display: inline-flex; align-items: center; gap: 10px; min-height: var(--alvo); text-decoration: none; font-weight: 600; font-size: var(--t-bloco); letter-spacing: var(--ls-titulo); color: var(--texto); }
+.marca-ic { width: 32px; height: 32px; border-radius: var(--r-botao); background: var(--primaria); color: var(--botao-texto); display: grid; place-items: center; }
+.marca-ic svg { width: 19px; height: 19px; }
+.nav { display: none; gap: 4px; }
+.nav a, .link-entrar { text-decoration: none; font-size: var(--t-2); line-height: 1.6; font-weight: 500; color: var(--texto-2); padding: 8px 12px; border-radius: var(--r-botao); white-space: nowrap; }
+.nav a { display: inline-flex; align-items: center; min-height: var(--alvo); box-sizing: border-box; }
+.nav a:hover, .link-entrar:hover { color: var(--texto); background: var(--superficie-2); }
+.topo-acoes { display: flex; align-items: center; gap: 8px; }
+.link-entrar { display: none; align-items: center; gap: 6px; min-height: var(--alvo); box-sizing: border-box; }
+.link-entrar svg { width: 16px; height: 16px; flex-shrink: 0; }
+.topo .topo-cta { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; border: 1px solid; border-radius: var(--r-botao); font-weight: 600; text-decoration: none; min-height: var(--alvo); padding: 0 16px; font-size: var(--t-2); line-height: 1; white-space: nowrap; background: transparent; color: var(--texto); border-color: var(--borda-campo); }
+.topo .topo-cta:hover { background: var(--superficie-2); color: var(--texto); }
+.topo.mostrar-cta .topo-cta, .topo.mostrar-cta .topo-cta:hover { background: var(--primaria); color: var(--botao-texto); border-color: var(--primaria); }
+.btn-menu, .menu-m > summary { box-sizing: border-box; width: 44px; height: 44px; margin-right: -13px; padding: 0; border-radius: var(--r-botao); border: 0; background: none; color: var(--texto); display: grid; place-items: center; cursor: pointer; list-style: none; }
+.btn-menu svg, .menu-m > summary svg { width: 24px; height: 24px; }
+.menu-m > summary::-webkit-details-marker { display: none; }
+.btn-menu path, .menu-m > summary path { transform-origin: 12px 12px; transition: transform var(--mov) var(--ease), opacity var(--mov) var(--ease); }
+.btn-menu[aria-expanded="true"] path:nth-child(1), .menu-m[open] > summary path:nth-child(1) { transform: rotate(45deg) translateY(6px); }
+.btn-menu[aria-expanded="true"] path:nth-child(2), .menu-m[open] > summary path:nth-child(2) { opacity: 0; }
+.btn-menu[aria-expanded="true"] path:nth-child(3), .menu-m[open] > summary path:nth-child(3) { transform: rotate(-45deg) translateY(-6px); }
+@media (prefers-reduced-motion: reduce) { .btn-menu path, .menu-m > summary path { transition: none; } }
+div.menu-m { display: none; border-top: 1px solid var(--borda); background: var(--fundo); padding: 8px 20px 20px; max-height: calc(100dvh - var(--header-h)); overflow-y: auto; }
+div.menu-m.aberto { display: block; position: absolute; left: 0; right: 0; top: 100%; box-sizing: border-box; height: calc(100dvh - var(--header-h)); }
+#topo:has(.menu-m.aberto) .topo-cta { display: none; }
+.menu-m-lista { position: absolute; left: 0; right: 0; top: var(--header-h); z-index: 10; padding: 8px 20px 20px; max-height: calc(100dvh - var(--header-h)); box-sizing: border-box; overflow-y: auto; background: var(--fundo); border-top: 1px solid var(--borda); border-bottom: 1px solid var(--borda); }
+.menu-m a.item, .menu-m-lista a { display: block; padding: 12px 0; font-size: var(--t-bloco); line-height: 1.5; font-weight: 500; color: var(--texto); text-decoration: none; border-bottom: 1px solid var(--borda); }
+.menu-m button[data-chat-menu] { display: block; width: 100%; padding: 12px 0; font: inherit; font-size: var(--t-bloco); line-height: 1.5; font-weight: 500; text-align: left; color: var(--texto); background: none; border: 0; border-bottom: 1px solid var(--borda); cursor: pointer; }
+.menu-m .acoes { display: grid; gap: 10px; margin-top: 16px; }
+@media (min-width: 640px) { .topo .wrap, .topo-faixa, .rodape-faixa { padding: 0 32px; } div.menu-m, .menu-m-lista { padding-left: 32px; padding-right: 32px; } }
+@media (min-width: 1024px) { .nav { display: flex; } .link-entrar { display: inline-flex; } .btn-menu, .menu-m, div.menu-m.aberto { display: none; } }
+@media (min-width: 1024px) and (max-width: 1199px) { .nav { gap: 0; } .nav a { padding: 8px 6px; } .topo .wrap, .topo-faixa { gap: 12px; } }
+.nav a[href="/guias/"] { display: none; }
+@media (min-width: 1280px) { .nav a[href="/guias/"] { display: inline-flex; } .nav a { padding-left: 9px; padding-right: 9px; } }
+@media (max-width: 767px) { #topo .topo-cta { display: none; } #topo.mostrar-cta .topo-cta { display: inline-flex; } }
+@media (max-width: 359px) { .topo .topo-cta, #topo.mostrar-cta .topo-cta { display: none; } }   
+.doc-versao { box-sizing: border-box; max-width: 56rem; margin: 0 auto -24px; padding: 24px 20px 0; font-size: var(--t-2); line-height: var(--l-2); color: var(--texto-2); }
+.janela { margin: 0; border-radius: var(--r-cartao); overflow: hidden; background: var(--superficie); box-shadow: var(--sombra-produto); position: relative; }
+.janela-barra { display: flex; align-items: center; justify-content: center; height: 34px; background: var(--neblina); border-bottom: 1px solid var(--borda); font-size: var(--t-peq); line-height: var(--l-peq); color: var(--texto-2); position: relative; }
+.janela-barra::before { content: ""; position: absolute; left: 16px; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: var(--janela-ponto); box-shadow: 16px 0 var(--janela-ponto), 32px 0 var(--janela-ponto); }
+.janela img { display: block; width: 100%; height: auto; }
+.rodape { background: var(--fundo); color: var(--texto-2); border-top: 1px solid var(--borda); padding: 48px 0 32px; font-size: var(--t-2); line-height: var(--l-2); }
+.rodape-grid { display: grid; gap: 32px 16px; grid-template-columns: 1fr max-content; }
+.rodape-grid > div:first-child { grid-column: 1 / -1; }
+.rodape p.desc { margin: 8px 0 0; max-width: 300px; }
+.rodape .rodape-tit { font-size: var(--t-2); line-height: var(--l-2); font-weight: 600; letter-spacing: 0; color: var(--texto); margin: 0 0 6px; }
+.rodape ul { list-style: none; margin: 0; padding: 0; display: grid; }
+.rodape a, .link-rodape { color: var(--texto-2); text-decoration: none; white-space: nowrap; }
+.rodape .marca { color: var(--texto); }
+.rodape a:hover, .link-rodape:hover { color: var(--primaria); text-decoration: underline; }
+.link-rodape { background: none; border: 0; font: inherit; cursor: pointer; text-align: left; }
+.rodape li { display: flex; align-items: center; min-height: var(--alvo); }
+.rodape li a, .link-rodape { display: inline-flex; align-items: center; min-height: var(--alvo); padding: 0; box-sizing: border-box; }
+.rodape-base { padding-top: 20px; border-top: 1px solid var(--borda); margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; }
+@media (max-width: 699px) { .rodape-sep { display: none; } .rodape-cnpj { display: block; } }
+@media (max-width: 359px) { .rodape-grid { column-gap: 12px; } }
+@media (min-width: 700px) { .rodape { padding-top: 64px; } .rodape-grid { grid-template-columns: repeat(4, auto); justify-content: space-between; } }
+@media (min-width: 700px) and (max-width: 1023px) { .rodape-base:has(.link-rodape) > span:first-child { flex-basis: 100%; } }
+@media (min-width: 1024px) { .rodape { padding-bottom: var(--margem-foco); } .rodape ul { gap: 6px; } .rodape li, .rodape li a, .link-rodape { min-height: 24px; } }
+@media (min-width: 1100px) { .rodape-grid { grid-template-columns: minmax(0, 300px) repeat(4, auto); } .rodape-grid > div:first-child { grid-column: auto; } .rodape-grid .marca { margin-top: -12px; } }
+.ic-s { width: 16px; height: 16px; flex-shrink: 0; }
+:where(.planos ul, .planos li, .pontos, .inc) { list-style: none; margin: 0; padding: 0; }
+:where(.recurso h4) { margin: 0; }
+.plano h3 { font-size: var(--t-destaque); line-height: var(--l-destaque); letter-spacing: var(--ls-titulo); }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }
+.sec { padding: 64px 0; }
+.sec-clara { background: var(--neblina); }
+.sec-linha > .wrap::before { content: ""; display: block; height: 1px; background: var(--borda); margin: -64px 0 64px; }
+.sec-head { max-width: 640px; margin-bottom: 32px; }
+.h2 { font-size: var(--t-secao); line-height: 1.12; letter-spacing: -0.028em; text-wrap: balance; }
+.lead { color: var(--texto-2); font-size: var(--t-corpo); line-height: 1.5; margin-top: 12px; text-wrap: balance; }
+@media (min-width: 700px) {
+  .wrap { padding: 0 32px; }
+  .sec { padding: 88px 0; }
+  .sec-linha > .wrap::before { margin: -88px 0 88px; }
+  .sec-head { margin-bottom: 40px; }
+  .lead { font-size: var(--t-bloco); }
+}
+@media (min-width: 1024px) {
+  .sec { padding: 96px 0; }
+  .sec-linha > .wrap::before { margin: -96px 0 96px; }
+}
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: var(--alvo-principal); padding: 0 24px; border-radius: var(--r-botao); border: 1px solid transparent; font-weight: 600; font-size: var(--t-corpo); line-height: 1.25; text-decoration: none; white-space: nowrap; transition: background var(--mov-rapido) var(--ease), border-color var(--mov-rapido) var(--ease); }
+a.btn, button.btn { min-height: var(--alvo-principal); }
+.btn-prim { background: var(--primaria); color: var(--botao-texto); }
+.btn-prim:hover { background: var(--primaria-forte); }
+.btn-sec { background: var(--superficie); color: var(--texto); border-color: var(--borda-campo); }
+.btn-sec:hover { border-color: var(--texto); }
+.btn-full { width: 100%; }
+.link { display: inline-flex; align-items: center; gap: 6px; min-height: var(--alvo); color: var(--primaria); font-weight: 500; text-decoration: none; white-space: nowrap; }
+.link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.acoes-par { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 559px) { .acoes-par.pilha { grid-template-columns: 1fr; } }
+.acoes-par .btn { padding: 0 8px; }
+@media (min-width: 560px) { .acoes-par { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 12px; } .acoes-par .btn { padding: 0 28px; } }
+.dobra { border-top: 1px solid var(--risco-claro); border-bottom: 1px solid var(--risco-claro); }
+.dobra + .dobra { border-top: 0; }
+.dobra > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; cursor: pointer; font-weight: 500; list-style: none; white-space: nowrap; }
+.dobra > summary::-webkit-details-marker { display: none; }
+.dobra > summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: -5px 5px 0 0; border-right: 2px solid var(--texto-2); border-bottom: 2px solid var(--texto-2); transform: rotate(45deg); transition: transform var(--mov) var(--ease); }
+.dobra[open] > summary::after { transform: rotate(-135deg); margin-top: 5px; }
+.dobra > summary:hover { color: var(--primaria); }
+.dobra > summary .extra { margin-left: auto; font-weight: 400; font-size: var(--t-2); color: var(--texto-2); }
+@media (max-width: 379px) { .dobra > summary .extra-op { display: none; } }   
+.pergunta > summary { white-space: normal; padding: 14px 0; }
+.pergunta > p { margin: 0; padding: 0 32px 24px 0; max-width: 46em; color: var(--texto-2); }
+.dobra-corpo { padding: 8px 0 32px; }
+.dobra-tit { font-size: var(--t-bloco); line-height: var(--l-bloco); margin: 24px 0 4px; }
+.dobra-corpo > .dobra-tit:first-child { margin-top: 0; }
+.dobra-nota { color: var(--texto-2); max-width: 40em; }
+.linhas { display: grid; gap: 20px 48px; margin-top: 16px; }
+.recurso p { color: var(--texto-2); margin-top: 4px; }
+.pontos { display: grid; gap: 10px; max-width: 46em; color: var(--texto-2); }
+.pontos li { padding-left: 18px; position: relative; }
+.pontos li::before { content: ""; position: absolute; left: 0; top: 10px; width: 6px; height: 2px; background: var(--borda-campo); }
+@media (min-width: 700px) { .linhas { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .linhas:not(.duas) { grid-template-columns: repeat(3, 1fr); } }
+.ciclo-lugar { margin-top: 20px; }
+.ciclo { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: var(--r-cartao); background: var(--neblina); border: 1px solid var(--borda); }
+.ciclo button { border: 0; background: none; padding: 0 24px; border-radius: var(--r-botao); font-weight: 500; color: var(--texto-2); min-height: 44px; white-space: nowrap; }
+.ciclo button[aria-pressed="true"] { background: var(--superficie); color: var(--texto); font-weight: 600; box-shadow: var(--sombra-menu); }
+.ciclo-nota { font-size: var(--t-2); line-height: var(--l-2); color: var(--texto-2); text-align: center; margin-top: 8px; }
+.planos { border: 1px solid var(--borda); border-radius: var(--r-janela); overflow: hidden; }
+.plano { padding: 24px 20px 8px; display: flex; flex-direction: column; }
+.plano + .plano { border-top: 1px solid var(--borda); }
+.plano.dest { background: var(--primaria-suave); }
+:where(.recurso h4) { margin: 0; }
+.plano h3 { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.tag { font-size: var(--t-peq); line-height: var(--l-peq); font-weight: 600; letter-spacing: 0; padding: 4px 8px; border-radius: var(--r-marcar); background: var(--primaria); color: var(--botao-texto); white-space: nowrap; }
+.tag.tag-suave { background: var(--primaria-suave); color: var(--primaria); }
+.plano .para { color: var(--texto-2); margin-top: 4px; }
+.preco { margin-top: 14px; display: flex; align-items: baseline; gap: 5px; white-space: nowrap; }
+.preco .moeda { font-size: var(--t-bloco); font-weight: 600; }
+.preco .val { font-weight: 600; font-size: var(--t-preco); line-height: 48px; letter-spacing: -0.04em; }
+.preco .val:only-child { font-size: var(--t-titulo); letter-spacing: -0.025em; }
+.preco .per, .preco-sub { color: var(--texto-2); }
+.preco-sub { font-size: var(--t-2); line-height: var(--l-2); }
+.plano .btn { margin-top: 16px; }
+.dobra-p { border: 0; }
+.dobra-p > summary { min-height: 52px; font-size: var(--t-2); color: var(--texto-2); }
+.inc { display: grid; gap: 10px; padding: 2px 0 20px; font-size: var(--t-2); line-height: var(--l-2); color: var(--texto-2); }
+.inc li { display: flex; gap: 10px; }
+.inc .ic-s { color: var(--primaria); margin-top: 2px; }
+.inc .breve .ic-s { color: var(--texto-2); }
+.inc .forte { color: var(--texto); font-weight: 600; }
+.planos-nota { margin-top: 16px; text-wrap: balance; font-size: var(--t-2); line-height: var(--l-2); color: var(--texto-2); }
+.planos-dobras { margin-top: 20px; }
+.comparar table { width: 100%; border-collapse: collapse; }
+.comparar th, .comparar td { padding: 12px 4px; border-top: 1px solid var(--borda); text-align: center; font-size: var(--t-2); line-height: var(--l-2); }
+.comparar thead th { border-top: 0; font-weight: 600; white-space: nowrap; }
+.comparar tbody th { text-align: left; font-weight: 400; padding-left: 0; }
+.comparar thead th:first-child { text-align: left; padding-left: 0; }
+@media (max-width: 699px) {
+  .comparar table, .comparar thead, .comparar tbody { display: block; }
+  .comparar tr { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--borda); padding: 8px 0; }
+  .comparar thead tr { border-top: 0; padding: 0 0 4px; }
+  .comparar th, .comparar td { border: 0; padding: 2px 0; text-align: left; }
+  .comparar td { color: var(--texto-2); }
+  .comparar tbody th { grid-column: 1 / -1; font-weight: 500; }
+  .comparar thead th:first-child { display: none; }
+  .comparar.dois tr { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 700px) {
+  .planos-cab { max-width: none; display: flex; align-items: end; justify-content: space-between; gap: 48px; }
+  .ciclo-lugar { margin: 0; flex: none; }
+  .comparar th, .comparar td { font-size: var(--t-corpo); line-height: var(--l-corpo); padding: 14px 12px; }
+}
+@media (min-width: 700px) and (max-width: 1023px) {
+  .plano { display: grid; grid-template-columns: minmax(0, 1fr) 308px; column-gap: 40px; padding: 28px 28px 20px; }
+  .plano > * { grid-column: 1; }
+  .plano > h3 { justify-content: flex-start; }
+  .plano > .preco { grid-column: 2; grid-row: 1; margin: -10px 0 0; }
+  .plano > .preco-sub { grid-column: 2; grid-row: 2; }
+  .plano > .btn { grid-column: 2; grid-row: 3; }
+  .plano > .dobra { grid-row: 3; align-self: end; }
+  .plano:has(.dobra[open]) > .btn { align-self: start; }
+}
+@media (min-width: 1024px) {
+  .planos { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .plano { padding: 32px 32px 12px; }
+  .plano + .plano { border-top: 0; border-left: 1px solid var(--borda); }
+  .plano .para { min-height: 48px; }
+  .planos-nota { margin-top: 16px; text-wrap: balance; font-size: var(--t-2); line-height: var(--l-2); color: var(--texto-2); }
+.planos-dobras { margin-top: 20px; }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font-family: var(--fonte); font-size: var(--t-corpo); line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img, svg { display: block; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.2; letter-spacing: var(--ls-bloco); font-weight: 600; color: var(--texto); }
+h3 { font-size: var(--t-destaque); line-height: var(--l-destaque); letter-spacing: var(--ls-titulo); }
+h4 { font-size: var(--t-corpo); line-height: var(--l-corpo); }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+:where(h1, h2, h3) { text-wrap: balance; }
+:where(p, li, dd, figcaption) { text-wrap: pretty; }
+.hora b, output, .grande, .mt-cont { font-variant-numeric: tabular-nums; }
+b, strong, th { font-weight: 600; }
+[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
+.ancora { display: block; height: 0; }
+.sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pular:focus { position: fixed !important; top: 8px; left: 8px; z-index: 100; width: auto; height: auto; clip: auto; overflow: visible; padding: 12px 16px; border-radius: var(--r-botao); background: var(--superficie); color: var(--texto); font-weight: 600; box-shadow: var(--sombra-menu); }
+.ic { width: 20px; height: 20px; flex-shrink: 0; }
+.ic-l { width: 24px; height: 24px; flex-shrink: 0; }
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; border-radius: var(--r-marcar); }
+::placeholder { color: var(--texto-2); opacity: .85; }   
+.isca { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.falas { display: flex; flex-direction: column; gap: 8px; }
+.b { max-width: 86%; padding: 9px 13px 10px; border-radius: var(--r-janela); font-size: var(--t-2); line-height: 1.43; }
+.b-in { align-self: flex-start; background: var(--superficie); border-bottom-left-radius: var(--r-marcar); }
+.b-out { align-self: flex-end; background: var(--fala-paciente); border-bottom-right-radius: var(--r-marcar); }
+.digitando { align-self: flex-start; background: var(--superficie); border-radius: var(--r-janela); padding: 12px 14px; display: none; gap: 4px; }
+.digitando i { width: 6px; height: 6px; border-radius: 50%; background: var(--desativado); animation: pula 1s infinite ease-in-out; }
+.digitando i:nth-child(2) { animation-delay: .15s; }
+.digitando i:nth-child(3) { animation-delay: .3s; }
+@keyframes pula { 0%, 60%, 100% { opacity: .4; } 30% { opacity: 1; } }
+.hero-texto { padding: 22px 0 24px; }
+.hero h1 { font-size: var(--t-abertura); line-height: 1.08; letter-spacing: -0.034em; text-wrap: balance; }
+.hero .lead { margin-top: 12px; }
+.hero-ctas { margin-top: 18px; }
+.hero-micro { margin-top: 10px; font-size: var(--t-2); line-height: var(--l-2); color: var(--texto-2); }
+.noite { background: var(--profundo); color: var(--sobre); margin: 0 -20px; padding: 18px 20px 24px; }
+ul.pontos li::before { top: 12px; }   
+.junto { white-space: nowrap; }
+.noite-hora { display: flex; justify-content: space-between; gap: 16px; font-size: var(--t-peq); line-height: var(--l-peq); color: var(--sobre-2); margin-bottom: 14px; }
+.noite .b { color: var(--texto); }
+.palco { position: relative; }
+.dia { background: var(--superficie); color: var(--texto); border-radius: var(--r-cartao); margin-top: 14px; overflow: hidden; }
+.dia-tit { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; font-size: var(--t-2); line-height: var(--l-2); font-weight: 600; border-bottom: 1px solid var(--borda); }
+.dia-ok { display: inline-flex; align-items: center; gap: 4px; color: var(--ok-texto); font-weight: 500; }
+.hora { display: grid; grid-template-columns: 56px 1fr; align-items: baseline; padding: 9px 14px 11px; line-height: 1.3; }
+.hora b { font-weight: 500; color: var(--texto-2); }
+.hora span { font-weight: 500; }
+.hora small { display: block; font-size: var(--t-2); line-height: var(--l-2); font-weight: 400; color: var(--texto-2); }
+.hora + .hora { border-top: 1px solid var(--borda-suave); }
+.hora-nova b { color: var(--primaria); font-weight: 600; }
+.hora-extra { display: none; }
+.hora-nova { background: var(--primaria-suave); }
+.palco .b, .hora-nova { transition: transform var(--mov-entra) var(--ease-entra), background var(--mov-entra) var(--ease-entra); }
+.palco .b-in { transform-origin: left; }
+.palco .b-out { transform-origin: right; }
+.palco .b.realce { transform: scale(1.035); }
+.palco.anima .hora-nova:not(.realce) { background: var(--superficie); }
+@media (min-width: 700px) {
+  .hero-texto { padding: 56px 0 48px; max-width: 640px; }
+  .hero .lead { margin-top: 18px; max-width: 30em; }
+  .hero-ctas { margin-top: 28px; }
+  .hero-micro { margin-top: 14px; }
+  .noite { margin: 0 -32px; padding: 48px 32px 56px; }
+  .palco { max-width: 460px; margin: 0 auto; }
+  .noite .b { max-width: 90%; font-size: var(--t-corpo); padding: 12px 16px 13px; }
+  .noite .falas { gap: 10px; }
+  .noite-hora { margin-bottom: 20px; font-size: var(--t-2); }
+  .dia { margin-top: 22px; }
+  .dia-tit { padding: 14px 18px; }
+  .hora { padding: 12px 18px 14px; grid-template-columns: 68px 1fr; }
+  .hora-extra { display: grid; }
+}
+@media (min-width: 1024px) {
+  .hero-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 56px; min-height: min(calc(100svh - var(--header-h)), 772px); }
+  .hero-texto { align-self: center; padding: 40px 0; }
+  .noite { margin: 0 min(-32px, (var(--wrap) - 100vw) / 2 - 32px) 0 0; display: grid; align-items: center; padding: 40px 32px; }
+  .palco { width: 100%; max-width: 428px; }
+  .hero h1 span { display: block; white-space: nowrap; }
+}
+.mt-grade { display: grid; grid-template-columns: minmax(0, 1fr); }
+.mt-grade .sec-head { margin-bottom: 24px; }
+.mt-card { background: var(--superficie); overflow: hidden; width: 100%; max-width: 620px; border-radius: var(--r-janela); box-shadow: var(--sombra-produto); }
+.wa-topo { padding: 12px 16px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--borda); }
+.wa-av { width: 36px; height: 36px; flex: none; border-radius: 50%; background: var(--primaria-suave); color: var(--primaria); display: grid; place-items: center; font-weight: 600; font-size: var(--t-2); }
+.wa-nome { font-weight: 600; line-height: 1.25; }
+.wa-sub { font-size: var(--t-peq); line-height: var(--l-peq); color: var(--texto-2); }
+.wa-corpo { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.wa-barra { border-top: 1px solid var(--borda); padding: 8px 16px; display: flex; gap: 8px; align-items: center; }
+.wa-campo { flex: 1; background: var(--neblina); border-radius: var(--r-capsula); padding: 9px 16px; color: var(--texto); }
+.wa-env { width: 44px; height: 44px; flex: none; border: 0; padding: 0; border-radius: 50%; background: var(--primaria); color: var(--botao-texto); display: grid; place-items: center; }
+.mt-chat { display: flex; flex-direction: column; position: relative; min-width: 0; }
+.mt-selo { margin-left: auto; padding: 3px 9px; border-radius: var(--r-marcar); background: var(--atencao-fundo); color: var(--atencao-texto); font-size: var(--t-peq); line-height: var(--l-peq); font-weight: 600; white-space: nowrap; }
+.mt-aviso { display: flex; justify-content: space-between; gap: 12px; padding: 8px 16px 0; font-size: var(--t-peq); line-height: var(--l-peq); color: var(--texto-2); }
+.mt-cont { font-weight: 600; white-space: nowrap; }
+.mt-msgs { overflow-y: auto; flex: none; height: clamp(150px, 100svh - 580px, 210px); }
+.mt-msgs.pedindo { height: auto; }
+.mt-msgs .b { max-width: 88%; white-space: pre-wrap; word-wrap: break-word; }
+.mt-msgs .b-in, .mt-msgs .digitando { background: var(--fala); }
+.mt-msgs .b small { display: block; text-align: right; font-size: var(--t-peq); color: var(--texto-2); margin-top: 2px; }
+.mt-msgs .b-sis { align-self: center; background: var(--atencao-fundo); color: var(--atencao-texto); font-size: var(--t-peq); max-width: 92%; text-align: center; padding: 6px 10px; }
+.mt-sug { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 16px 12px; }
+.mt-sug button { border: 1px solid var(--borda-campo); background: var(--superficie); color: var(--primaria); font-weight: 500; font-size: var(--t-2); padding: 0 8px; border-radius: var(--r-botao); min-height: 44px; white-space: nowrap; }
+.mt-sug button:hover { background: var(--primaria-suave); }
+.mt-input { border: 0; font: inherit; font-size: var(--t-corpo); min-height: 44px; min-width: 0; outline: none; }
+.mt-input:focus-visible { box-shadow: 0 0 0 3px var(--foco); }
+.wa-env:disabled, .mt-input:disabled { opacity: .55; cursor: not-allowed; }
+.mt-msgs .mt-contato { align-self: stretch; max-width: none; display: grid; gap: 12px; padding: 14px; white-space: normal; }
+.mt-contato[hidden] { display: none; }
+.mt-contato .privac, .mt-contato .erro-form { margin-top: 0; }
+.mt-contato .mt-para { font-size: var(--t-2); line-height: var(--l-2); }
+.mt-contato .mt-link { justify-self: center; }
+.mt-contato .mt-dois { display: grid; gap: 12px; }
+.mt-fim { border-top: 1px solid var(--borda); padding: 18px; display: grid; gap: 8px; text-align: center; }
+.mt-fim[hidden], .mt-fim [hidden], .mt-chat .wa-barra[hidden], .mt-sug[hidden] { display: none; }
+.mt-fim strong { font-size: var(--t-bloco); }
+.mt-fim p { color: var(--texto-2); font-size: var(--t-2); margin-top: 2px; }
+.mt-fim .btn { margin-top: 10px; }
+.mt-link { background: none; border: 0; color: var(--primaria); font-weight: 500; min-height: 44px; padding: 6px 10px; font-size: var(--t-2); white-space: nowrap; }
+.mt-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.caixa-wa { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; font-size: var(--t-2); line-height: var(--l-2); color: var(--texto-2); cursor: pointer; }
+.caixa-wa input { width: 20px; height: 20px; margin: 0; flex-shrink: 0; accent-color: var(--primaria); }
+#teste-ao-vivo { scroll-margin-top: 20px; }
+.mt-avista .rxc-chat, .mt-avista .rxc-dica { visibility: hidden; }
+@media (max-width: 699px) {
+  .mt-avista body .rxc-aviso { top: 8px; bottom: auto; }
+  .mt-avista:has(.rxc-aviso) .mt-card, .mt-avista:has(.rxc-aviso) .mt-msgs .b, .mt-avista:has(.rxc-aviso) .mt-contato { scroll-margin-top: 90px; }
+}
+@media (min-width: 640px) {
+  .mt-contato .mt-dois { grid-template-columns: 1fr 1fr; }
+  .mt-sug { grid-template-columns: repeat(4, 1fr); }
+  .mt-msgs { height: clamp(210px, 100svh - 580px, 250px); }
+}
+@media (min-width: 1024px) {
+  #teste-ao-vivo { scroll-margin-top: 0; }
+  .mt-grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: 72px; align-items: center; }
+  .mt-grade .sec-head { margin: 0; }
+}
+.momentos { display: grid; }
+.momento { display: grid; gap: 18px; padding: 28px 0 32px; border-top: 1px solid var(--borda); }
+.momento:first-child { border-top: 0; padding-top: 0; }
+.momento-txt p { color: var(--texto-2); margin-top: 4px; }
+.momento .b-in { background: var(--fala); }
+.falas-dia { align-self: center; font-size: var(--t-peq); line-height: var(--l-peq); color: var(--texto-2); }
+@media (min-width: 700px) and (max-width: 1023px) {
+  .mt-card { max-width: none; }
+  .momento { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: 48px; padding: 36px 0; }
+}
+@media (min-width: 1024px) {
+  .momentos { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 56px; }
+  .momento { border: 0; border-left: 1px solid var(--borda); padding: 4px 32px; align-content: start; gap: 28px; }
+  .momento:first-child { padding: 4px 32px 4px 0; border: 0; }
+  .momento:last-child { padding-right: 0; }
+  .momento-txt { min-height: 84px; }
+}
+.tour-abas { display: none; }
+.tour-js .tour-abas { display: flex; justify-content: space-between; border-bottom: 1px solid var(--risco-claro); margin-bottom: 24px; }
+@media (scripting: enabled) { .tour-abas { display: flex; justify-content: space-between; margin-bottom: 24px; } .tour:not(.tour-js) figure + figure { display: none; } }
+.tour-aba { flex: none; min-height: 44px; padding: 0; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; color: var(--texto-2); font-weight: 500; font-size: var(--t-corpo); white-space: nowrap; }
+.tour-aba:hover { color: var(--texto); }
+.tour-aba[aria-selected="true"] { color: var(--primaria); border-bottom-color: var(--primaria); }
+.tour-tela { display: grid; gap: 40px; }
+.tour-tela figure { margin: 0; }
+.tour-tela figure[hidden] { display: none; }
+.tour-tela figcaption { color: var(--texto-2); margin-top: 16px; }
+#gestao .link { margin: 4px 0 20px; }
+@media (max-width: 699px) { .tour-tela .janela { border-radius: var(--r-janela); } .tour-tela figcaption { min-height: 72px; } }
+@media (min-width: 700px) {
+  .tour .tour-abas { justify-content: flex-start; gap: 32px; margin-bottom: 28px; }
+}
+@media (min-width: 1024px) {
+  #gestao > .wrap { position: relative; }
+  #gestao .link { position: absolute; right: 32px; top: 0; margin: 0; }
+  #gestao .dobra { margin-top: 24px; }
+}
+.calc { display: grid; gap: 28px; }
+.calc-res .grande { font-size: var(--t-resultado); line-height: 1; letter-spacing: -0.05em; font-weight: 600; color: var(--primaria); margin: 20px 0 0 -0.03em; white-space: nowrap; }
+.calc-res .comp { margin-top: 12px; color: var(--texto-2); max-width: 32em; }
+.calc-res .comp b { color: var(--texto); white-space: nowrap; }
+.calc-ent { display: grid; gap: 16px; align-content: center; }
+.campo-r label { display: flex; justify-content: space-between; gap: 12px; font-weight: 500; }
+.campo-r label output { color: var(--texto); font-weight: 600; white-space: nowrap; }
+input[type=range] { display: block; width: 100%; height: 32px; margin: 2px 0 0; accent-color: var(--primaria); }
+.calc-ent .btn { margin-top: 4px; }
+.calc-ent .aviso { font-size: var(--t-peq); line-height: var(--l-peq); color: var(--texto-2); }
+.numeros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--borda); }
+.numero h3 { font-size: var(--t-corpo); white-space: nowrap; }
+.numero p { color: var(--texto-2); font-size: var(--t-2); line-height: var(--l-2); margin-top: 4px; }
+.numero .fonte { font-size: var(--t-2); line-height: var(--l-2); }
+.fonte a { display: inline-flex; min-height: 32px; align-items: center; color: var(--texto-2); text-underline-offset: 3px; }
+@media (min-width: 700px) {
+  .numeros { gap: 48px; margin-top: 48px; padding-top: 32px; }
+  .numero h3 { font-size: var(--t-sub); line-height: var(--l-sub); }
+  .numero p { font-size: var(--t-corpo); line-height: var(--l-corpo); max-width: 28em; }
+  .numero .fonte { font-size: var(--t-2); line-height: var(--l-2); }
+  .calc-ent .btn { justify-self: start; }
+}
+@media (min-width: 1024px) {
+  .calc { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 88px; }
+  .calc-res .grande { margin-top: 32px; }
+  .numeros { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 88px; }   
+  .calc-ent { gap: 22px; }
+}
+.passos { display: grid; gap: 24px; margin-bottom: 32px; }
+.passo { display: grid; grid-template-columns: 44px 1fr; }
+.passo .n { grid-row: 1 / 3; font-size: var(--t-titulo); line-height: var(--l-destaque); font-weight: 600; letter-spacing: -0.03em; color: var(--primaria); }
+.passo p { color: var(--texto-2); margin-top: 4px; }
+@media (min-width: 900px) {
+  .passos { grid-template-columns: repeat(3, 1fr); gap: 48px; margin-bottom: 44px; }
+  .passo { display: block; }
+  .passo .n { display: block; font-size: var(--t-abertura); line-height: 1; margin-bottom: 20px; }
+}
+.seg > article { padding: 18px 0 20px; border-top: 1px solid var(--risco-claro); }
+.seg h3 { font-size: var(--t-bloco); line-height: var(--l-bloco); }
+.seg p { color: var(--texto-2); margin-top: 2px; }
+.docs { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 8px; }
+#seguranca .sec-head { margin-bottom: 20px; }
+.ficha { display: grid; gap: 14px 48px; margin: 28px 0 0; padding-top: 24px; border-top: 1px solid var(--risco-claro); }
+.ficha dt { font-size: var(--t-2); color: var(--texto-2); }
+.ficha dd { margin: 0; font-weight: 500; }
+@media (min-width: 700px) { .ficha { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) {
+  .seg-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); column-gap: 88px; }
+  .seg > article { padding: 22px 0 26px; }
+  .seg > article:first-child { border-top: 0; padding-top: 6px; }
+}
+.faq-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+.faq-tab { border: 1px solid var(--borda); background: var(--superficie); color: var(--texto-2); padding: 0 6px; border-radius: var(--r-botao); font-size: var(--t-2); font-weight: 500; min-height: 44px; white-space: nowrap; }
+.faq-tab:hover { color: var(--texto); border-color: var(--borda-campo); }
+.faq-tab[aria-selected="true"] { background: var(--primaria-suave); color: var(--primaria); border-color: var(--primaria); }
+.faq-panel.hidden { display: none; }
+.faq-item { border-bottom: 1px solid var(--borda); }
+.faq-item > button { width: 100%; background: none; border: 0; text-align: left; display: flex; gap: 16px; justify-content: space-between; align-items: center; line-height: 1.4; padding: 16px 0; min-height: 60px; font-weight: 500; }
+.faq-item > button .ic { color: var(--texto-2); stroke-width: 2.4; transition: transform var(--mov) var(--ease); }
+.faq-item.active > button .ic { transform: rotate(180deg); }
+.faq-content { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows var(--mov) var(--ease); }
+.faq-content > div { overflow: hidden; }
+.faq-item.active .faq-content { grid-template-rows: 1fr; visibility: visible; }
+.faq-content p { color: var(--texto-2); padding: 0 32px 24px 0; max-width: 46em; }
+.faq-mais { margin-top: 16px; color: var(--texto-2); }
+.faq-mais button { background: none; border: 0; color: var(--primaria); font-weight: 500; min-height: 44px; padding: 0; white-space: nowrap; }
+.faq-mais button:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 700px) { .faq-tabs { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1024px) {
+  #duvidas .sec-head { margin-bottom: 36px; }
+  .faq-wrap { display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 88px; }
+  .faq-tabs { display: flex; flex-direction: column; gap: 0; grid-row: 1 / 9; margin: 0; }
+  .faq-tab { text-align: left; border: 0; border-left: 2px solid var(--borda); border-radius: 0; background: none; padding: 0 16px; font-size: var(--t-corpo); }
+  .faq-tab[aria-selected="true"] { background: none; border-left-color: var(--primaria); }
+  .faq-panel, .faq-mais { grid-column: 2; }
+  .faq-item > button { font-size: var(--t-bloco); }
+  .faq-panel .faq-item:first-child > button { padding-top: 6px; min-height: 48px; }
+}
+.final-grid { display: grid; gap: 40px; }
+.final .btn-prim { margin-top: 24px; width: 100%; }
+.form-card { background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-janela); padding: 24px 20px; }
+.form-card .sub { color: var(--texto-2); margin-top: 4px; }
+.form-card .btn { margin-top: 20px; }
+.campos { display: grid; gap: 14px; margin-top: 20px; }
+.campo label { display: block; font-weight: 500; font-size: var(--t-2); line-height: var(--l-2); margin-bottom: 4px; white-space: nowrap; }
+.opc { font-weight: 400; color: var(--texto-2); }
+.campo input, .campo select { width: 100%; min-height: 48px; padding: 10px 14px; border-radius: var(--r-botao); border: 1px solid var(--borda-campo); background: var(--superficie); font: inherit; color: var(--texto); }
+.campo input:focus, .campo select:focus { outline: none; border-color: var(--primaria); box-shadow: 0 0 0 3px var(--primaria-suave); }
+.campo select { appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A545A' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 18px; padding-right: 44px; }
+.mais > summary { min-height: 44px; }
+.mais-campos { display: grid; gap: 14px; padding: 4px 0 10px; }
+.ciclo-nota { min-width: 216px; }
+.erro-form { margin-top: 14px; padding: 12px 14px; border-radius: var(--r-botao); background: var(--perigo-fundo); color: var(--perigo-texto); font-size: var(--t-2); }
+.erro-form.hidden { display: none; }
+.privac { margin-top: 12px; font-size: var(--t-peq); line-height: var(--l-peq); color: var(--texto-2); }
+.privac a { white-space: nowrap; }
+.ok-form { text-align: center; padding: 24px 0; }
+.ok-form .bola { width: 56px; height: 56px; border-radius: 50%; background: var(--primaria-suave); color: var(--primaria); display: grid; place-items: center; margin: 0 auto 16px; }
+.ok-form p { color: var(--texto-2); margin-top: 8px; }
+@media (min-width: 560px) { .final .btn-prim { width: auto; } }
+@media (min-width: 640px) {
+  .form-card { padding: 32px; }
+  .campos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .campos .caixa-wa, .campos .mais { grid-column: 1 / -1; }
+  .mais-campos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+}
+@media (min-width: 1024px) { .final-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); column-gap: 88px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+#planos { padding-bottom: 0; }
+</style>
+
+
+    <!-- ===================== DADOS ESTRUTURADOS (SCHEMA.ORG) ===================== -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://rxsync.com.br/#organizacao",
+      "name": "RXSync",
+      "alternateName": "RXSync Tecnologia e Automação em Saúde",
+      "url": "https://rxsync.com.br/",
+      "logo": "https://rxsync.com.br/assets/logo-rxsync.png",
+      "email": "contato@rxsync.com.br",
+      "taxID": "52.970.673/0001-78",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Florianópolis",
+        "addressRegion": "SC",
+        "addressCountry": "BR"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Brasil"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://rxsync.com.br/#site",
+      "url": "https://rxsync.com.br/",
+      "name": "RXSync",
+      "inLanguage": "pt-BR",
+      "publisher": {
+        "@id": "https://rxsync.com.br/#organizacao"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://rxsync.com.br/#app",
+      "name": "RXSync",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "Assistente virtual de atendimento e agendamento pelo WhatsApp para clínicas",
+      "operatingSystem": "Web",
+      "inLanguage": "pt-BR",
+      "publisher": {
+        "@id": "https://rxsync.com.br/#organizacao"
+      },
+      "description": "Assistente virtual com IA que atende os pacientes da clínica pelo WhatsApp 24 horas, marca e remarca consultas na agenda inclusa e envia lembretes com confirmação de presença.",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Essencial (mensal)",
+          "price": "299.00",
+          "priceCurrency": "BRL",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "299.00",
+            "priceCurrency": "BRL",
+            "unitCode": "MON",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitCode": "MON"
+            }
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Gestão (mensal)",
+          "price": "599.00",
+          "priceCurrency": "BRL",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "599.00",
+            "priceCurrency": "BRL",
+            "unitCode": "MON",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitCode": "MON"
+            }
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Essencial (anual parcelado em 12 vezes)",
+          "price": "269.10",
+          "priceCurrency": "BRL",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "269.10",
+            "priceCurrency": "BRL",
+            "unitCode": "MON",
+            "billingDuration": 12,
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitCode": "MON"
+            }
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Gestão (anual parcelado em 12 vezes)",
+          "price": "539.10",
+          "priceCurrency": "BRL",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "539.10",
+            "priceCurrency": "BRL",
+            "unitCode": "MON",
+            "billingDuration": 12,
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitCode": "MON"
+            }
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Essencial (anual à vista)",
+          "price": "2990.00",
+          "priceCurrency": "BRL"
+        },
+        {
+          "@type": "Offer",
+          "name": "Gestão (anual à vista)",
+          "price": "5990.00",
+          "priceCurrency": "BRL"
+        },
+        {
+          "@type": "Offer",
+          "name": "Implantação completa (opcional, uma vez só)",
+          "price": "999.00",
+          "priceCurrency": "BRL"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "O que é a RXSync?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A RXSync é uma assistente virtual com inteligência artificial que atende os pacientes da clínica pelo WhatsApp, a qualquer hora. Ela responde valores, convênios e horários, marca e remarca consultas na agenda inclusa, manda lembretes com confirmação de presença e passa para a equipe quem pede uma pessoa."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Para quem é?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "É para clínicas e consultórios com hora marcada que recebem pacientes pelo WhatsApp: médicos, dentistas, psicólogos, fisioterapeutas e clínicas de estética, entre outros. Serve para quem atende sozinho e para clínicas com recepção."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quanto custa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O Essencial custa R$\u00a0299 por mês, e o Gestão, R$\u00a0599 por mês. No anual, o Essencial sai por 12x de R$\u00a0269,10 ou R$\u00a02.990 à vista, e o Gestão, por 12x de R$\u00a0539,10 ou R$\u00a05.990 à vista. A Implantação completa, opcional, custa R$\u00a0999, uma vez só. Os primeiros 7 dias são grátis, sem cartão."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como funciona?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Você cria a conta em https://rxsync.com.br/contratar.html com o seu nome, o e-mail e o WhatsApp da clínica, confirmados por um código no e-mail, sem senha, sem cartão e sem plano para escolher agora. No painel, conta como a clínica funciona em \"Sobre a clínica\" e conecta o WhatsApp da clínica pelo código que o painel mostra (ou por um QR Code). A partir daí, a assistente responde os pacientes com o que você cadastrou, marca na agenda da RXSync e avisa a equipe quando o paciente precisa de uma pessoa. Pelo painel, você acompanha tudo e muda o que ela responde. O plano é escolhido depois, no painel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O paciente percebe que fala com uma assistente virtual?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim, de propósito: ela se apresenta como assistente virtual na primeira mensagem. O que o paciente nota, na prática, é a resposta rápida, a qualquer hora."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "E se ela responder algo errado para um paciente?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ela só responde com o que você cadastrou e aprovou. Antes de entrar no ar, você conversa com ela num ambiente de teste. Depois, sua equipe pode assumir qualquer conversa na hora, e você corrige a informação no painel, que vale para a próxima resposta. O que for clínico ou delicado, ela passa para a equipe."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O que ela faz quando chega uma urgência?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Na configuração, você define o que é urgência para a sua clínica (por exemplo, sangramento ou falta de ar). Quando isso aparece, ela para, manda ao paciente a orientação que você cadastrou e avisa a equipe na hora pelo WhatsApp. Ela não substitui um serviço de emergência."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ela responde dúvidas médicas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. Ela cuida de agendamento, valores, convênios, horários e pedidos para a equipe. Não interpreta exames, não orienta tratamento e não responde dúvidas clínicas: avisa o paciente que a equipe vai responder."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Minha secretária vai ficar sem função?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. A assistente tira da secretária as perguntas que se repetem o dia todo e as mensagens fora do horário. O atendimento de quem está na clínica, os casos delicados e as decisões continuam com a equipe, que assume qualquer conversa quando quiser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "E quem prefere falar com uma pessoa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Quando o paciente pede uma pessoa, ou o assunto está na lista que você definiu, ela avisa a equipe e para de responder naquela conversa."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Uma mensagem automática no WhatsApp da clínica atrapalha a assistente?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A assistente não responde à mensagem que sai do próprio WhatsApp da clínica, então ela não conversa com a mensagem automática. Mas, quando essa mensagem fica registrada como enviada pela clínica, a assistente entende que a equipe assumiu aquela conversa e fica pelo menos 12 horas sem responder nela: o que o paciente escrever nesse tempo fica para a equipe. Nas outras conversas, ela segue atendendo. Por isso, recomendamos mandar a mensagem de Boas Festas num horário em que a equipe consiga acompanhar as respostas e, enquanto a assistente atende, deixar desligadas as mensagens automáticas do WhatsApp Business, como a saudação e a ausência."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Preciso trocar de sistema?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não precisa. A agenda da RXSync vem com todos os planos: a assistente marca ali, e a recepção acompanha e marca também. Das agendas de fora, só o Reservio conecta direto. Com os outros sistemas a RXSync não sincroniza, mas a agenda da clínica pode ser trazida para a agenda da RXSync, por planilha ou arquivo .ics, em Agenda › Ajustes da agenda › Integração e planilhas, e a equipe ajuda; depois de trazida, a agenda que vale é a da RXSync. Para quem não quer trocar, ela pode enviar ao paciente o link de agendamento da própria clínica."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Funciona com o iClinic?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A RXSync não sincroniza com o iClinic: a assistente não grava direto na agenda de lá. Mas a agenda da clínica pode ser trazida para a agenda da RXSync, por planilha ou arquivo .ics, em Agenda › Ajustes da agenda › Integração e planilhas, e a equipe ajuda; depois de trazida, a agenda que vale é a da RXSync. Para quem não quer trocar, ela envia ao paciente o link do agendamento online de vocês."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Preciso entender de inteligência artificial?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. Você responde um formulário guiado sobre a clínica, de cerca de 10 minutos, e a assistente sai configurada. Se travar em alguma parte, a gente te ajuda no passo a passo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Posso testar antes de colocar no WhatsApp da clínica?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim, de três jeitos: aqui na página, com 5 mensagens; no ambiente de teste, antes de conectar; e por 7 dias no WhatsApp da clínica, sem cartão, contados a partir do dia em que ela entra no ar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Serve para dentista, psicólogo, fisioterapeuta ou estética?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Serve: ela cuida do atendimento administrativo de qualquer clínica ou consultório com hora marcada. As regras de IA do CFM valem para médicos; nas outras áreas, valem também as regras do seu conselho. Você define o que ela responde, e ela passa para a equipe quando o paciente pede uma pessoa."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O que acontece no fim dos 7 dias?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Durante o teste, você usa tudo do Gestão. No fim, nada é cobrado sozinho: avisamos antes por e-mail. Para continuar, você escolhe o plano no painel e paga a primeira mensalidade (e a Implantação completa, se você a contratou). Se não continuar, a assistente para e o atendimento volta a ser só da equipe; seus dados ficam guardados por 15 dias, para você voltar se quiser, e depois são apagados."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como cancelo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No plano mensal, pelo painel, a qualquer momento e sem multa, com 30 dias de aviso. No mensal, se a assistente ainda não entrou no ar, o contrato termina no dia em que você confirma. No anual, o contrato é de 12 meses; se sair antes, paga a diferença para o preço do mensal nos meses usados. Em qualquer plano, a RXSync dá 7 dias depois do primeiro pagamento para desistir, com devolução do que você pagou: basta pedir por qualquer canal de atendimento."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como as mensagens são contadas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Conta cada mensagem enviada ou recebida pela assistente. As 5.000 do mês dão cerca de 166 por dia. O consumo aparece no painel; podemos avisar perto do limite e, se passar, só cobramos a mais com o seu aceite por escrito."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Vocês usam a API oficial do WhatsApp?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A conexão é por QR Code, como no WhatsApp Web, e as conversas continuam no celular da clínica. Não é pela API oficial do WhatsApp."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Posso perder o meu número?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Existe risco. A conexão do número à RXSync não é a oficial do WhatsApp, e o WhatsApp pode restringir ou bloquear números conectados assim, mesmo seguindo as boas práticas. Para reduzir o risco, nunca fazemos disparo em massa e as mensagens automáticas vão só para quem já conversou com a clínica, entre 8h e 20h, no fuso da clínica. Recomendamos um número reserva: se houver bloqueio, começamos a reconexão nele em até 1 dia útil depois de termos acesso ao aparelho."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A assistente segue as regras do CFM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ela foi feita para elas: se apresenta na primeira resposta como a assistente virtual da clínica e, se perguntarem, diz que não é uma pessoa; cuida só do administrativo e passa para a equipe tudo o que exige o profissional. A Resolução CFM nº 2.454/2026 cita a IA de agendamento de consultas como exemplo de baixo risco (Anexo II). O que a clínica divulga continua sendo responsabilidade do médico."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+<a href="#conteudo" class="sr pular">Pular para o conteúdo</a>
+
+<!-- ===================== CABEÇALHO ===================== -->
+<header class="topo" id="topo">
+  <div class="wrap">
+    <a href="/" class="marca" aria-label="RXSync, página inicial"><span class="marca-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>RXSync</a>
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="#teste-ao-vivo">Teste a assistente</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#recursos">O que faz</a>
+      <a href="#seguranca">Segurança</a>
+      <a href="#planos">Preços</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="/guias/" data-guias>Guias</a>
+    </nav>
+    <div class="topo-acoes">
+      <a href="/painel/" class="link-entrar"><svg class="ic-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg>Já sou cliente</a>
+      <a href="/contratar.html" class="btn btn-prim btn-sm topo-cta" data-teste="gestao" data-origem="topo">Começar grátis</a>
+      <button type="button" class="btn-menu" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+    </div>
+  </div>
+  <div class="menu-m" id="mobile-menu">
+    <a class="item" href="#teste-ao-vivo">Teste a assistente</a>
+    <a class="item" href="#como-funciona">Como funciona</a>
+    <a class="item" href="#recursos">O que faz</a>
+    <a class="item" href="/painel-da-clinica/">O painel da clínica</a>
+    <a class="item" href="#seguranca">Segurança</a>
+    <a class="item" href="#planos">Preços</a>
+    <a class="item" href="#duvidas">Dúvidas</a>
+    <a class="item" href="/guias/" data-guias>Guias</a>
+    <button type="button" class="item" data-chat-menu>Falar no chat</button>
+    <div class="acoes">
+      <a href="/contratar.html" class="btn btn-prim" data-teste="gestao" data-origem="menu_mobile">Começar grátis</a>
+      <a href="/painel/" class="btn btn-sec">Entrar no painel</a>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<!-- ===================== ABERTURA ===================== -->
+<section class="hero" data-abertura aria-labelledby="titulo-hero">
+  <div class="wrap hero-grade">
+    <div class="hero-texto">
+      <h1 id="titulo-hero">A assistente virtual <span>que atende o WhatsApp</span> da sua clínica</h1>
+      <p class="lead">Responde e marca a consulta a qualquer hora, e manda o lembrete.</p>
+      <div class="hero-ctas acoes-par">
+        <a href="/contratar.html" class="btn btn-prim" data-teste="gestao" data-origem="hero">Começar grátis</a>
+        <a href="#teste-ao-vivo" class="btn btn-sec" data-cta="hero_testar_assistente">Testar aqui</a>
+      </div>
+      <p class="hero-micro">7 dias grátis, contados de quando entra no ar</p>
+    </div>
+    <div class="noite">
+      <div class="palco" id="palco">
+        <p class="noite-hora"><span>Terça-feira, 23:47</span><span>Conversa de exemplo</span></p>
+        <div class="falas" role="img" aria-label="Exemplo de conversa: às 23h47 uma paciente pede horário pelo WhatsApp, a assistente oferece duas opções, a paciente escolhe e a consulta fica marcada.">
+          <div class="b b-out" data-passo="1">Oi! Tem horário com a Dra. Ana essa semana? De manhã, se der</div>
+          <div class="b b-in" data-passo="2">Oi, Juliana! Sou a assistente virtual da Clínica Bem Estar. Com a Dra. Ana, tenho quinta às 9h30 ou sexta às 8h. <span class="junto">Qual fica melhor?</span></div>
+          <div class="b b-out" data-passo="3">Quinta 9h30, por favor</div>
+        </div>
+        <div class="dia" data-passo="4" role="img" aria-label="Na agenda da clínica, quinta-feira: a consulta de Juliana M., às 9h30, com a Dra. Ana, marcada pela assistente.">
+          <p class="dia-tit"><span>Agenda, quinta-feira</span><span class="dia-ok"><svg class="ic-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Marcada</span></p>
+          <div class="hora hora-extra"><b>08:00</b><span>Diego F.<small>Retorno com o Dr. Rui</small></span></div>
+          <div class="hora hora-nova"><b>09:30</b><span>Juliana M.<small>Consulta com a Dra. Ana</small></span></div>
+          <div class="hora hora-extra"><b>11:00</b><span>Gabriela L.<small>Retorno com a Dra. Ana</small></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TESTE AO VIVO =====================
+     A pessoa faz o papel do paciente numa clínica de exemplo só, fixa e inventada (rxsync-sistema DEC-475). A conversa já
+     está aberta; depois da primeira mensagem, entra o pedido do nome e do WhatsApp, e só então a IA responde.
+     Backend: workflow 40 do n8n (/webhook/mini-teste-iniciar e /webhook/mini-teste-mensagem). As sugestões mostram um nome
+     curto e mandam a frase inteira (data-fala). -->
+<section class="sec sec-clara mt-sec" id="teste-ao-vivo" aria-labelledby="titulo-mt">
+  <div class="wrap mt-grade">
+    <div class="sec-head">
+      <h2 class="h2" id="titulo-mt">Faça o papel do paciente</h2>
+      <p class="lead">Quem responde é a mesma IA que atende no WhatsApp das clínicas.</p>
+    </div>
+    <div class="mt-card">
+      <div class="mt-chat">
+        <div class="wa-topo">
+          <span class="wa-av" aria-hidden="true">VM</span>
+          <div><div class="wa-nome">Clínica Vila Modelo</div><div class="wa-sub">clínica de exemplo</div></div>
+          <span class="mt-selo">Teste</span>
+        </div>
+        <p class="mt-aviso"><span>Você é o paciente.</span> <span class="mt-cont" id="mtCont" aria-live="polite">5 mensagens</span></p>
+        <div class="wa-corpo mt-msgs" id="mtMsgs" role="log" aria-label="Conversa de teste" tabindex="0">
+          <div class="b b-in">Oi! Sou a assistente virtual da Clínica Vila Modelo. O que você quer marcar? Pode ser odontologia, pediatria, fisioterapia ou outra especialidade.</div>
+          <form class="b b-in mt-contato" id="mtContato" aria-label="Seu nome e WhatsApp" novalidate hidden>
+            <input type="text" id="mt_empresa_site" tabindex="-1" autocomplete="off" aria-hidden="true" class="isca">
+            <p class="mt-para"><strong>Para que serve:</strong> a RXSync fala com você sobre este teste e a RXSync. O teste só continua com o nome, o WhatsApp e o aceite. Para parar depois, responda “pare”.</p>
+            <div class="mt-dois">
+              <div class="campo"><label for="mt_nome">Seu nome</label><input type="text" id="mt_nome" maxlength="60" autocomplete="name"></div>
+              <div class="campo"><label for="mt_telefone">Seu WhatsApp, com DDD</label><input type="tel" id="mt_telefone" maxlength="20" autocomplete="tel-national" inputmode="tel" placeholder="(48) 99999-9999"></div>
+            </div>
+            <label class="caixa-wa"><input type="checkbox" id="mt_aceite_whatsapp"><span>Aceito que a RXSync fale comigo pelo WhatsApp, inclusive pela assistente virtual dela.</span></label>
+            <p id="mtErro" class="erro-form hidden" role="alert"></p>
+            <button type="submit" id="mtBtn" class="btn btn-prim btn-full">Continuar o teste</button>
+            <button type="button" id="mtRecusar" class="mt-link">Prefiro não informar</button>
+            <p class="privac"><span>Não escreva dados de saúde de verdade. O teste é apagado em até 90 dias. Veja a <a href="/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></p>
+          </form>
+        </div>
+        <div class="mt-sug" id="mtSug" role="group" aria-label="Sugestões para começar">
+          <button type="button" data-fala="Quero marcar um dentista">Dentista</button>
+          <button type="button" data-fala="Preciso de pediatra">Pediatra</button>
+          <button type="button" data-fala="Quero fazer fisioterapia">Fisioterapia</button>
+          <button type="button" data-fala="Vocês atendem convênio?">Convênio</button>
+        </div>
+        <form class="wa-barra" id="mtEnvio">
+          <label for="mtTexto" class="sr">Sua mensagem, como paciente</label>
+          <input type="text" id="mtTexto" class="wa-campo mt-input" maxlength="500" autocomplete="off" enterkeyhint="send" placeholder="Escreva como paciente">
+          <button type="submit" class="wa-env" id="mtEnv" aria-label="Enviar"><svg class="ic-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>
+        </form>
+        <div class="mt-fim" id="mtFim" hidden>
+          <div id="mtFimTeste">
+            <strong>Gostou? Leve para a sua clínica.</strong>
+            <p>Com os seus horários, valores e convênios, por 7 dias grátis, sem cartão.</p>
+            <a href="/contratar.html" class="btn btn-prim btn-full" data-teste="gestao" data-origem="mini_teste">Começar grátis</a>
+            <button type="button" class="mt-link" data-form-plano="">Falar com alguém</button>
+            <button type="button" class="mt-link" id="mtOutro">Fazer outro teste</button>
+          </div>
+          <div id="mtFimRecusa" hidden>
+            <button type="button" class="btn btn-sec btn-full" id="mtVoltar">Voltar ao teste</button>
+            <a href="/painel-da-clinica/" class="btn btn-sec btn-full" data-cta="mini_teste_ver_painel">Ver o painel</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== O QUE ELA FAZ ===================== -->
+<section class="sec" id="recursos" aria-labelledby="titulo-recursos">
+  <span id="solucao" class="ancora"></span>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" id="titulo-recursos">O que a assistente faz no WhatsApp</h2>
+    </div>
+    <div class="momentos">
+      <article class="momento">
+        <div class="momento-txt"><h3>Responde na hora</h3><p>Valores, convênios e horários, também à noite e no feriado.</p></div>
+        <div class="falas" role="img" aria-label="Exemplo de conversa: às 20h14, o paciente pergunta o valor da consulta e a assistente responde com o preço e as formas de pagamento."><p class="falas-dia">20:14</p>
+          <div class="b b-out">Boa noite! Quanto é a primeira consulta? Aceitam cartão?</div>
+          <div class="b b-in">A primeira consulta é R$&nbsp;380, e o retorno em até 30 dias é sem custo. Pode ser no Pix, no débito ou no crédito em até 3 vezes. Quer ver os horários?</div></div>
+      </article>
+      <article class="momento">
+        <div class="momento-txt"><h3>Lembra e confirma</h3><p>O lembrete sai no horário que você escolher.</p></div>
+        <div class="falas" role="img" aria-label="Exemplo de conversa: na véspera, a assistente virtual da clínica lembra o paciente da consulta das 14:00, ele responde que confirma e ela agradece."><p class="falas-dia">Na véspera, 14:00</p>
+          <div class="b b-in">Olá, Rafael! Aqui é a assistente virtual de Vila Modelo Odontologia. Passando para lembrar da sua consulta amanhã, às 14:00. Você consegue comparecer? Se sim, é só responder <strong>confirmo</strong>.</div>
+          <div class="b b-out">Confirmo</div>
+          <div class="b b-in">Obrigada por confirmar, Rafael!</div></div>
+      </article>
+      <article class="momento">
+        <div class="momento-txt"><h3>Chama a equipe</h3><p>Quem pede uma pessoa passa para a recepção, e ela para de responder.</p></div>
+        <div class="falas" role="img" aria-label="Exemplo de conversa: o paciente pede para falar com uma pessoa, a assistente avisa a equipe e a equipe assume a conversa."><p class="falas-dia">09:05</p>
+          <div class="b b-out">Quero falar com uma pessoa</div>
+          <div class="b b-in">Claro! Já avisei a equipe, e alguém continua com você por aqui.</div>
+          <p class="falas-dia">A equipe assumiu a conversa</p></div>
+      </article>
+    </div>
+    <details class="dobra"><summary>Tudo o que ela faz</summary>
+      <div class="dobra-corpo">
+        <p class="dobra-nota">Ela se apresenta como assistente virtual, fala com o tom da sua clínica e cuida só da parte administrativa.</p>
+        <h3 class="dobra-tit">Em todos os planos</h3>
+        <div class="linhas">
+          <article class="recurso"><h4>Responde na hora, 24 horas</h4><p>Valores, convênios, endereço e horários, também à noite, no fim de semana e no feriado.</p></article>
+          <article class="recurso"><h4>Marca e remarca no chat</h4><p>Oferece os horários livres e confirma ali mesmo, sem link nem aplicativo.</p></article>
+          <article class="recurso"><h4>Lembra e confirma presença</h4><p>Lembretes nos horários que você escolher. O paciente confirma ou cancela respondendo.</p></article>
+          <article class="recurso"><h4>Entende áudio</h4><p>O paciente manda áudio, e ela responde por escrito.</p></article>
+          <article class="recurso"><h4>Fala do jeito da clínica</h4><p>Você escreve a primeira mensagem e as informações extras no painel, e ela segue o tom da sua clínica.</p></article>
+          <article class="recurso"><h4>Urgência vai para a equipe</h4><p>Quando aparece o que você definiu como urgência, ela manda a sua orientação e avisa a equipe na hora.</p></article>
+          <article class="recurso"><h4>Link de pagamento</h4><p>Se você quiser, ela manda o link de pagamento depois de marcar.</p></article>
+          <article class="recurso"><h4>A equipe assume quando quiser</h4><p>Basta responder o paciente: ela fica em silêncio na conversa. No WhatsApp da clínica, com o histórico de sempre. Você também lista números que ela não responde, como família e fornecedores.</p></article>
+          <article class="recurso"><h4>Sua agenda ou a nossa</h4><p>A agenda vem pronta no painel. Só o Reservio conecta direto; o Google Agenda entra por arquivo. A agenda de outro sistema pode ser trazida para a da RXSync, com ajuda da equipe, ou a assistente envia o link de agendamento da clínica.</p></article>
+        </div>
+        <h3 class="dobra-tit">No plano Gestão</h3>
+        <p class="dobra-nota">No teste grátis, você usa tudo isso também.</p>
+        <div class="linhas">
+          <article class="recurso"><h4>Lista de espera</h4><p>Quando alguém cancela, ela oferece o horário para quem espera uma vaga.</p></article>
+          <article class="recurso"><h4>Avaliação no Google</h4><p>Depois da consulta, pergunta como foi e convida a avaliar no Google, qualquer que seja a nota. Nota baixa avisa você.</p></article>
+          <article class="recurso"><h4>Retornos e quem sumiu</h4><p>Avisa quem passou do prazo de retorno e convida quem não volta há um tempo, com limite por dia.</p></article>
+          <article class="recurso"><h4>Agenda por profissional</h4><p>Cada profissional com seus horários, e cada tipo de consulta com a sua duração.</p></article>
+          <article class="recurso"><h4>Perguntas antes de agendar</h4><p>Faz as perguntas que você cadastrar e anota as respostas para a equipe.</p></article>
+          <article class="recurso"><h4>Lê fotos e PDFs</h4><p>Pedido de exame, carteirinha e guia: organiza os dados administrativos, sem interpretar o conteúdo clínico.</p></article>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ===================== O PAINEL DA CLÍNICA (#gestao; leva a /painel-da-clinica/, rxsync-sistema DEC-201) ===================== -->
+<section class="sec sec-clara" id="gestao" aria-labelledby="titulo-dono">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" id="titulo-dono">O painel da clínica</h2>
+      <p class="lead">Agenda e resultados num lugar só, em todos os planos.</p>
+    </div>
+    <div class="tour" data-tour>
+      <div class="tour-abas" role="tablist" aria-label="Telas do painel">
+        <button class="tour-aba" role="tab" type="button" id="aba-hoje" aria-controls="tela-hoje" aria-selected="true" tabindex="0">Hoje</button>
+        <button class="tour-aba" role="tab" type="button" id="aba-agenda" aria-controls="tela-agenda" aria-selected="false" tabindex="-1">Agenda</button>
+        <button class="tour-aba" role="tab" type="button" id="aba-pacientes" aria-controls="tela-pacientes" aria-selected="false" tabindex="-1">Pacientes</button>
+        <button class="tour-aba" role="tab" type="button" id="aba-resultados" aria-controls="tela-resultados" aria-selected="false" tabindex="-1">Resultados</button>
+      </div>
+      <div class="tour-tela">
+        <figure id="tela-hoje">
+          <div class="janela"><picture><source media="(max-width: 699px)" srcset="/assets/painel-da-clinica/hoje-cel.webp" width="780" height="1480"><img src="/assets/painel-da-clinica/hoje-pc.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Tela Hoje do painel: Precisa de você, com um pedido de pessoa, e as consultas do dia"></picture></div>
+          <figcaption>Quem pediu uma pessoa vem antes das consultas do dia. Clínica de exemplo.</figcaption>
+        </figure>
+        <figure id="tela-agenda">
+          <div class="janela"><picture><source media="(max-width: 699px)" srcset="/assets/painel-da-clinica/agenda-cel.webp" width="780" height="1480"><img src="/assets/painel-da-clinica/agenda-pc.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Agenda do painel: as consultas do dia, de quem a assistente marcou e de quem a equipe marcou"></picture></div>
+          <figcaption>O que a assistente e a equipe marcaram, na mesma agenda. Clínica de exemplo.</figcaption>
+        </figure>
+        <figure id="tela-pacientes">
+          <div class="janela"><picture><source media="(max-width: 699px)" srcset="/assets/painel-da-clinica/pacientes-cel.webp" width="780" height="1480"><img src="/assets/painel-da-clinica/pacientes-pc.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Tela Pacientes: a busca e a lista de pacientes com a próxima consulta, com os telefones escondidos"></picture></div>
+          <figcaption>A lista de pacientes, com a próxima consulta de cada um. Clínica de exemplo.</figcaption>
+        </figure>
+        <figure id="tela-resultados">
+          <div class="janela"><picture><source media="(max-width: 699px)" srcset="/assets/painel-da-clinica/resultados-cel.webp" width="780" height="1480"><img src="/assets/painel-da-clinica/resultados-pc.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Tela Resultados do painel: conversas, consultas marcadas pela assistente e pela equipe e a comparação com o período anterior"></picture></div>
+          <figcaption>Conversas e consultas marcadas, comparadas com o período anterior. Clínica de exemplo.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <a href="/painel-da-clinica/" class="link" data-cta="painel_ver_por_dentro">Conhecer o painel <svg class="ic-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    <details class="dobra"><summary>O que você controla</summary>
+      <div class="dobra-corpo"><div class="linhas duas">
+        <article class="recurso"><h4>Resultados com gráficos</h4><p>Conversas, consultas marcadas, confirmações, cancelamentos e tempo da 1ª resposta.</p></article>
+        <article class="recurso"><h4>Agenda no painel</h4><p>A mesma que a recepção usa.</p></article>
+        <article class="recurso"><h4>O que a assistente responde</h4><p>Mudou um valor ou um horário, você altera e a assistente já responde com a informação nova.</p></article>
+        <article class="recurso"><h4>Assistente de gestão</h4><p>Pergunte sobre a agenda, peça para bloquear horários ou mudar um preço. Antes de mudar algo, ele mostra o que vai mudar e pede a sua confirmação, e dá para desfazer por 24 horas. No plano Gestão, também pelo seu WhatsApp, com o resumo da agenda no horário que você escolher.</p></article>
+      </div></div>
+    </details>
+  </div>
+</section>
+
+<!-- ===================== CALCULADORA ===================== -->
+<section class="sec" id="calculadora" aria-labelledby="titulo-calc">
+  <span id="problema" class="ancora"></span>
+  <span id="dores" class="ancora"></span>
+  <div class="wrap">
+    <div class="calc">
+      <div class="calc-res">
+        <h2 class="h2" id="titulo-calc">Quanto custa não responder?</h2>
+        <div aria-live="polite">
+          <p class="grande"><span id="r-valor">R$&nbsp;3.900</span></p>
+          <p class="comp">por mês, em <b id="r-cons">13 consultas</b> que podem estar ficando para trás. <b id="r-paga">1 consulta paga</b> a mensalidade do Essencial (R$&nbsp;299).</p>
+        </div>
+      </div>
+      <div class="calc-ent">
+        <div class="campo-r">
+          <label for="c-msgs">Pacientes sem resposta na semana <output id="o-msgs" for="c-msgs">10</output></label>
+          <input type="range" id="c-msgs" min="1" max="60" step="1" value="10">
+        </div>
+        <div class="campo-r">
+          <label for="c-taxa">Quantos marcariam <output id="o-taxa" for="c-taxa">30%</output></label>
+          <input type="range" id="c-taxa" min="5" max="80" step="5" value="30">
+        </div>
+        <div class="campo-r">
+          <label for="c-valor">Valor da consulta <output id="o-valor" for="c-valor">R$&nbsp;300</output></label>
+          <input type="range" id="c-valor" min="100" max="1500" step="50" value="300">
+        </div>
+        <a href="/contratar.html" class="btn btn-sec" data-teste="essencial" data-origem="calculadora">Começar grátis</a>
+        <p class="aviso">Estimativa com os seus números (semana × 4,3), não uma promessa de resultado.</p>
+      </div>
+    </div>
+    <div class="numeros">
+      <article class="numero">
+        <h3>8 em cada 10</h3>
+        <p>consumidores brasileiros preferem falar com empresas por mensagem.</p>
+        <p class="fonte">Fonte: <a href="https://whatsappbusiness.com/pt-br/resources/resource-library/business-messaging-brazil-bcg/" target="_blank" rel="noopener">Meta e BCG</a></p>
+      </article>
+      <article class="numero">
+        <h3>De 21% para 15%</h3>
+        <p>de faltas com lembrete por mensagem, numa revisão de 21 estudos (2016).</p>
+        <p class="fonte">Fonte: <a href="https://bmjopen.bmj.com/content/6/10/e012116" target="_blank" rel="noopener">BMJ Open</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== COMO FUNCIONA ===================== -->
+<section class="sec sec-linha" id="como-funciona" aria-labelledby="titulo-como">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" id="titulo-como">No ar em 3 passos</h2>
+    </div>
+    <ol class="passos">
+      <li class="passo"><span class="n">1</span><h3>Crie a conta</h3><p>Nome, e-mail e WhatsApp da clínica. Leva poucos minutos.</p></li>
+      <li class="passo"><span class="n">2</span><h3>Conte sobre a clínica</h3><p>Um formulário guiado, de cerca de 10 minutos. Se quiser, o responsável técnico registra a aprovação ali mesmo.</p></li>
+      <li class="passo"><span class="n">3</span><h3>Conecte o WhatsApp</h3><p>Leia um QR Code com o celular da clínica. Antes, você pode testar.</p></li>
+    </ol>
+    <div class="acoes-par pilha">
+      <a href="/contratar.html" class="btn btn-prim" data-teste="gestao" data-origem="como_funciona">Começar grátis</a>
+      <a href="#contato" class="btn btn-sec" data-form-plano="" data-parar>Pedir demonstração</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SEGURANÇA ===================== -->
+<section class="sec sec-clara" id="seguranca" aria-labelledby="titulo-seg">
+  <div class="wrap seg-grade">
+    <div class="sec-head">
+      <h2 class="h2" id="titulo-seg">Feita para as regras da saúde</h2>
+      <p class="docs"><a href="/termos/2026-12-v19.html" class="link" target="_blank" rel="noopener">Termos de Uso</a><a href="/privacidade.html" class="link" target="_blank" rel="noopener">Política de Privacidade</a></p>
+    </div>
+    <div>
+      <div class="seg">
+        <article><h3>Só o administrativo</h3><p>Não interpreta exames nem orienta tratamento.</p></article>
+        <article><h3>Os dados são da sua clínica</h3><p>Pela LGPD, a clínica é a controladora, e a RXSync, a operadora.</p></article>
+        <article><h3>A resolução do CFM sobre IA</h3><p>A nº 2.454/2026 classifica a IA de agendamento como de baixo risco.</p></article>
+      </div>
+      <details class="dobra"><summary>CFM e LGPD em detalhe</summary>
+        <div class="dobra-corpo">
+          <div class="linhas duas">
+            <article class="recurso"><h4>Só o administrativo</h4><p>Não interpreta exames, não orienta tratamento e passa para a equipe o que precisa do profissional.</p></article>
+            <article class="recurso"><h4>Resolução CFM nº 2.454/2026</h4><p>A Resolução CFM nº 2.454/2026 classifica a IA de agendamento como de baixo risco (Anexo II). A assistente se apresenta como atendimento automatizado e cuida só do administrativo. Nas outras áreas da saúde, valem também as regras do seu conselho.</p></article>
+            <article class="recurso"><h4>LGPD</h4><p>Pela LGPD, a clínica é a controladora e a RXSync, a operadora: usamos os dados só para prestar o serviço. Eles são apagados 15 dias depois do fim do contrato ou do teste.</p></article>
+            <article class="recurso"><h4>IA com transferência informada</h4><p>Só o trecho necessário da conversa vai ao provedor de IA, no exterior, como dizem os Termos e a Política de Privacidade.</p></article>
+          </div>
+          <dl class="ficha">
+            <div><dt>Onde os dados ficam</dt><dd>No Brasil, num datacenter em São Paulo</dd></div>
+            <div><dt>Conexão e acesso</dt><dd>Criptografia em trânsito (TLS) e um acesso para cada pessoa da equipe</dd></div>
+            <div><dt>Documento público</dt><dd><a href="/material/clinica/" target="_blank" rel="noopener">Apresentação para clínicas</a></dd></div>
+            <div><dt>Quem responde</dt><dd>RXSync Tecnologia e Automação em Saúde, CNPJ 52.970.673/0001-78</dd></div>
+          </dl>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PLANOS ===================== -->
+<section class="sec" id="planos" aria-labelledby="titulo-planos">
+  <span id="precos" class="ancora"></span>
+  <div class="wrap">
+    <div class="sec-head planos-cab">
+      <div>
+        <h2 class="h2" id="titulo-planos">Preço fixo por mês</h2>
+        <p class="lead">7 dias grátis, sem cartão, com tudo do Gestão. Você só paga se continuar.</p>
+      </div>
+      <div class="ciclo-lugar">
+        <div class="ciclo" role="group" aria-label="Forma de pagamento">
+          <button type="button" data-ciclo="mensal" aria-pressed="true">Mensal</button>
+          <button type="button" data-ciclo="anual" aria-pressed="false">Anual</button>
+        </div>
+        <p class="ciclo-nota" data-mensal="Até 2 meses grátis no anual" data-anual="Contrato de 12 meses">Até 2 meses grátis no anual</p>
+      </div>
+    </div>
+
+    <div class="planos">
+      <article class="plano">
+        <h3>Essencial</h3>
+        <p class="para">Para quem quer parar de perder pacientes no WhatsApp.</p>
+        <div class="preco"><span class="moeda">R$</span><span class="val" data-mensal="299" data-anual="269,10">299</span><span class="per">/mês</span></div>
+        <p class="preco-sub" data-mensal="Sem fidelidade" data-anual="12x ou R$&nbsp;2.990 à vista">Sem fidelidade</p>
+        <button type="button" class="btn btn-sec btn-full" data-contratar="essencial" data-rotulo="Essencial">Começar grátis</button>
+        <details class="dobra dobra-p"><summary>O que inclui</summary>
+        <ul class="inc">
+          <li><svg class="ic-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Atendimento 24 horas por texto e áudio</li>
+          <li><svg class="ic-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Agenda da RXSync, com exportação e importação por planilha</li>
+          <li><svg class="ic-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Lembretes com confirmação e cancelamento</li>
+          <li><svg class="ic-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Urgências avisadas na hora</li>
+          <li><svg class="ic-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Link de pagamento depois de marcar</li>
+          <li><svg class="ic-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Painel com resultados</li>
+          <li><svg class="ic-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Espaço para instruções extras: até 500 letras</li>
+          <li><svg class="ic-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Profissional da RXSync responsável pela sua conta</li>
+          <li><svg class="ic-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Treinamento da equipe (até 90 minutos)</li>
+        </ul>
+        </details>
+      </article>
+
+      <article class="plano dest">
+        <h3>Gestão <span class="tag">Recomendado</span></h3>
+        <p class="para">Para encher a agenda e gastar menos tempo com gestão.</p>
+        <div class="preco"><span class="moeda">R$</span><span class="val" data-mensal="599" data-anual="539,10">599</span><span class="per">/mês</span></div>
+        <p class="preco-sub" data-mensal="Sem fidelidade" data-anual="12x ou R$&nbsp;5.990 à vista">Sem fidelidade</p>
+        <button type="button" class="btn btn-prim btn-full" data-contratar="gestao" data-rotulo="Gestão">Começar grátis</button>
+        <details class="dobra dobra-p"><summary>O que inclui</summary>
+        <ul class="inc">
+          <li class="forte"><svg class="ic-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Tudo do Essencial, e mais:</li>
+          <li><svg class="ic-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Lista de espera</li>
+          <li><svg class="ic-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Avaliação no Google para todos os pacientes</li>
+          <li><svg class="ic-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Avisos de retorno e convite para quem sumiu</li>
+          <li><svg class="ic-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Agenda por profissional e duração por tipo de consulta</li>
+          <li><svg class="ic-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Perguntas antes de agendar</li>
+          <li><svg class="ic-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Leitura de fotos e PDFs, só dados administrativos</li>
+          <li><svg class="ic-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Aba Pacientes, com importação por planilha</li>
+          <li><svg class="ic-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Assistente de gestão também no seu WhatsApp</li>
+          <li><svg class="ic-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Instruções extras: até 2.000 letras</li>
+          <li class="breve"><svg class="ic-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Em implantação, sem custo extra quando chegar: integração com o sistema de gestão que tenha API aberta e acompanhamento de orçamentos.</li>
+        </ul>
+        </details>
+      </article>
+
+      <article class="plano">
+        <h3>Enterprise</h3>
+        <p class="para">Para redes e operações com várias unidades.</p>
+        <div class="preco"><span class="val">Sob consulta</span></div>
+        <p class="preco-sub">Escopo e condições em proposta</p>
+        <button type="button" class="btn btn-sec btn-full" data-form-plano="Enterprise">Pedir proposta</button>
+        <details class="dobra dobra-p"><summary>O que inclui</summary>
+        <ul class="inc">
+          <li class="forte"><svg class="ic-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Tudo do Gestão, e mais:</li>
+          <li><svg class="ic-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>API para o sistema da clínica ler a agenda e pedir mensagens</li>
+          <li><svg class="ic-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Envio pelo WhatsApp da clínica das mensagens pedidas pela API</li>
+          <li><svg class="ic-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Avisos automáticos para o sistema da clínica quando a assistente marca, remarca ou cancela</li>
+          <li><svg class="ic-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Escopo e prazos de atendimento na proposta</li>
+          <li><svg class="ic-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Instruções extras: até 10.000 letras</li>
+        </ul>
+        </details>
+      </article>
+    </div>
+
+    <p class="planos-nota">Essencial e Gestão: até 5.000 mensagens/mês</p>
+
+    <div class="planos-dobras">
+      <details class="dobra"><summary>Comparar os planos</summary>
+        <div class="dobra-corpo comparar">
+      <table role="table">
+        <caption class="sr">Compare os planos</caption>
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">O que inclui</th><th scope="col" role="columnheader">Essencial</th><th scope="col" role="columnheader">Gestão</th><th scope="col" role="columnheader">Enterprise</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th scope="row" role="rowheader">Atendimento 24 horas, por texto e áudio</th><td role="cell">Sim</td><td role="cell">Sim</td><td role="cell">Sim</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Agenda, lembretes e confirmação de presença</th><td role="cell">Sim</td><td role="cell">Sim</td><td role="cell">Sim</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Link de pagamento depois de marcar</th><td role="cell">Sim</td><td role="cell">Sim</td><td role="cell">Sim</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Até 3 pessoas da equipe no painel</th><td role="cell">Sim</td><td role="cell">Sim</td><td role="cell">Sim</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Lista de espera e agenda por profissional</th><td role="cell"><span aria-hidden="true">—</span><span class="sr">Não</span></td><td role="cell">Sim</td><td role="cell">Sim</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Pacientes, avaliação no Google e retornos</th><td role="cell"><span aria-hidden="true">—</span><span class="sr">Não</span></td><td role="cell">Sim</td><td role="cell">Sim</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Assistente de gestão no painel</th><td role="cell">Sim</td><td role="cell">Sim</td><td role="cell">Sim</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Assistente de gestão no seu WhatsApp</th><td role="cell"><span aria-hidden="true">—</span><span class="sr">Não</span></td><td role="cell">Sim</td><td role="cell">Sim</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">API para o sistema da clínica</th><td role="cell"><span aria-hidden="true">—</span><span class="sr">Não</span></td><td role="cell"><span aria-hidden="true">—</span><span class="sr">Não</span></td><td role="cell">Sim</td></tr>
+        </tbody>
+      </table>
+        </div>
+      </details>
+      <details class="dobra"><summary>Implantação completa <span class="extra">R$&nbsp;999<span class="extra-op">, opcional</span></span></summary>
+        <div class="dobra-corpo">
+          <ul class="pontos">
+            <li>Paga uma vez só: configuramos a assistente com você e deixamos o WhatsApp e o painel prontos.</li>
+            <li>1 ano de suporte no WhatsApp, em dias úteis, para mudanças na configuração.</li>
+            <li>No teste grátis, só é cobrada se você continuar. Sem ela, você configura pelo formulário e pelo painel.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="dobra"><summary>Condições e limites</summary>
+        <div class="dobra-corpo">
+          <ul class="pontos">
+            <li>A RXSync devolve o que você pagou se desistir em até 7 dias.</li>
+            <li>Mensal: cancele com 30 dias de aviso, sem multa.</li>
+            <li>Anual: 12x de R$&nbsp;269,10 ou R$&nbsp;2.990 à vista no Essencial, e 12x de R$&nbsp;539,10 ou R$&nbsp;5.990 à vista no Gestão (12 meses pelo preço de 10), com contrato de 12 meses.</li>
+            <li>Troca de plano e ajustes pelo painel.</li>
+            <li>Em todos os planos: até 3 pessoas da equipe no painel, cada uma com o próprio acesso.</li>
+            <li>No Essencial e no Gestão: até 5.000 mensagens por mês. Contamos cada mensagem enviada ou recebida pela assistente (cerca de 166 por dia). Podemos avisar perto do limite e, se passar, só cobramos a mais com o seu aceite por escrito.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DÚVIDAS ===================== -->
+<section class="sec" id="duvidas" aria-labelledby="titulo-faq">
+  <span id="faq" class="ancora"></span>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" id="titulo-faq">Perguntas frequentes</h2>
+    </div>
+    <div class="faq-duas">
+    <div class="faq-wrap">
+      <div class="faq-tabs" role="tablist" aria-label="Categorias de perguntas">
+        <button type="button" role="tab" class="faq-tab" id="faq-tab-0" data-faq-tab="0" aria-controls="faq-panel-0" aria-selected="true" tabindex="0">A RXSync</button>
+        <button type="button" role="tab" class="faq-tab" id="faq-tab-1" data-faq-tab="1" aria-controls="faq-panel-1" aria-selected="false" tabindex="-1">Atendimento</button>
+        <button type="button" role="tab" class="faq-tab" id="faq-tab-2" data-faq-tab="2" aria-controls="faq-panel-2" aria-selected="false" tabindex="-1">Agenda</button>
+        <button type="button" role="tab" class="faq-tab" id="faq-tab-3" data-faq-tab="3" aria-controls="faq-panel-3" aria-selected="false" tabindex="-1">Começar</button>
+        <button type="button" role="tab" class="faq-tab" id="faq-tab-4" data-faq-tab="4" aria-controls="faq-panel-4" aria-selected="false" tabindex="-1">Preço e contrato</button>
+        <button type="button" role="tab" class="faq-tab" id="faq-tab-5" data-faq-tab="5" aria-controls="faq-panel-5" aria-selected="false" tabindex="-1">WhatsApp e dados</button>
+      </div>
+      <div class="faq-panel" id="faq-panel-0" role="tabpanel" aria-labelledby="faq-tab-0">
+        <div class="faq-item">
+          <button type="button" data-faq aria-expanded="false" aria-controls="faq-r-0-0">O que é a RXSync?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="faq-content" id="faq-r-0-0"><div><p>A RXSync é uma assistente virtual com inteligência artificial que atende os pacientes da clínica pelo WhatsApp, a qualquer hora. Ela responde valores, convênios e horários, marca e remarca consultas na agenda inclusa, manda lembretes com confirmação de presença e passa para a equipe quem pede uma pessoa.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" data-faq aria-expanded="false" aria-controls="faq-r-0-1">Para quem é?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="faq-content" id="faq-r-0-1"><div><p>É para clínicas e consultórios com hora marcada que recebem pacientes pelo WhatsApp: médicos, dentistas, psicólogos, fisioterapeutas e clínicas de estética, entre outros. Serve para quem atende sozinho e para clínicas com recepção.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" data-faq aria-expanded="false" aria-controls="faq-r-0-2">Quanto custa?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="faq-content" id="faq-r-0-2"><div><p>O Essencial custa R$&nbsp;299 por mês, e o Gestão, R$&nbsp;599 por mês. No anual, o Essencial sai por 12x de R$&nbsp;269,10 ou R$&nbsp;2.990 à vista, e o Gestão, por 12x de R$&nbsp;539,10 ou R$&nbsp;5.990 à vista. A Implantação completa, opcional, custa R$&nbsp;999, uma vez só. Os primeiros 7 dias são grátis, sem cartão.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" data-faq aria-expanded="false" aria-controls="faq-r-0-3">Como funciona?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="faq-content" id="faq-r-0-3"><div><p>Você cria a conta em https://rxsync.com.br/contratar.html com o seu nome, o e-mail e o WhatsApp da clínica, confirmados por um código no e-mail, sem senha, sem cartão e sem plano para escolher agora. No painel, conta como a clínica funciona em "Sobre a clínica" e conecta o WhatsApp da clínica pelo código que o painel mostra (ou por um QR Code). A partir daí, a assistente responde os pacientes com o que você cadastrou, marca na agenda da RXSync e avisa a equipe quando o paciente precisa de uma pessoa. Pelo painel, você acompanha tudo e muda o que ela responde. O plano é escolhido depois, no painel.</p></div></div>
+        </div>
+      </div>
+      <div class="faq-panel hidden" id="faq-panel-1" role="tabpanel" aria-labelledby="faq-tab-1">
+        <div class="faq-item">
+          <button type="button" data-faq aria-expanded="false" aria-controls="faq-r-1-0">O paciente percebe que fala com uma assistente virtual?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="faq-content" id="faq-r-1-0"><div><p>Sim, de propósito: ela se apresenta como assistente virtual na primeira mensagem. O que o paciente nota, na prática, é a resposta rápida, a qualquer hora.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" data-faq aria-expanded="false" aria-controls="faq-r-1-1">E se ela responder algo errado para um paciente?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="faq-content" id="faq-r-1-1"><div><p>Ela só responde com o que você cadastrou e aprovou. Antes de entrar no ar, você conversa com ela num ambiente de teste. Depois, sua equipe pode assumir qualquer conversa na hora, e você corrige a informação no painel, que vale para a próxima resposta. O que for clínico ou delicado, ela passa para a equipe.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" data-faq aria-expanded="false" aria-controls="faq-r-1-2">O que ela faz quando chega uma urgência?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="faq-content" id="faq-r-1-2"><div><p>Na configuração, você define o que é urgência para a sua clínica (por exemplo, sangramento ou falta de ar). Quando isso aparece, ela para, manda ao paciente a orientação que você cadastrou e avisa a equipe na hora pelo WhatsApp. Ela não substitui um serviço de emergência.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" data-faq aria-expanded="false" aria-controls="faq-r-1-3">Ela responde dúvidas médicas?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="faq-content" id="faq-r-1-3"><div><p>Não. Ela cuida de agendamento, valores, convênios, horários e pedidos para a equipe. Não interpreta exames, não orienta tratamento e não responde dúvidas clínicas: avisa o paciente que a equipe vai responder.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" data-faq aria-expanded="false" aria-controls="faq-r-1-4">Minha secretária vai ficar sem função?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="faq-content" id="faq-r-1-4"><div><p>Não. A assistente tira da secretária as perguntas que se repetem o dia todo e as mensagens fora do horário. O atendimento de quem está na clínica, os casos delicados e as decisões continuam com a equipe, que assume qualquer conversa quando quiser.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" data-faq aria-expanded="false" aria-controls="faq-r-1-5">E quem prefere falar com uma pessoa?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="faq-content" id="faq-r-1-5"><div><p>Quando o paciente pede uma pessoa, ou o assunto está na lista que você definiu, ela avisa a equipe e para de responder naquela conversa.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" data-faq aria-expanded="false" aria-controls="faq-r-1-6">Uma mensagem automática no WhatsApp da clínica atrapalha a assistente?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="faq-content" id="faq-r-1-6"><div><p>A assistente não responde à mensagem que sai do próprio WhatsApp da clínica, então ela não conversa com a mensagem automática. Mas, quando essa mensagem fica registrada como enviada pela clínica, a assistente entende que a equipe assumiu aquela conversa e fica pelo menos 12 horas sem responder nela: o que o paciente escrever nesse tempo fica para a equipe. Nas outras conversas, ela segue atendendo. Por isso, recomendamos mandar a mensagem de Boas Festas num horário em que a equipe consiga acompanhar as respostas e, enquanto a assistente atende, deixar desligadas as mensagens automáticas do WhatsApp Business, como a saudação e a ausência.</p></div></div>
+        </div>
+      </div>
+      <div class="faq-panel hidden" id="faq-panel-2" role="tabpanel" aria-labelledby="faq-tab-2">
+        <div class="faq-item">
+          <button type="button" data-faq aria-expanded="false" aria-controls="faq-r-2-0">Preciso trocar de sistema?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="faq-content" id="faq-r-2-0"><div><p>Não precisa. A agenda da RXSync vem com todos os planos: a assistente marca ali, e a recepção acompanha e marca também. Das agendas de fora, só o Reservio conecta direto. Com os outros sistemas a RXSync não sincroniza, mas a agenda da clínica pode ser trazida para a agenda da RXSync, por planilha ou arquivo .ics, em Agenda › Ajustes da agenda › Integração e planilhas, e a equipe ajuda; depois de trazida, a agenda que vale é a da RXSync. Para quem não quer trocar, ela pode enviar ao paciente o link de agendamento da própria clínica.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" data-faq aria-expanded="false" aria-controls="faq-r-2-1">Funciona com o iClinic?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="faq-content" id="faq-r-2-1"><div><p>A RXSync não sincroniza com o iClinic: a assistente não grava direto na agenda de lá. Mas a agenda da clínica pode ser trazida para a agenda da RXSync, por planilha ou arquivo .ics, em Agenda › Ajustes da agenda › Integração e planilhas, e a equipe ajuda; depois de trazida, a agenda que vale é a da RXSync. Para quem não quer trocar, ela envia ao paciente o link do agendamento online de vocês.</p></div></div>
+        </div>
+      </div>
+      <div class="faq-panel hidden" id="faq-panel-3" role="tabpanel" aria-labelledby="faq-tab-3">
+        <div class="faq-item">
+          <button type="button" data-faq aria-expanded="false" aria-controls="faq-r-3-0">Preciso entender de inteligência artificial?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="faq-content" id="faq-r-3-0"><div><p>Não. Você responde um formulário guiado sobre a clínica, de cerca de 10 minutos, e a assistente sai configurada. Se travar em alguma parte, a gente te ajuda no passo a passo.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" data-faq aria-expanded="false" aria-controls="faq-r-3-1">Posso testar antes de colocar no WhatsApp da clínica?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="faq-content" id="faq-r-3-1"><div><p>Sim, de três jeitos: aqui na página, com 5 mensagens; no ambiente de teste, antes de conectar; e por 7 dias no WhatsApp da clínica, sem cartão, contados a partir do dia em que ela entra no ar.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" data-faq aria-expanded="false" aria-controls="faq-r-3-2">Serve para dentista, psicólogo, fisioterapeuta ou estética?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="faq-content" id="faq-r-3-2"><div><p>Serve: ela cuida do atendimento administrativo de qualquer clínica ou consultório com hora marcada. As regras de IA do CFM valem para médicos; nas outras áreas, valem também as regras do seu conselho. Você define o que ela responde, e ela passa para a equipe quando o paciente pede uma pessoa.</p></div></div>
+        </div>
+      </div>
+      <div class="faq-panel hidden" id="faq-panel-4" role="tabpanel" aria-labelledby="faq-tab-4">
+        <div class="faq-item">
+          <button type="button" data-faq aria-expanded="false" aria-controls="faq-r-4-0">O que acontece no fim dos 7 dias?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="faq-content" id="faq-r-4-0"><div><p>Durante o teste, você usa tudo do Gestão. No fim, nada é cobrado sozinho: avisamos antes por e-mail. Para continuar, você escolhe o plano no painel e paga a primeira mensalidade (e a Implantação completa, se você a contratou). Se não continuar, a assistente para e o atendimento volta a ser só da equipe; seus dados ficam guardados por 15 dias, para você voltar se quiser, e depois são apagados.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" data-faq aria-expanded="false" aria-controls="faq-r-4-1">Como cancelo?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="faq-content" id="faq-r-4-1"><div><p>No plano mensal, pelo painel, a qualquer momento e sem multa, com 30 dias de aviso. No mensal, se a assistente ainda não entrou no ar, o contrato termina no dia em que você confirma. No anual, o contrato é de 12 meses; se sair antes, paga a diferença para o preço do mensal nos meses usados. Em qualquer plano, a RXSync dá 7 dias depois do primeiro pagamento para desistir, com devolução do que você pagou: basta pedir por qualquer canal de atendimento.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" data-faq aria-expanded="false" aria-controls="faq-r-4-2">Como as mensagens são contadas?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="faq-content" id="faq-r-4-2"><div><p>Conta cada mensagem enviada ou recebida pela assistente. As 5.000 do mês dão cerca de 166 por dia. O consumo aparece no painel; podemos avisar perto do limite e, se passar, só cobramos a mais com o seu aceite por escrito.</p></div></div>
+        </div>
+      </div>
+      <div class="faq-panel hidden" id="faq-panel-5" role="tabpanel" aria-labelledby="faq-tab-5">
+        <div class="faq-item">
+          <button type="button" data-faq aria-expanded="false" aria-controls="faq-r-5-0">Vocês usam a API oficial do WhatsApp?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="faq-content" id="faq-r-5-0"><div><p>A conexão é por QR Code, como no WhatsApp Web, e as conversas continuam no celular da clínica. Não é pela API oficial do WhatsApp.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" data-faq aria-expanded="false" aria-controls="faq-r-5-1">Posso perder o meu número?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="faq-content" id="faq-r-5-1"><div><p>Existe risco. A conexão do número à RXSync não é a oficial do WhatsApp, e o WhatsApp pode restringir ou bloquear números conectados assim, mesmo seguindo as boas práticas. Para reduzir o risco, nunca fazemos disparo em massa e as mensagens automáticas vão só para quem já conversou com a clínica, entre 8h e 20h, no fuso da clínica. Recomendamos um número reserva: se houver bloqueio, começamos a reconexão nele em até 1 dia útil depois de termos acesso ao aparelho.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" data-faq aria-expanded="false" aria-controls="faq-r-5-2">A assistente segue as regras do CFM?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="faq-content" id="faq-r-5-2"><div><p>Ela foi feita para elas: se apresenta na primeira resposta como a assistente virtual da clínica e, se perguntarem, diz que não é uma pessoa; cuida só do administrativo e passa para a equipe tudo o que exige o profissional. A Resolução CFM nº 2.454/2026 cita a IA de agendamento de consultas como exemplo de baixo risco (Anexo II). O que a clínica divulga continua sendo responsabilidade do médico.</p></div></div>
+        </div>
+      </div>
+      <p class="faq-mais">Não achou sua pergunta? <button type="button" data-cta="faq_perguntar_chat" data-abre-chat>Pergunte no chat.</button></p>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FINAL + FORMULÁRIO ===================== -->
+<section class="sec sec-clara final" id="contato" aria-labelledby="titulo-final">
+  <div class="wrap final-grid">
+    <div class="final-texto">
+      <h2 class="h2" id="titulo-final">Teste no WhatsApp da sua clínica</h2>
+      <p class="lead">7 dias com os seus pacientes, horários e valores. Se não fizer diferença, você não paga nada.</p>
+      <a href="/contratar.html" class="btn btn-prim" data-teste="gestao" data-origem="final">Começar grátis</a>
+      <p class="hero-micro">Suporte de segunda a sexta, das 9h às 18h</p>
+    </div>
+
+    <form id="formDemo" class="form-card" novalidate>
+      <input type="text" id="empresa_site" name="empresa_site" tabindex="-1" autocomplete="off" aria-hidden="true" class="isca">
+      <h3>Prefere ver antes?</h3>
+      <p class="sub">Nossa equipe chama você no WhatsApp.</p>
+      <div class="campos">
+        <div class="campo"><label for="nome">Seu nome</label><input type="text" id="nome" name="nome" required autocomplete="name" placeholder="Ex.: Dra. Ana Souza"></div>
+        <div class="campo"><label for="clinica">Nome da clínica</label><input type="text" id="clinica" name="clinica" required autocomplete="organization" placeholder="Ex.: Clínica Bem Estar"></div>
+        <div class="campo"><label for="email">E-mail</label><input type="email" id="email" name="email" required autocomplete="email" inputmode="email" placeholder="voce@suaclinica.com.br"></div>
+        <div class="campo"><label for="telefone">WhatsApp</label><input type="tel" id="telefone" name="telefone" required autocomplete="tel" inputmode="tel" placeholder="(48) 99999-9999"></div>
+        <label class="caixa-wa"><input type="checkbox" id="aceite_whatsapp" name="aceite_whatsapp"><span>Aceito que a RXSync fale comigo pelo WhatsApp, inclusive pela assistente virtual dela. <span class="opc">(opcional)</span></span></label>
+        <details class="dobra dobra-p mais" id="maisDetalhes"><summary>Mais detalhes</summary><div class="mais-campos">
+        <div class="campo"><label for="software">Sistema de agenda <span class="opc">(opcional)</span></label>
+          <select id="software" name="software_gestao">
+            <option value="" selected>Selecione</option>
+            <option value="Amplimed">Amplimed</option>
+            <option value="ClinicaNasNuvens">Clínica nas Nuvens</option>
+            <option value="Clinicorp">Clinicorp</option>
+            <option value="Doctoralia">Doctoralia (Agenda)</option>
+            <option value="Feegow">Feegow</option>
+            <option value="iClinic">iClinic</option>
+            <option value="Reservio">Reservio</option>
+            <option value="Outro">Outro sistema</option>
+            <option value="Nenhum">Não uso nenhum sistema</option>
+          </select></div>
+        <div class="campo"><label for="plano">Plano de interesse <span class="opc">(opcional)</span></label>
+          <select id="plano" name="plano_interesse">
+            <option value="" selected>Ainda não sei</option>
+            <option value="Essencial">Essencial</option>
+            <option value="Gestão">Gestão</option>
+            <option value="Enterprise">Enterprise</option>
+          </select></div>
+        </div></details>
+      </div>
+      <p id="erroFormDemo" class="erro-form hidden" role="alert"></p>
+      <button type="submit" id="btnFormDemo" class="btn btn-sec btn-full">Pedir demonstração</button>
+      <p class="privac"><span>Usamos seus dados só para falar sobre a demonstração e não os vendemos. Veja a <a href="/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== RODAPÉ ===================== -->
+<footer class="rodape">
+  <div class="wrap">
+    <div class="rodape-grid">
+      <div>
+        <a href="/" class="marca"><span class="marca-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>RXSync</a>
+        <p class="desc">Assistente virtual que atende e marca consultas pelo WhatsApp de clínicas e consultórios.</p>
+      </div>
+      <div>
+        <h4 class="rodape-tit">Produto</h4>
+        <ul>
+          <li><a href="#teste-ao-vivo">Teste a assistente</a></li>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#recursos">O que faz</a></li>
+          <li><a href="/painel-da-clinica/">O painel da clínica</a></li>
+          <li><a href="/precos/">Planos e preços</a></li>
+          <li><a href="/painel/">Entrar no painel</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="rodape-tit">Conteúdo</h4>
+        <ul>
+          <li data-guias><a href="/guias/">Guias</a></li>
+          <li><a href="/guias/ia-whatsapp-clinica-cfm/">IA e o CFM</a></li>
+          <li><a href="/guias/lgpd-whatsapp-recepcao/">LGPD no WhatsApp</a></li>
+          <li><a href="/material/clinica/">Apresentação</a></li>
+          <li><a href="#duvidas">Dúvidas</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="rodape-tit">Legal</h4>
+        <ul>
+          <li><a href="#seguranca">Segurança</a></li>
+          <li><a href="/termos/2026-12-v19.html" target="_blank" rel="noopener">Termos de Uso</a></li>
+          <li><a href="/privacidade.html" target="_blank" rel="noopener">Privacidade</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="rodape-tit">Contato</h4>
+        <ul>
+          <li><a href="mailto:contato@rxsync.com.br">contato@rxsync.com.br</a></li>
+          <li><a href="#contato">Pedir demonstração</a></li>
+          <li>Seg. a sex., 9h às 18h</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rodape-base">
+      <span>© 2026 RXSync Tecnologia e Automação em Saúde<span class="rodape-sep"> — </span><span class="rodape-cnpj">CNPJ 52.970.673/0001-78</span></span>
+      <button type="button" class="link-rodape" data-cookies>Preferências de cookies</button>
+      <span>Feita em Florianópolis/SC</span>
+    </div>
+  </div>
+</footer>
+
+
+    <!-- Scripts -->
+    <script>
+    // ===================== RASTREIO (GA4) =====================
+    function evento(nome, params) {
+        if (typeof gtag === 'function') gtag('event', nome, params || {});
+    }
+
+    // Rastreamento GA4 de cliques em CTA
+    function trackCta(label) {
+        evento('click_cta', { 'event_category': 'cta', 'event_label': label });
+    }
+
+    // Ciclo de pagamento escolhido na tabela de planos (mensal ou anual)
+    var cicloAtual = 'mensal';
+
+    // O plano sai do contratar (rxsync-sistema DEC-285): a conta nasce em teste, sem plano; o plano e o ciclo são escolhidos
+    // depois, no painel (Conta › Plano e pagamento › "Escolher o plano"). O plano e o ciclo daqui vão só ao Google Analytics.
+    function urlContratar() {
+        return '/contratar.html';
+    }
+
+    // Leva para a contratação com 7 dias grátis. O sign_up, na contratação, fica como evento do Google Analytics (rxsync-sistema DEC-191; o Google Ads saiu em 15/12/2026).
+    function iniciarTeste(plano, origem, ev) {
+        var url = urlContratar(plano);
+        trackCta(origem + '_testar_gratis');
+        evento('iniciar_teste', { 'plan_selected': plano, 'ciclo': cicloAtual, 'origem': origem, 'transport_type': 'beacon' });
+        if (ev && (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button === 1)) return true; // abrir em nova aba
+        window.location.href = url;
+        return false;
+    }
+
+    function irParaContratacao(plano, rotulo) {
+        evento('click_cta_plano', { 'plan_selected': rotulo, 'ciclo': cicloAtual });
+        evento('iniciar_teste', { 'plan_selected': plano, 'ciclo': cicloAtual, 'origem': 'planos', 'transport_type': 'beacon' });
+        window.location.href = urlContratar(plano);
+    }
+
+    function setCiclo(ciclo) {
+        cicloAtual = ciclo === 'anual' ? 'anual' : 'mensal';
+        document.querySelectorAll('[data-ciclo]').forEach(function (b) {
+            b.setAttribute('aria-pressed', b.dataset.ciclo === cicloAtual ? 'true' : 'false');
+        });
+        document.querySelectorAll('#planos [data-mensal]').forEach(function (el) {
+            el.textContent = el.getAttribute('data-' + cicloAtual);
+        });
+        evento('trocar_ciclo', { 'ciclo': cicloAtual });
+    }
+
+    function scrollToForm(planName) {
+        evento('click_cta_form', { 'plan_selected': planName || 'Não especificado' });
+        if (planName) {
+            var planSelect = document.getElementById('plano');
+            if (planSelect) {
+                for (var i = 0; i < planSelect.options.length; i++) {
+                    if (planSelect.options[i].value === planName) { planSelect.selectedIndex = i; document.getElementById('maisDetalhes').open = true; break; }
+                }
+            }
+        }
+        document.getElementById('contato').scrollIntoView({ behavior: 'smooth' });
+        setTimeout(function () { var n = document.getElementById('nome'); if (n) n.focus({ preventScroll: true }); }, 600);
+    }
+
+    // Abre o chat da Maria (assets/consentimento.js, DEC-266). O link de suporte (rxsync.com.br/?suporte=1, da página
+    // de teste do cliente) também abre a janela sozinho, lá.
+    function abrirChat() {
+        evento('abrir_chat_demo');
+        if (window.rxChat) window.rxChat.abrir();
+    }
+
+    // ===================== FAQ =====================
+    function toggleFaq(button) {
+        var faqItem = button.parentElement;
+        document.querySelectorAll('.faq-item.active').forEach(function (item) {
+            if (item !== faqItem) {
+                item.classList.remove('active');
+                item.querySelector('button').setAttribute('aria-expanded', 'false');
+            }
+        });
+        faqItem.classList.toggle('active');
+        button.setAttribute('aria-expanded', faqItem.classList.contains('active'));
+    }
+
+    function showFaqTab(index, focus) {
+        document.querySelectorAll('.faq-item.active').forEach(function (item) {
+            item.classList.remove('active');
+            item.querySelector('button').setAttribute('aria-expanded', 'false');
+        });
+        document.querySelectorAll('[data-faq-tab]').forEach(function (tab) {
+            var ativa = Number(tab.dataset.faqTab) === index;
+            tab.setAttribute('aria-selected', ativa);
+            tab.setAttribute('tabindex', ativa ? '0' : '-1');
+            if (ativa && focus) tab.focus();
+        });
+        document.querySelectorAll('.faq-panel').forEach(function (panel, i) {
+            panel.classList.toggle('hidden', i !== index);
+        });
+    }
+    document.querySelectorAll('[data-faq-tab]').forEach(function (tab) {
+        tab.addEventListener('keydown', function (e) {
+            var total = document.querySelectorAll('[data-faq-tab]').length;
+            var atual = Number(tab.dataset.faqTab);
+            if (e.key === 'ArrowRight') { e.preventDefault(); showFaqTab((atual + 1) % total, true); }
+            if (e.key === 'ArrowLeft') { e.preventDefault(); showFaqTab((atual - 1 + total) % total, true); }
+        });
+    });
+
+    // ===================== CLIQUES (a regra de segurança não deixa onclick= no HTML) =====================
+    // Cada botão ou link diz o que faz por um atributo data-: o FAQ (data-faq), os testes grátis (data-teste e
+    // data-origem), os planos (data-contratar e data-rotulo), o formulário (data-form-plano), o rastreio (data-cta), o
+    // chat (data-abre-chat) e as preferências de cookies (data-cookies).
+    document.addEventListener('click', function (e) {
+        var el = e.target.closest && e.target.closest('[data-faq], [data-teste], [data-contratar], [data-form-plano], [data-cta], [data-cookies]');
+        if (!el) return;
+        var d = el.dataset;
+        if ('faq' in d) toggleFaq(el);
+        if (d.teste && iniciarTeste(d.teste, d.origem, e) === false) e.preventDefault();
+        if (d.contratar) irParaContratacao(d.contratar, d.rotulo);
+        if ('formPlano' in d) { scrollToForm(d.formPlano); if ('parar' in d) e.preventDefault(); }
+        if (d.cta) trackCta(d.cta);
+        if ('abreChat' in d) abrirChat();
+        if ('cookies' in d && window.rxCookies) window.rxCookies.reabrir();
+    });
+    document.querySelectorAll('[data-faq-tab]').forEach(function (tab) {
+        tab.addEventListener('click', function () { showFaqTab(Number(tab.dataset.faqTab)); });
+    });
+    document.querySelectorAll('button[data-ciclo]').forEach(function (b) {
+        b.addEventListener('click', function () { setCiclo(b.dataset.ciclo); });
+    });
+    document.getElementById('formDemo').addEventListener('submit', enviarFormDemo);
+
+    // ===================== MENU NO CELULAR =====================
+    (function () {
+        var btn = document.getElementById('mobile-menu-btn');
+        var menu = document.getElementById('mobile-menu');
+        function fechar() { menu.classList.remove('aberto'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Abrir menu'); }
+        btn.addEventListener('click', function () {
+            var aberto = menu.classList.toggle('aberto');
+            btn.setAttribute('aria-expanded', aberto);
+            btn.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+        });
+        menu.querySelectorAll('a, button').forEach(function (el) { el.addEventListener('click', fechar); });
+        window.addEventListener('resize', function () { if (window.innerWidth >= 1024) fechar(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechar(); });
+    })();
+
+    // ===================== FORMULÁRIO DE DEMONSTRAÇÃO =====================
+    // transport_type 'beacon' garante o envio do evento mesmo se a pessoa sair da página logo depois
+    function trackFormSubmit() {
+        var plano = document.getElementById('plano');
+        var software = document.getElementById('software');
+        evento('generate_lead', {
+            'event_category': 'formulario',
+            'event_label': 'Solicitacao_Demo_RXSync',
+            'plano_interesse': plano ? plano.value : '',
+            'software_gestao': software ? software.value : '',
+            'currency': 'BRL',
+            'value': 299,
+            'transport_type': 'beacon'
+        });
+        return true;
+    }
+
+    // Formulário de demonstração: vai para o workflow 41 do n8n, que guarda o pedido e avisa a equipe.
+    // O cabeçalho x-rxsync-origem só filtra robôs simples (ele está neste código público); a proteção são os limites no servidor.
+    async function enviarFormDemo(ev) {
+        ev.preventDefault();
+        var form = document.getElementById('formDemo');
+        var btn = document.getElementById('btnFormDemo');
+        var erro = document.getElementById('erroFormDemo');
+        var v = function (id) { return (document.getElementById(id) || {}).value || ''; };
+        erro.classList.add('hidden');
+        if (v('empresa_site').trim()) return false;   // robô: não envia
+
+        // Validação com mensagens em português, campo a campo
+        var faltando = [['nome', 'seu nome'], ['clinica', 'o nome da clínica'], ['email', 'seu e-mail'], ['telefone', 'seu WhatsApp']]
+            .filter(function (c) { return !v(c[0]).trim(); });
+        if (faltando.length) {
+            erro.textContent = 'Falta preencher ' + faltando.map(function (c) { return c[1]; }).join(', ') + '.';
+            erro.classList.remove('hidden');
+            document.getElementById(faltando[0][0]).focus();
+            return false;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email').trim())) {
+            erro.textContent = 'Confira o e-mail: parece que falta alguma parte, como o @ ou o domínio.';
+            erro.classList.remove('hidden');
+            document.getElementById('email').focus();
+            return false;
+        }
+        if (v('telefone').replace(/\D/g, '').length < 10) {
+            erro.textContent = 'Confira o WhatsApp: informe o DDD e o número.';
+            erro.classList.remove('hidden');
+            document.getElementById('telefone').focus();
+            return false;
+        }
+
+        btn.disabled = true;
+        var textoBtn = btn.innerHTML;
+        btn.innerHTML = 'Enviando...';
+        try {
+            var r = await fetch('https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io/webhook/formulario-site', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'x-rxsync-origem': 'rxsync-site-2026' },
+                body: JSON.stringify({ nome: v('nome'), clinica: v('clinica'), email: v('email'), telefone: v('telefone'),
+                    software_gestao: v('software'), plano_interesse: v('plano'), pagina: (window.rxPagina ? window.rxPagina() : location.origin + location.pathname),
+                    aceite_whatsapp: document.getElementById('aceite_whatsapp').checked, origem: (window.rxPagina ? window.rxPagina() : location.origin + location.pathname) })
+            });
+            var d = await r.json().catch(function () { return {}; });
+            if (!r.ok || d.ok === false) throw new Error(d.mensagem || 'falha');
+            trackFormSubmit();
+            form.innerHTML = '<div class="ok-form" role="status"><div class="bola"><svg class="ic-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>'
+                + '<h3>Pedido recebido!</h3>'
+                + '<p>Vamos chamar você no WhatsApp informado em dias úteis, das 9h às 18h.</p></div>';
+        } catch (e) {
+            erro.textContent = 'Não conseguimos enviar agora. Tente de novo em instantes ou escreva para contato@rxsync.com.br.';
+            erro.classList.remove('hidden');
+            btn.disabled = false;
+            btn.innerHTML = textoBtn;
+        }
+        return false;
+    }
+
+    // ===================== BOTÃO DO TOPO (celular) =====================
+    // No celular, a primeira tela tem uma chamada só (P7): o "Começar grátis" do topo aparece depois que o botão do
+    // título sai da tela. No iPad e no computador ele fica sempre.
+    (function () {
+        var topo = document.getElementById('topo'), alvo = document.querySelector('.hero-ctas .btn-prim');
+        if (!topo || !alvo || !('IntersectionObserver' in window)) { if (topo) topo.classList.add('mostrar-cta'); return; }
+        new IntersectionObserver(function (ents) { topo.classList.toggle('mostrar-cta', !ents[0].isIntersecting); }).observe(alvo);
+    })();
+
+    // ===================== CALCULADORA =====================
+    (function () {
+        var msgs = document.getElementById('c-msgs'), taxa = document.getElementById('c-taxa'), valor = document.getElementById('c-valor');
+        if (!msgs) return;
+        var brl = function (n) { return 'R$\u00a0' + Math.round(n).toLocaleString('pt-BR'); };
+        var usou = false;
+        function calcular(ev) {
+            var m = +msgs.value, t = +taxa.value, val = +valor.value;
+            var consultas = Math.round(m * 4.33 * t / 100);
+            document.getElementById('o-msgs').textContent = m;
+            document.getElementById('o-taxa').textContent = t + '%';
+            document.getElementById('o-valor').textContent = brl(val);
+            document.getElementById('r-valor').textContent = brl(consultas * val);
+            document.getElementById('r-cons').textContent = consultas + (consultas === 1 ? ' consulta' : ' consultas');
+            var paga = Math.ceil(299 / val);
+            document.getElementById('r-paga').textContent = paga === 1 ? '1 consulta paga' : paga + ' consultas pagam';
+            if (ev && !usou) { usou = true; evento('usar_calculadora', { 'event_category': 'engajamento' }); }
+        }
+        [msgs, taxa, valor].forEach(function (el) { el.addEventListener('input', calcular); });
+        calcular();
+    })();
+
+    // ===================== CONVERSA ANIMADA DO HERO =====================
+    (function () {
+        var palco = document.getElementById('palco');
+        if (!palco || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var falas = palco.querySelectorAll('.b'), nova = palco.querySelector('.hora-nova'), i = 0;
+        palco.classList.add('anima');
+        function proximo() {
+            if (i > 0) falas[i - 1].classList.remove('realce');
+            if (i < falas.length) { falas[i++].classList.add('realce'); setTimeout(proximo, 650); return; }
+            nova.classList.add('realce');
+        }
+        if ('IntersectionObserver' in window) {
+            var io = new IntersectionObserver(function (ents) {
+                if (ents[0].isIntersecting) { io.disconnect(); proximo(); }
+            }, { threshold: 0.3 });
+            io.observe(palco);
+        } else { proximo(); }
+    })();
+
+
+    // ===================== CABEÇALHO (sombra depois de rolar) =====================
+    // A barra fixa de baixo saiu (rxsync-sistema #225, item 5): o "Começar grátis" do topo já aparece depois que o
+    // botão do título sai da tela.
+    (function () {
+        var topo = document.getElementById('topo'), travado = false;
+        function atualizar() { topo.classList.toggle('rolou', window.scrollY > 8); travado = false; }
+        window.addEventListener('scroll', function () {
+            if (!travado) { travado = true; window.requestAnimationFrame(atualizar); }
+        }, { passive: true });
+        atualizar();
+    })();
+
+    // Rastreia a profundidade de leitura da página (qualidade do tráfego)
+    (function () {
+        var marcos = [25, 50, 75, 90];
+        var vistos = new Set();
+        var travado = false;
+        window.addEventListener('scroll', function () {
+            if (travado) return;
+            travado = true;
+            window.requestAnimationFrame(function () {
+                var doc = document.documentElement;
+                var total = doc.scrollHeight - window.innerHeight;
+                if (total > 0) {
+                    var pct = (window.scrollY / total) * 100;
+                    marcos.forEach(function (m) {
+                        if (pct >= m && !vistos.has(m)) {
+                            vistos.add(m);
+                            evento('scroll_depth', { 'event_category': 'engajamento', 'event_label': m + '%', 'value': m });
+                        }
+                    });
+                }
+                travado = false;
+            });
+        }, { passive: true });
+    })();
+
+    // ===================== TESTE AO VIVO (mini teste) =====================
+    // Conversa de verdade com a IA, no papel do paciente, limitada a 5 mensagens. Backend: workflow 40 do n8n.
+    // A primeira mensagem só sai do navegador depois do nome, do WhatsApp e do aceite (rxsync-sistema DEC-475). A conversa
+    // fica na aba (sessionStorage), para quem recarrega a página continuar de onde parou; o servidor a aceita por 6 horas.
+    // O cabeçalho x-rxsync-origem só filtra robôs simples (ele está neste código público); a proteção são os limites no servidor.
+    (function () {
+        var API = 'https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io/webhook/', GUARDADO = 'rx_teste';
+        var el = function (id) { return document.getElementById(id); };
+        var caixa = el('mtMsgs'), campo = el('mtTexto'), contato = el('mtContato');
+        var mt = { sessao: null, restantes: 5, falas: [] }, primeira = '', enviando = false, contou = false, jaTestou = false;
+        // Antes do contato, a resposta tem de vir daqui, na hora e sem pedir nada; depois dele também: nem a internet precisa funcionar.
+        // URGÊNCIA: início. O mesmo trecho mora na página inicial do rxsync e no workflow 40: mudou aqui, mude lá e rode os casos
+        // (scripts/urgencia_casos.json, nos dois). Na dúvida, avisa: o texto fixo a mais incomoda pouco; a menos, pode custar uma vida.
+        const URG_NORMAL = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/([a-z])\1{2,}/g, '$1')
+          .replace(/[^a-z0-9,.;:!?\n]+/g, ' ').replace(/\bqro\b/g, 'quero').replace(/\bq\b/g, 'que').replace(/\bn\b/g, 'nao').replace(/\b(to|tou)\b/g, 'estou').replace(/\bta\b/g, 'esta');
+        // O que parece urgência e não é: a negação, o que já passou e o jeito de falar. Sai antes da conferência.
+        const URG_COMUM = [
+          /\b(nao|nunca|sem|nem)( (tenho|tive|teve|tem|sinto|senti|sentiu|estou|esta|com|sentindo|nenhum|nenhuma|mais|ter|houve)){0,3} (dor (forte )?no peito|falta de ar|desmai\w*|convuls\w*|sangramento)\b(?!( \w+){0,2} (assim|igual|como|tao|dess[ea]|agora))/g,
+          /\b(medo|receio|pavor|panico) de (desmaiar|morrer|infartar|engasgar|ter (um |uma )?\w+)/g,
+          /\b(depois|apos|pos|recuperacao|reabilitacao|sequelas?|historico|prevencao|prevenir|evitar|remedio (para|pra|contra))( (de|do|da|um|uma|o|a|que|tive|teve|sofri|sofreu|ter)){0,4} (avc|infart\w*|enfart\w*|derrame|convuls\w*|desmai\w*)/g,
+          /\b(teve|tive|sofreu|sofri)( (um|uma|o))? (avc|infarto|enfarto|derrame|convulsao)( \w+)?,?( \w+){0,3} (anos?|mes|meses|semanas|semana passada|(19|20)\d\d|quando era)\b/g,
+          /\bderrame (articular|ocular|pleural|no (joelho|olho|tornozelo|ombro|cotovelo|quadril))/g,
+          /\b(peito do pe|bico do peito|ar (condicionado|livre))\b/g,
+          /\brespir\w+ (bem |direito )?(pelo|pela|por (um|uma)) \w+/g,
+          /\bmorr(er|endo|i) de (rir|vergonha|medo|saudades?|fome|sono|calor|frio|cansaco|raiva|curiosidade|inveja|amores|tedio|vontade|velh\w+)/g, /\bmorrendo de (?=dor)/g, /\bremedios? que (o|a) \w+ (passou|receitou|mandou|indicou)/g,
+          /\b(se|me) matar de (trabalhar|estudar|treinar|rir|correr|tanto)/g,
+          /\bviver (com|de|sem|usando) (oculos|lentes?|aparelho|dentadura|protese|espinhas?|acne|manchas?|cravos|caspa)/g,
+        ];
+        const URG_SINAIS = [
+          // o coração e o ar
+          /\b(dor|dores|doendo|doi|pressao|aperto|pontadas?|queimacao|peso)( \w+){0,4} (no|do|meu|seu) (meu |lado esquerdo do )?peito\b/,
+          /\bpeito( \w+){0,3} (doendo|doi|apertad\w|apertando|dolorido)/,
+          /\bfalta(ndo)?( (de|o|me|muito))* ar\b/, /\bsem (ar|folego)\b/,
+          /\b(nao|num|mal|sem|para(r|ram|ndo|do)? de|parou de|dificuldade( (para|pra|de|em))?|dificil)( \w+){0,3} respir(ar|a|o|ando|ei|ou)\b/, /\brespirando (mal|com dificuldade)/,
+          /\b(sufoc(ad[oa]|ando)|asfixi\w+|engasg(ad[oa]|ou|ando|uei|aram))\b/, /\bafog(ad[oa]|ando|ou)\b(?! (em|no|na|de) )/,
+          /\b(infart|enfart)(o|ad[oa]|ando|ou|ei|e)\b/, /\bataque( do)? (cardiaco|coracao)/, /\bparada (cardiaca|respiratoria)/, /\bcoracao (parou|parando|esta parando)/,
+          // a cabeça e a consciência
+          /\bdesmai(o|ou|ei|a|ar|ando|ad[oa])\b/, /\bdesacordad[oa]|desfalec\w+/, /\b(esta|ficou|ficando|caiu|continua) inconsciente/, /\bperd(eu|i|endo|a)( (a|da|de|os))* (consciencia|sentidos)/,
+          /\bnao (esta )?(acorda|acordando|reage|reagindo|volta a si)\b(?! (cedo|tarde|a noite|de noite|de madrugada))/,
+          /\bconvuls(ao|oes|ionando|ionou|iva)\b/, /\bavc\b/, /\bderrame\b/, /\b(boca|rosto|cara)( \w+){0,2} (esta|ficou|ficando) tort[oa]|\b(boca|rosto) tort[oa]/, /\bfala(ndo)? (esta |ficou )?enrolad[oa]/, /\bpior dor de cabeca/,
+          // o sangue, o veneno e o acidente
+          /\bsangra(ndo|mento)?( \w+){0,3} (muito|forte|intenso|demais|sem parar|nao para|abundante|grave)\b/, /\b(muito|bastante|perdendo|perdeu|vomit\w+|tossindo|cuspindo)( \w+)? (sangue|sangramento)\b/,
+          /\bnao para de sangrar/, /\bhemorragia/, /\boverdose/, /\benvenen\w+/, /\bremedios? demais/,
+          /\b(tomei|tomou|engoli|engoliu|ingeri|ingeriu)( \w+){0,2} (muit\w+|vari\w+|monte|punhado|dezenas|todos|\d{2,})( \w+){0,2} (remedios?|comprimidos?|pilulas?|calmantes?)/,
+          /\b(tomei|tomou|engoli|engoliu)( \w+){0,2} (cartela|caixa|frasco|vidro)( \w+){0,3} (inteir[oa]|tod[oa]|remedios?|comprimidos?)/,
+          /\b(tomei|tomou|bebi|bebeu|engoli|engoliu)( \w+){0,2} (veneno|chumbinho|agua sanitaria|soda caustica|desinfetante|detergente|produto de limpeza|pilha|bateria)/,
+          /\bana(filat|filax)\w+/, /\b(garganta|lingua|rosto|boca|labios?)( \w+)? (inchando|fechando|fechou|inchou)/, /\b(boca|labios?|rosto)( \w+){0,2} rox/, /\b(escorpiao|cobra)( me| o| a)? (picou|mordeu)|picad[oa] (de|por)( \w+)? (escorpiao|cobra)/,
+          /\b(levei|levou|tomei|tomou) (um |uma )?(tiro|facada|choque eletrico)/, /\bpassando (muito )?mal\b/, /\bbolsa (estourou|rompeu)|\b(estourou|rompeu) a bolsa|\bentr(ei|ou|ando) em trabalho de parto/, /\b(chama|chamar|chamem|preciso de|manda|mandem)( \w+){0,2} (ambulancia|samu)/,
+          // a vida
+          /\bsuicid/, /\b(me|se) matar\b|\bme mato\b|\bmatar me\b/, /\b(quero|queria|quer|querendo|querer|vontade de|desejo de|pens\w+ em|pensamentos? de|prefiro|preferia|melhor|deveria|vou|vai) (so |mesmo |ate )?morrer\b/, /\b(estou|esta) morrendo\b/,
+          /\bnao (quero|queria|aguento|consigo|suporto|posso|sei)( mais)? (viver|existir)\b(?! (bem|melhor)\b| com (essa |esta |tanta )?dor (de|no|na|nos|nas) )/, /\b(nao|sem|perdi)( \w+){0,3} vontade de viver/, /\bnao vale( mais)?( a pena)? viver/, /\b(cansei|cansad[oa]|desist\w+) (de|da) (viver|vida|minha vida)\b/, /\bnao (quero|queria)( mais)? (acordar( mais| nunca)|estar (viv[oa]|aqui)|ter nascido|continuar viv[oa])/,
+          /\b(tirar|tirando|acabar com|dar fim)( a| na)? (minha|propria|sua) (propria )?vida/, /\bacabar com tudo\b/, /\bvontade de sumir\b(?! com)|\bsumir (do mundo|de vez|para sempre|pra sempre)/, /\b(quero|queria) sumir\b(?=\s*($|[,.;!?\n]))/,
+          /\b(quero|queria|vontade de|pens\w+ em|pensamentos? de) me (machucar|cortar|ferir)/, /\b(estou|ando|fico|voltei a) me (machucando|cortar|cortando|ferindo|mutil\w+)/, /\bcort\w+( \w+)? pulsos?/, /\b(automutil|autoles)\w+/, /\b(me|se) (enforcar|jogar (da|do|de|na frente))\b|\bpular d[aoe]( \w+)? (ponte|janela|predio|viaduto)/,
+        ];
+        const ehUrgente = t => { let s = URG_NORMAL(t); for (const r of URG_COMUM) s = s.replace(r, ' ; '); return URG_SINAIS.some(r => r.test(s)); };
+        const SOCORRO = 'Se isso está acontecendo agora, ligue 192 (SAMU) ou vá ao pronto-socorro mais próximo. Se você pensa em se machucar, ligue 188 (CVV), a qualquer hora. Este é um teste: ninguém da saúde acompanha esta conversa.';
+        // URGÊNCIA: fim.
+
+        function postar(rota, dados) {
+            return fetch(API + rota, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'x-rxsync-origem': 'rxsync-site-2026' },
+                body: JSON.stringify(dados)
+            }).then(function (r) { return r.json().catch(function () { return {}; }); });
+        }
+        function guardar() { try { if (mt.sessao) sessionStorage.setItem(GUARDADO, JSON.stringify(mt)); else sessionStorage.removeItem(GUARDADO); } catch (e) { /* sem espaço na aba: segue sem guardar */ } }
+        function descer() { caixa.scrollTop = caixa.scrollHeight; }
+        function desenhar(f) {
+            var b = document.createElement('div');
+            b.className = 'b ' + (f.q === 'eu' ? 'b-out' : f.q === 'sis' ? 'b-sis' : 'b-in');
+            b.textContent = f.t;
+            if (f.h) { var h = document.createElement('small'); h.textContent = f.h; b.appendChild(h); }
+            caixa.insertBefore(b, contato);
+            descer();
+        }
+        function falar(quem, texto) {
+            var f = { q: quem, t: texto, h: quem === 'sis' ? '' : new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) };
+            mt.falas.push(f); desenhar(f); guardar();
+        }
+        function digitando(on) {
+            var d = el('mtDigit');
+            if (on && !d) { d = document.createElement('div'); d.id = 'mtDigit'; d.className = 'digitando'; d.style.display = 'flex'; d.innerHTML = '<i></i><i></i><i></i>'; caixa.insertBefore(d, contato); descer(); }
+            if (!on && d) d.remove();
+        }
+        function contador() {
+            var c = el('mtCont');
+            c.textContent = mt.restantes === 1 ? '1 mensagem' : mt.restantes + ' mensagens';
+        }
+        // Uma parte de cada vez embaixo da conversa: 'escrever', 'contato' (o pedido está na conversa), 'fim' ou 'recusa'.
+        function etapa(e) {
+            el('mtEnvio').hidden = e !== 'escrever';
+            el('mtSug').hidden = e !== 'escrever' || !!mt.sessao;
+            contato.hidden = e !== 'contato';
+            el('mtFim').hidden = e !== 'fim' && e !== 'recusa';
+            el('mtFimTeste').hidden = e !== 'fim';
+            el('mtFimRecusa').hidden = e !== 'recusa';
+            caixa.classList.toggle('pedindo', e === 'contato');
+            contador();
+            descer();
+        }
+        function erro(msg, foco) { var e = el('mtErro'); e.textContent = msg; e.classList.remove('hidden'); if (foco) el(foco).focus(); }
+
+        // ---- a mensagem da pessoa
+        function enviar(texto) {
+            texto = texto.trim();
+            if (!texto || enviando || mt.restantes <= 0) return;
+            campo.value = '';
+            falar('eu', texto);
+            if (!mt.sessao && !contou) { contou = true; evento('mini_teste_primeira_mensagem'); }
+            if (ehUrgente(texto)) {
+                falar('ia', SOCORRO);
+                falar('sis', 'Se era só para testar, escreva o que você quer marcar.');
+                return;
+            }
+            if (mt.sessao) { responder(texto); return; }
+            primeira = texto;
+            falar('ia', 'Certo, já vejo isso para você. Antes, me diz o seu nome e o seu WhatsApp?');
+            etapa('contato');
+            contato.previousElementSibling.scrollIntoView({ block: 'start' });
+        }
+
+        async function responder(texto) {
+            enviando = true; el('mtEnv').disabled = true;
+            digitando(true);
+            var d;
+            try { d = await postar('mini-teste-mensagem', { sessao: mt.sessao, mensagem: texto }); }
+            catch (e) { d = { mensagem: 'Sem conexão agora. Confira a internet e mande de novo.' }; }
+            digitando(false);
+            enviando = false; el('mtEnv').disabled = false;
+            if (d.ok) {
+                mt.restantes = typeof d.restantes === 'number' ? d.restantes : mt.restantes - 1;
+                falar('ia', d.resposta);
+                evento('mini_teste_mensagem', { 'restantes': mt.restantes });
+                if (d.agendamento && d.novo_agendamento) { mt.marcou = true; evento('mini_teste_agendou', { 'especialidade': d.especialidade || '' }); }
+                if (mt.restantes <= 0) evento('mini_teste_limite', { 'agendou': !!mt.marcou });
+            } else if (d.limite) {
+                mt.restantes = 0;
+                falar('sis', d.mensagem || 'As mensagens deste teste acabaram.');
+            } else if (d.expirou) {
+                // Passou das 6 horas: começa outro, com o contato pedido de novo.
+                mt.sessao = null; mt.restantes = 5; mt.marcou = false; jaTestou = true; primeira = texto;
+                falar('sis', 'O teste anterior passou de 6 horas e venceu. Para começar outro, confirme o seu nome e o seu WhatsApp.');
+                etapa('contato');
+                contato.previousElementSibling.scrollIntoView({ block: 'start' });
+                return;
+            } else {
+                falar('sis', d.mensagem || 'Não deu para enviar agora. Mande de novo.');
+                campo.value = texto;
+            }
+            guardar();
+            etapa(mt.restantes > 0 ? 'escrever' : 'fim');
+            if (mt.restantes > 0) campo.focus({ preventScroll: true });
+        }
+
+        // ---- o nome e o WhatsApp, na conversa
+        async function iniciar(ev) {
+            ev.preventDefault();
+            el('mtErro').classList.add('hidden');
+            if (enviando || el('mt_empresa_site').value.trim()) return;
+            var nome = el('mt_nome').value.trim(), fone = el('mt_telefone').value.replace(/\D/g, '');
+            if (fone.length >= 12 && fone.slice(0, 2) === '55') fone = fone.slice(2);
+            if (!/[a-zà-ÿ].*[a-zà-ÿ]/i.test(nome)) return erro('Escreva o seu nome.', 'mt_nome');
+            if (!/^[1-9][1-9](9\d{8}|[2-5]\d{7})$/.test(fone) || /(\d)\1{7}$/.test(fone)) return erro('Esse número não parece um WhatsApp com DDD. Confira, como em (48) 99999-9999.', 'mt_telefone');
+            if (!el('mt_aceite_whatsapp').checked) return erro('Para continuar, marque a caixa do WhatsApp. Se não quiser, toque em “Prefiro não informar”.', 'mt_aceite_whatsapp');
+            var btn = el('mtBtn'), d;
+            enviando = true; btn.disabled = true; btn.textContent = 'Só um instante…';
+            try {
+                d = await postar('mini-teste-iniciar', { nome: nome, telefone: fone, aceite_whatsapp: true, versao_politica: '2026-12-v44', empresa_site: '',
+                    pagina: (window.rxPagina ? window.rxPagina() : location.origin + location.pathname) });
+            } catch (e) { d = { mensagem: 'Sem conexão agora. Confira a internet e tente de novo.' }; }
+            enviando = false; btn.disabled = false; btn.textContent = 'Continuar o teste';
+            if (d.ok) {
+                mt.sessao = d.sessao; mt.restantes = d.restantes;
+                evento('mini_teste_inicio');   // o generate_lead fica para o formulário (rxsync-sistema DEC-191)
+                falar('eu', nome + ', ' + '(' + fone.slice(0, 2) + ') ' + fone.slice(2, -4) + '-' + fone.slice(-4));
+                etapa('escrever');
+                caixa.parentNode.scrollIntoView({ block: 'nearest' });
+                responder(primeira);
+            } else if (d.limite) {
+                falar('sis', d.mensagem);
+                etapa('fim');
+            } else erro(d.mensagem || 'Não conseguimos continuar agora. Tente de novo em instantes.');
+        }
+        function recusar() {
+            evento('mini_teste_recusou');
+            falar('ia', jaTestou ? 'Tudo bem. Sem o contato, não começa outro teste. A conversa do anterior fica guardada por até 90 dias; para apagar antes, escreva para contato@rxsync.com.br.'
+                : 'Tudo bem. Sem o contato, o teste para aqui, e nada do que você escreveu foi enviado nem guardado.');
+            etapa('recusa');
+            caixa.parentNode.scrollIntoView({ block: 'nearest' });
+        }
+
+        // Outro teste na mesma aba: a conversa recomeça, e a caixa do WhatsApp é marcada de novo.
+        function outro() {
+            evento('mini_teste_outro');
+            caixa.querySelectorAll('.b:not(.mt-contato)').forEach(function (b, i) { if (i) b.remove(); });
+            mt = { sessao: null, restantes: 5, falas: [] }; primeira = ''; contou = false; jaTestou = true;
+            el('mt_aceite_whatsapp').checked = false; el('mtErro').classList.add('hidden');
+            guardar(); etapa('escrever'); campo.focus({ preventScroll: true });
+            caixa.parentNode.scrollIntoView({ block: 'nearest' });
+        }
+
+        el('mtEnvio').addEventListener('submit', function (ev) { ev.preventDefault(); enviar(campo.value); });
+        el('mtSug').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b) enviar(b.dataset.fala || b.textContent); });
+        contato.addEventListener('submit', iniciar);
+        el('mtOutro').addEventListener('click', outro);
+        el('mtRecusar').addEventListener('click', recusar);
+        el('mtVoltar').addEventListener('click', function () { etapa('contato'); el('mt_nome').focus({ preventScroll: true }); contato.previousElementSibling.scrollIntoView({ block: 'start' }); });
+
+        if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { document.documentElement.classList.toggle('mt-avista', e[0].isIntersecting); }, { rootMargin: '-30% 0px -30% 0px' }).observe(caixa.parentNode);
+
+        // Quem recarregou ou voltou na mesma aba continua de onde parou.
+        try {
+            var g = JSON.parse(sessionStorage.getItem(GUARDADO) || 'null');
+            if (g && g.sessao && Array.isArray(g.falas)) { mt = g; g.falas.forEach(desenhar); etapa(mt.restantes > 0 ? 'escrever' : 'fim'); }
+        } catch (e) { /* nada guardado que sirva: começa do zero */ }
+    })();
+    </script>
+
+</body>
+</html>

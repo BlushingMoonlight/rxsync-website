@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'sha256-XMgq3WLGSV1v7VVwbp/d0cqxT9iI3kPkT5cUDVINB1o=' 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icones/rxsync-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/icones/rxsync-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icones/rxsync-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RXSync">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://rxsync.com.br/privacidade.html">
+<meta property="og:title" content="Política de Privacidade — RXSync">
+<meta property="og:description" content="Como a RXSync trata dados pessoais: quem somos, quais dados coletamos, para quê, com quem compartilhamos, por quanto tempo guardamos e como exercer seus direitos pela LGPD.">
+<meta property="og:image" content="https://rxsync.com.br/assets/og-rxsync.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RXSync: a assistente da clínica que responde e marca consultas no WhatsApp, 24 horas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Política de Privacidade — RXSync">
+<meta name="twitter:description" content="Como a RXSync trata dados pessoais: quem somos, quais dados coletamos, para quê, com quem compartilhamos, por quanto tempo guardamos e como exercer seus direitos pela LGPD.">
+<meta name="twitter:image" content="https://rxsync.com.br/assets/og-rxsync.png">
+<meta name="robots" content="index, follow">
+<title>Política de Privacidade — RXSync</title>
+<meta name="description" content="Como a RXSync trata dados pessoais: quem somos, quais dados coletamos, para quê, com quem compartilhamos, por quanto tempo guardamos e como exercer seus direitos pela LGPD.">
+<link rel="canonical" href="https://rxsync.com.br/privacidade.html">
+<link rel="stylesheet" href="/assets/fontes/fontes.css">
+<link rel="stylesheet" href="/assets/ancora/tokens.css">
+<!-- CSS do Tailwind 3.4.17 gerado uma vez e guardado no site (#93) -->
+<link rel="stylesheet" href="/assets/css/privacidade.css">
+<style>
+  html { scroll-behavior: smooth; }
+  section[id] { scroll-margin-top: var(--e-6); }
+  .doc h2 { font-size: var(--t-destaque); line-height: var(--l-destaque); margin: var(--e-8) 0 var(--e-3); padding-bottom: var(--e-2); border-bottom: 1px solid var(--borda); }
+  .doc h3 { font-size: var(--t-corpo); line-height: var(--l-corpo); margin: var(--e-5) 0 var(--e-2); }
+  .doc p { margin: var(--e-3) 0; line-height: 1.75; }
+  .doc a { text-decoration: underline; }
+  .doc ul { margin: var(--e-3) 0 var(--e-3) var(--e-5); list-style: disc; }
+  .doc li { margin: var(--e-1) 0; line-height: 1.7; }
+  .doc blockquote { border-left: 4px solid var(--primaria); padding: var(--e-4) var(--e-5); margin: var(--e-5) 0; border-radius: var(--r-botao); }
+  .doc blockquote p { margin: 0; }
+  .tabela { overflow-x: auto; margin: var(--e-4) 0; }
+  .doc table { width: 100%; min-width: 36rem; border-collapse: collapse; font-size: var(--t-2); line-height: var(--l-2); }
+  .doc th { text-align: left; }
+  .doc th, .doc td { border: 1px solid var(--borda); padding: var(--e-2) var(--e-3); vertical-align: top; }
+  .sumario a { text-decoration: none; }
+</style>
+<link rel="stylesheet" href="/assets/ancora/site.css">
+<link rel="stylesheet" href="/assets/ancora/institucional.css">
+</head>
+<body class="bg-slate-50 font-sans antialiased">
+<!-- topo do site: montado pelo scripts/montar/guias_montar.mjs a partir do guias/_fonte/molde.html (não edite à mão) -->
+<a href="#conteudo" class="pular">Pular para o conteúdo</a>
+
+<!-- ===================== topo: o mesmo do site (index.html), sem JavaScript; no celular, o menu abre com details ===================== -->
+<header class="topo">
+  <div class="topo-faixa">
+    <a href="/" class="marca" aria-label="RXSync, página inicial"><span class="marca-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>RXSync</a>
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="/#teste-ao-vivo">Teste a assistente</a>
+      <a href="/#como-funciona">Como funciona</a>
+      <a href="/#recursos">O que faz</a>
+      <a href="/#seguranca">Segurança</a>
+      <a href="/precos/">Preços</a>
+      <a href="/#duvidas">Dúvidas</a>
+      <a href="/guias/">Guias</a>
+    </nav>
+    <div class="topo-acoes">
+      <a href="/painel/" class="link-entrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg>Já sou cliente</a>
+      <a href="/contratar.html" class="btn btn-prim topo-cta">Começar grátis</a>
+      <details class="menu-m">
+        <summary aria-label="Abrir menu"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg><span class="sr">Menu</span></summary>
+        <div class="menu-m-lista">
+          <a href="/#teste-ao-vivo">Teste a assistente</a>
+          <a href="/#como-funciona">Como funciona</a>
+          <a href="/#recursos">O que faz</a>
+          <a href="/painel-da-clinica/">O painel da clínica</a>
+          <a href="/#seguranca">Segurança</a>
+          <a href="/precos/">Preços</a>
+          <a href="/#duvidas">Dúvidas</a>
+          <a href="/guias/">Guias</a>
+          <a href="/painel/">Já sou cliente: entrar no painel</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+<!-- /topo do site -->
+  <p class="doc-versao">Versão 2026-12-v44</p>
+
+  <main id="conteudo" class="max-w-4xl mx-auto px-5 py-10">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-10">
+      <h1 class="text-2xl md:text-3xl font-extrabold text-primary-900 leading-tight">Política de Privacidade</h1>
+      <p class="text-slate-500 mt-2 mb-8">Plataforma RXSync de Atendimento Automatizado para clínicas, consultórios e profissionais de saúde</p>
+
+      <div class="doc">
+        <p><strong>Versão 2026-12-v44</strong> · Vigente a partir de 24 de dezembro de 2026</p>
+
+        <blockquote>
+          <p><strong>Em resumo.</strong> A RXSync faz o atendimento de clínicas pelo WhatsApp com uma assistente virtual. Para as <strong>clínicas e quem visita nosso site</strong>, a RXSync é a responsável pelos dados e explica aqui o que faz com eles. Para os <strong>pacientes das clínicas</strong>, quem decide sobre os dados é a clínica; a RXSync só os trata, como operadora, para prestar o serviço contratado, sem uso próprio, sem venda e sem usá-los para treinar modelos de inteligência artificial de terceiros.</p>
+        </blockquote>
+
+        <nav class="sumario bg-slate-50 border border-slate-200 rounded-xl p-4 my-6" aria-label="Sumário">
+          <p class="!mt-0 !mb-2 font-bold text-primary-900 text-sm">Sumário</p>
+          <ol class="grid sm:grid-cols-2 gap-x-6 gap-y-1 text-sm list-decimal ml-5 text-slate-600">
+            <li><a href="#quem-somos">Quem somos e como falar conosco</a></li>
+            <li><a href="#papeis">Em que papel tratamos os dados</a></li>
+            <li><a href="#dados-rxsync">Dados que tratamos como controladora</a></li>
+            <li><a href="#dados-pacientes">Dados de pacientes (como operadora)</a></li>
+            <li><a href="#ia">Assistente virtual e inteligência artificial</a></li>
+            <li><a href="#compartilhamento">Com quem compartilhamos</a></li>
+            <li><a href="#internacional">Transferência internacional</a></li>
+            <li><a href="#retencao">Por quanto tempo guardamos</a></li>
+            <li><a href="#cookies">Cookies e tecnologias do site</a></li>
+            <li><a href="#seguranca">Segurança</a></li>
+            <li><a href="#direitos">Seus direitos</a></li>
+            <li><a href="#criancas">Crianças e adolescentes</a></li>
+            <li><a href="#alteracoes">Alterações desta política</a></li>
+          </ol>
+        </nav>
+
+        <section id="quem-somos">
+          <h2>1. Quem somos e como falar conosco</h2>
+          <p><strong>RXSync Tecnologia e Automação em Saúde</strong>, inscrita no CNPJ sob o nº 52.970.673/0001-78, com sede em Florianópolis/SC (“RXSync”, “nós”).</p>
+          <p><strong>Canal para assuntos de privacidade e proteção de dados:</strong> <a href="mailto:contato@rxsync.com.br?subject=Privacidade%20e%20dados%20pessoais">contato@rxsync.com.br</a> (use “Privacidade” no assunto). O responsável por esse canal é o fundador da RXSync, <strong>Jean Duarte Cavalheiro</strong>, que atua como encarregado pelo tratamento de dados pessoais, nos termos do art. 41 da Lei nº 13.709/2018 (LGPD).</p>
+          <p>Esta Política vale para o site <strong>rxsync.com.br</strong>, para as páginas de contratação, implantação, conexão e configuração da Plataforma, e para o atendimento que a RXSync presta às clínicas. Os <a href="/termos/2026-12-v19.html">Termos de Uso</a> e o Acordo de Tratamento de Dados Pessoais (Anexo II dos Termos) regulam a relação com as clínicas clientes e prevalecem, quanto aos dados de pacientes, sobre o que está resumido aqui.</p>
+        </section>
+
+        <section id="papeis">
+          <h2>2. Em que papel tratamos os dados</h2>
+          <p>A LGPD distingue quem decide sobre os dados (<strong>controlador</strong>) de quem os trata por conta de outro (<strong>operador</strong>). A RXSync atua nos dois papéis, em situações diferentes:</p>
+          <div class="tabela"><table>
+            <thead><tr><th>Quem</th><th>Dados</th><th>Papel da RXSync</th></tr></thead>
+            <tbody>
+              <tr><td>Visitantes do site e quem pede uma demonstração</td><td>Dados de navegação e dados do formulário</td><td><strong>Controladora</strong></td></tr>
+              <tr><td>Clínicas e profissionais que contratam ou testam a RXSync, seus representantes, responsáveis técnicos e usuários do painel</td><td>Cadastro, contratação, cobrança, configuração e uso da Plataforma</td><td><strong>Controladora</strong></td></tr>
+              <tr><td>Pacientes e potenciais pacientes das clínicas</td><td>Mensagens, dados de contato e de agendamento</td><td><strong>Operadora</strong> (a clínica é a controladora)</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+
+        <section id="dados-rxsync">
+          <h2>3. Dados que tratamos como controladora</h2>
+          <p>Tratamos apenas o necessário para cada finalidade. A tabela mostra o que coletamos, para quê e com qual base legal (art. 7º da LGPD).</p>
+          <div class="tabela"><table>
+            <thead><tr><th>Situação</th><th>Dados</th><th>Finalidade</th><th>Base legal</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>Pedido de demonstração</strong> (formulário do site)</td>
+                <td>Nome do responsável, nome da clínica, e-mail, WhatsApp, sistema de gestão usado, plano de interesse, a página de onde veio (com a campanha e o domínio do site de onde você veio, quando houver) e a sua escolha na caixa do WhatsApp</td>
+                <td>Responder ao pedido, entrar em contato e apresentar a Plataforma</td>
+                <td>Procedimentos preliminares a pedido do titular (art. 7º, V)</td>
+              </tr>
+              <tr>
+                <td><strong>Teste ao vivo da assistente</strong> (seção do site)</td>
+                <td>Nome, WhatsApp, a sua escolha na caixa do WhatsApp, mensagens trocadas no teste, a especialidade que você pediu e a consulta de exemplo marcada, na clínica de exemplo da RXSync; o que você escreve antes disso só sai do seu navegador depois que você informa o nome, o WhatsApp e o aceite; página de origem (com a campanha e o domínio do site de onde você veio, quando houver) e um código derivado do endereço IP, usado só para limitar abusos</td>
+                <td>Permitir o teste, entrar em contato com você sobre ele e apresentar a Plataforma</td>
+                <td>Procedimentos preliminares a pedido do titular (art. 7º, V) e legítimo interesse, para prevenir abuso (art. 7º, IX)</td>
+              </tr>
+              <tr>
+                <td><strong>Atendimento pela assistente virtual da RXSync</strong></td>
+                <td>Nome, WhatsApp, e-mail, a página de onde você veio, a campanha que trouxe você e o domínio do site de onde você veio (quando houver), o que você escreveu no site e as mensagens e os áudios que trocar com ela; o andamento do contato dela com você, que ela conta à RXSync (que ela escreveu a você, que você respondeu, que pediu o link para contratar, que criou a conta de teste ou que disse que não quer, e por quê, se você disser; o assunto de cada contato, de uma lista fechada; o preço combinado com você, se houver; e quando voltaremos a falar), só com a hora e um código, nunca o texto da conversa; as anotações da nossa equipe sobre esse contato; como você conheceu a RXSync, se você disser (respondendo ou por conta própria) ou se fomos nós que procuramos você: só a fonte, de uma lista fechada, e quando a assistente perguntou (ou que não houve resposta) (<a href="#assistente-rxsync">seção 5</a>)</td>
+                <td>Responder às suas dúvidas, ajudar a terminar o cadastro que você começou, falar com você depois do teste ao vivo ou do pedido de demonstração e marcar uma conversa com o Jean; acompanhar, na RXSync, em que ponto está o contato dela com você; saber de onde vêm os contatos</td>
+                <td>Procedimentos preliminares a pedido do titular (art. 7º, V), para responder ao seu pedido e ajudar a terminar o cadastro que você começou; legítimo interesse (art. 7º, IX), para falar com você depois do teste ao vivo ou do pedido de demonstração, para acompanhar o andamento desse contato e para saber como você conheceu a RXSync (responder é opcional). A dúvida do chat do site é respondida no WhatsApp porque você pediu a resposta; para não receber mais, basta responder “pare”</td>
+              </tr>
+              <tr>
+                <td><strong>Contato por iniciativa da RXSync</strong> (clínicas que procuramos)</td>
+                <td>Nome da clínica e de quem responde, o número comercial que ela publicou no Google ou que alguém indicou, a cidade, a especialidade e o andamento do contato: quando escrevemos, se houve resposta e quando voltaremos a falar, e as anotações da nossa equipe sobre esse contato</td>
+                <td>Apresentar a RXSync à clínica e acompanhar esse contato, sem repetir mensagem nem escrever a quem não quer</td>
+                <td>Legítimo interesse (art. 7º, IX). Para não receber mais, basta responder “pare” (<a href="#contato-rxsync">seção 5</a>)</td>
+              </tr>
+              <tr>
+                <td><strong>Lembrete do cadastro por e-mail</strong> (quem começou o cadastro e não terminou)</td>
+                <td>O e-mail e o nome que você deu no cadastro, o nome da clínica (quando houver), o passo em que o cadastro parou e o registro de cada envio (sem o texto); o WhatsApp que você deu, usado só na pergunta à assistente virtual (quando ela não conhece o código do cadastro); a data do último contato dela com você, que ela informa nessa pergunta; de quem pede para não receber, só um resumo do e-mail que não permite lê-lo</td>
+                <td>Mandar o link que volta ao ponto onde o cadastro parou; perguntar antes à assistente virtual da RXSync, com o código do cadastro e, se ela não o conhecer, com o WhatsApp que você deu (nunca com o e-mail), se você já está conversando com ela ou pediu para parar, para não mandar em dobro nem a quem não quer; não mandar mais a quem pediu</td>
+                <td>Procedimentos preliminares a pedido do titular (art. 7º, V), para quem começou o cadastro; legítimo interesse (art. 7º, IX), no segundo e no terceiro lembrete a quem não deixou um WhatsApp válido, com o “Não quero receber” em todo e-mail</td>
+              </tr>
+              <tr>
+                <td><strong>Pedido no chat do site</strong> (o botão do canto do site)</td>
+                <td>A sua dúvida, nome, WhatsApp, a página de onde você escreveu, a campanha que trouxe você e o domínio do site de onde você veio (quando houver) e o registro do pedido (a hora e a frase que você viu, “Vamos continuar pelo WhatsApp.”)</td>
+                <td>Entregar a sua dúvida ao atendimento automatizado da RXSync, que responde no seu WhatsApp; se o pedido chegar quando esse atendimento estiver fora, entregar a dúvida à equipe da RXSync, que responde no WhatsApp (a dúvida, até 300 letras, vai também ao aviso interno da equipe); usamos o seu WhatsApp só para responder ao seu pedido; limitar abusos (até 3 pedidos do mesmo WhatsApp por hora, sem guardar o endereço IP)</td>
+                <td>Procedimentos preliminares a pedido do titular (art. 7º, V): você pede a resposta, e responder pelo WhatsApp cumpre o seu pedido. Nos pedidos feitos antes da versão 2026-12-v31 desta Política, com a caixa de autorização, guardamos a prova dela (consentimento, art. 7º, I, e art. 8º)</td>
+              </tr>
+              <tr>
+                <td><strong>Contratação e teste grátis</strong></td>
+                <td>Ao criar a conta: o seu nome, o e-mail, o WhatsApp da clínica, a campanha que trouxe você (quando houver), a sua escolha na caixa do WhatsApp e o registro do aceite dos Termos de Uso (com o Acordo de Tratamento de Dados) e desta Política (data, hora, endereço IP, navegador e versão de cada documento). A conta nasce pelo código de 6 dígitos que vai ao e-mail informado, sem senha; guardamos o endereço IP de quem pede o código, para limitar os pedidos, e do código só um resumo que não permite lê-lo. Ao escolher o plano, no painel (Conta › Plano e pagamento › “Escolher o plano”): o CNPJ ou CPF, o nome ou a razão social e o endereço de quem paga, o plano e a forma de pagamento. Na contratação pelo caminho anterior, que segue para quem já começou por ele: os mesmos dados, mais o representante</td>
+                <td>Identificar o contratante, firmar e executar o contrato, comprovar o aceite, impedir mais de um teste grátis por cliente</td>
+                <td>Execução de contrato e procedimentos preliminares (art. 7º, V); exercício regular de direitos (art. 7º, VI); legítimo interesse na prevenção a fraude e abuso (art. 7º, IX)</td>
+              </tr>
+              <tr>
+                <td><strong>Implantação</strong> (onboarding)</td>
+                <td>Dados da clínica, horários, serviços e preços, nome e número de registro no conselho do responsável técnico, número de aviso da equipe, usuários do painel, aprovação do responsável técnico (nome, registro, data e hora)</td>
+                <td>Configurar a assistente, comprovar a aprovação do conteúdo pelo responsável técnico, quando registrada, prestar suporte</td>
+                <td>Execução de contrato (art. 7º, V); exercício regular de direitos (art. 7º, VI)</td>
+              </tr>
+              <tr>
+                <td><strong>Cobrança e nota fiscal</strong></td>
+                <td>Nome ou razão social, CPF ou CNPJ, e-mail, endereço, telefone, valores e situação dos pagamentos. Não recebemos nem guardamos dados de cartão: o pagamento é feito no ambiente do Asaas</td>
+                <td>Cobrar, conciliar pagamentos, emitir nota fiscal, cumprir obrigações fiscais</td>
+                <td>Execução de contrato (art. 7º, V); obrigação legal e regulatória (art. 7º, II)</td>
+              </tr>
+              <tr>
+                <td><strong>Uso da Plataforma e suporte</strong></td>
+                <td>Para entrar no painel, de cada pessoa que tem acesso (o responsável pela conta e as pessoas da equipe que ele convida, até 3): o e-mail de acesso, a senha, quando a pessoa cria uma (guardada só num resumo protegido, que não permite ler a senha; a conta criada pela página de criar a conta começa sem senha), os códigos de confirmação e os de uso único para entrar só pelo e-mail (também só em resumo, e válidos por 10 minutos) e, quando você pede para lembrar o aparelho, um resumo da lembrança guardada nele, com o tipo de aparelho e navegador e o último endereço IP; registros de acesso ao painel (entradas, tentativas erradas, endereço IP, aparelho e navegador), ações realizadas e quem fez cada uma (inclusive quem pausou ou retomou a assistente pelo painel), o pedido de cancelamento e exclusão da conta (data, endereço IP, navegador e resultado), solicitações de suporte, avisos operacionais (conexão do WhatsApp, fim de teste, pagamentos); as conversas com o assistente de gestão no painel, em todos os planos, com o que ele mudou nos ajustes a seu pedido e como estava antes (para o “Desfazer”; apagado na limpeza diária, em até 3 dias); no plano Gestão, também os números autorizados a usar o assistente de gestão pelo WhatsApp e as conversas por lá</td>
+                <td>Operar, proteger e dar suporte à Plataforma; avisar sobre o serviço; mostrar ao responsável pela conta os acessos recentes ao painel (quando, o quê, quem e o aparelho, sem o endereço IP)</td>
+                <td>Execução de contrato (art. 7º, V); legítimo interesse na segurança e na melhoria do serviço (art. 7º, IX)</td>
+              </tr>
+              <tr>
+                <td><strong>Mensagens da assistente virtual da RXSync ao responsável pela conta</strong> (durante o contrato)</td>
+                <td>Nome e WhatsApp do responsável pela conta (no aviso da implantação parada, também o e-mail dele), o nome da clínica, o código dela na RXSync e a situação que motivou a mensagem: a etapa da implantação que ficou parada e há quantos dias, a data do fim do teste grátis e o plano, a queda e a volta da conexão do WhatsApp da clínica, o começo da operação, os dias sem uso, o motivo escolhido no pedido de cancelamento, os dias de atraso da mensalidade e o link de pagamento oficial; a situação do contato com a RXSync, só em códigos, datas e valor: se é cliente e em que etapa está, a prioridade do atendimento, quem cuida dele (a assistente ou a equipe), a próxima ação e o preço combinado, se houver; e as mensagens que você trocar com ela. Nunca dados de pacientes</td>
+                <td>Ajudar a terminar a implantação, avisar do fim do teste, da conexão do WhatsApp e da mensalidade em atraso, saber como está o uso e entender o pedido de cancelamento. Você pede que ela não escreva mais respondendo “pare”</td>
+                <td>Execução de contrato (art. 7º, V), na implantação, no fim do teste, na conexão do WhatsApp e na mensalidade em atraso; legítimo interesse (art. 7º, IX), no acompanhamento do uso e no pedido de cancelamento</td>
+              </tr>
+              <tr>
+                <td><strong>Navegação no site</strong></td>
+                <td>Páginas visitadas, cliques em botões, rolagem, tipo de aparelho e navegador, origem do acesso, localização aproximada e identificador de cookie</td>
+                <td>Entender como o site é usado e melhorar o conteúdo e a contratação</td>
+                <td>Consentimento (art. 7º, I), dado no aviso de cookies do site; você pode retirar a qualquer momento em “Preferências de cookies”. Veja a <a href="#cookies">seção 9</a></td>
+              </tr>
+              <tr>
+                <td><strong>Assistente de inteligência artificial da Central RXSync</strong> (ferramenta interna da equipe da RXSync)</td>
+                <td>O que a Central RXSync já mostra à equipe sobre as clínicas clientes (cadastro, plano, situação, uso e cobrança) e os pedidos de demonstração. <strong>Nunca</strong> CPF, CNPJ, senhas, chaves de acesso, dados de pacientes, nem o texto das conversas do teste ao vivo do site. Ficam registradas cada pergunta feita à assistente (até 500 caracteres, sem a resposta) e cada ação que ela preparou</td>
+                <td>Ajudar a equipe da RXSync a consultar e a administrar os clientes e o serviço. A assistente só sugere e prepara: nenhuma mudança é feita sem a confirmação de uma pessoa da RXSync</td>
+                <td>Legítimo interesse na gestão do serviço (art. 7º, IX); execução de contrato (art. 7º, V)</td>
+              </tr>
+              <tr>
+                <td><strong>Programa de indicação</strong> (clínicas clientes)</td>
+                <td>Qual clínica indicou qual, o código de indicação usado, as datas (conta criada, pagamento, mês grátis), o valor do desconto e dos meses grátis e, quando a indicação é conferida, só se o CPF ou CNPJ, o WhatsApp, o e-mail ou o cadastro de cobrança são iguais aos de quem indicou (sim ou não, sem copiar o dado)</td>
+                <td>Dar o desconto à clínica indicada e o mês grátis a quem indicou, mostrar as indicações no painel de quem indicou (o nome da clínica indicada só depois do pagamento dela) e evitar a indicação de si mesma</td>
+                <td>Execução do contrato (art. 7º, V), pelas regras do Anexo V dos Termos de Uso, e legítimo interesse, para prevenir fraude no programa (art. 7º, IX)</td>
+              </tr>
+            </tbody>
+          </table></div>
+          <p>Não vendemos dados pessoais e não os usamos para publicidade de terceiros. Usamos o e-mail e o WhatsApp informados por você para falar sobre o seu pedido, a sua contratação e o serviço (avisos de implantação, de fim de teste, de cobrança e de alterações importantes). Só enviamos e-mails de novidades e promoções a quem marcou, na contratação pelo caminho anterior, a caixa “Aceito receber e-mails com novidades e promoções” (consentimento separado e opcional, guardado com a data e o texto que a pessoa viu); para deixar de receber, basta pedir pelo contato@rxsync.com.br ou usar o link de saída de cada e-mail.</p>
+          <p>A caixa “Aceito que a RXSync fale comigo pelo WhatsApp, inclusive pela assistente virtual dela.” vem desmarcada. No cadastro e no pedido de demonstração, ela é opcional. No teste ao vivo, o nome, o WhatsApp e essa caixa são a condição para o teste continuar (art. 9º, § 3º, da LGPD): a página avisa isso antes de você informar, e, se você preferir não informar, o teste para ali e nada do que você escreveu é enviado nem guardado. Guardamos a sua escolha com a data, a hora e o texto que você viu (no teste ao vivo, também a versão desta Política), como prova da autorização. Para retirá-la, basta responder “pare” no WhatsApp. O chat do site não tem essa caixa: nele, você pede a resposta, e ela chega no seu WhatsApp.</p>
+          <p>Não coletamos de propósito dados pessoais sensíveis dos contratantes. O número de registro do responsável técnico em conselho profissional é coletado como prova da aprovação do conteúdo, e não para tratar informação de saúde.</p>
+        </section>
+
+        <section id="dados-pacientes">
+          <h2>4. Dados de pacientes (RXSync como operadora)</h2>
+          <p>Quando um paciente conversa pelo WhatsApp de uma clínica que usa a RXSync, <strong>quem decide sobre esses dados é a clínica</strong>, que é a controladora e responde pela base legal, pela política de privacidade dirigida aos seus pacientes e pelo atendimento aos direitos deles. A RXSync trata esses dados <strong>somente</strong> conforme as instruções da clínica, previstas nos Termos de Uso.</p>
+          <h3>4.1. O que a Plataforma trata</h3>
+          <ul>
+            <li>Nome, telefone, e-mail, CPF, data de nascimento e convênio, quando a clínica os solicita no atendimento;</li>
+            <li>Conteúdo das mensagens, incluindo áudios (transcritos para texto) e os dados que o paciente decidir informar;</li>
+            <li>No plano Gestão, fotos e documentos em PDF que o paciente enviar (como pedido de exame, guia, carteirinha do convênio ou documento de identidade), dos quais a assistente extrai apenas dados administrativos para a equipe da clínica;</li>
+            <li>Dados de agendamento, lista de espera, lembretes e pesquisa de satisfação (nota e comentário, ligados ao código do paciente);</li>
+            <li>Quando a clínica usa essa função, a situação do pagamento da consulta (paga ou não, quando e se foi marcada pela equipe da clínica ou herdada de uma consulta remarcada) e a data em que a assistente enviou ao paciente o link de pagamento definido pela clínica. A RXSync não recebe o pagamento nem os dados usados para pagar: o link é da própria clínica (por exemplo, da maquininha ou do banco dela);</li>
+            <li>Quando a clínica importa a agenda de outro sistema, as consultas importadas: data, hora, nome e telefone do paciente, serviço, médico e tipo de consulta, o código da consulta no sistema de origem e se ela foi cancelada ou paga, além da origem e da data da importação. Anotações e observações do outro sistema não são importadas: o arquivo é lido no aparelho da clínica, e só essas colunas são enviadas. A clínica, como controladora, responde pela base legal e pela exatidão dos dados que importa;</li>
+            <li>Quando a clínica conecta a conta de pagamentos que ela contratou no Asaas, o link de pagamento criado para cada consulta: o valor definido pela clínica, a data, um código da consulta e a situação do link (aberto, pago, estornado ou desativado). O link não leva nome, telefone nem documento do paciente, que informa os próprios dados diretamente na página do Asaas, conforme as regras do Asaas e da clínica;</li>
+            <li>A data em que o telefone do paciente conversou com a clínica pela primeira vez, usada para que as mensagens de relacionamento (seção 4.2) só vão a quem já conversou com a clínica;</li>
+            <li>No plano Gestão, o cadastro que a clínica mantém no painel, na área Pacientes: e-mail, data de nascimento e uma observação administrativa curta, que nunca deve ter conteúdo clínico, além, quando o paciente vem de uma importação feita pela clínica (por planilha ou de outro sistema), da origem e da data dessa importação. A clínica, como controladora, responde pela base legal e pela exatidão dos dados que importa;</li>
+            <li>No plano Gestão, o registro das mensagens de relacionamento enviadas ao paciente (aviso de retorno, convite para voltar e convite para avaliar a clínica no Google: data, tipo e situação do envio) e, se o paciente pedir, a marca de que ele não quer receber essas mensagens;</li>
+            <li>No plano Enterprise, quando a clínica liga a ligação com o sistema dela (seção 4.2), o registro dos avisos enviados a esse sistema e dos pedidos de envio de mensagem feitos por ele (o texto da mensagem é apagado assim que o pedido termina);</li>
+            <li>No plano Gestão, quando a clínica liga a função “Perguntas antes de agendar”, as respostas do paciente às perguntas que a própria clínica cadastrou, guardadas no agendamento e no resumo do paciente para a equipe da clínica;</li>
+            <li>Dados pessoais sensíveis de saúde, <strong>apenas se o próprio paciente os informar</strong> na conversa. A assistente é configurada para não pedir nem interpretar informação clínica.</li>
+          </ul>
+          <h3>4.2. Para que a RXSync os usa</h3>
+          <p>Atendimento automatizado e humano, triagem administrativa, agendamento, perguntas antes do agendamento definidas pela clínica (pré-consulta), lembretes de consulta, avisos de vaga da lista de espera, pesquisa de satisfação, indicadores operacionais, e o assistente de gestão e o resumo diário da agenda enviados à equipe da clínica da própria clínica.</p>
+          <p>Quando a clínica liga essa função, em qualquer plano, a assistente envia ao paciente, logo depois de marcar a consulta, uma mensagem com o dia, o horário e o <strong>link de pagamento</strong> definido pela clínica, e, se a clínica pedir, repete o link no lembrete da consulta ainda não paga. A assistente não informa valores por conta própria nem confirma pagamentos: a equipe da clínica marca a consulta como paga no painel, e nenhuma consulta é cancelada por falta de pagamento.</p>
+          <p>Se a clínica conectar a conta de pagamentos dela no Asaas, o link é criado na hora, um para cada consulta, com o valor definido pela clínica, e a consulta é marcada como paga quando o Asaas avisa o pagamento desse link e a RXSync confere o pagamento no próprio Asaas. A RXSync olha apenas os pagamentos dos links que ela criou: os demais avisos são descartados sem registro. A RXSync não recebe nem movimenta os valores, e a chave de acesso da clínica é guardada cifrada.</p>
+          <p>No plano Gestão, quando a clínica liga essas funções, a assistente também envia <strong>mensagens de relacionamento</strong> em nome da clínica:</p>
+          <ul>
+            <li><strong>Aviso de retorno:</strong> quando passa o prazo de retorno da última consulta, uma vez por consulta, oferecendo horários;</li>
+            <li><strong>Convite para voltar:</strong> para quem já consultou e não volta há um tempo definido pela clínica, no máximo uma vez por período; depois de dois convites sem resposta, a assistente para;</li>
+            <li><strong>Convite para avaliar a clínica no Google:</strong> enviado a quem responde a pesquisa de satisfação, <strong>qualquer que seja a nota</strong>, e uma única vez a quem não responde, dois dias depois. Cada paciente recebe no máximo um convite por ano, e a pesquisa vai no máximo uma vez a cada 30 dias. Avaliar no Google é opcional e feito pelo próprio paciente, na página do Google.</li>
+          </ul>
+          <p>Essas mensagens só vão a quem já conversou com a clínica pelo WhatsApp (quem foi cadastrado ou importado pela clínica e nunca escreveu não as recebe), saem só em dias úteis, em horário comercial, com limite por dia e por hora para cada clínica, e trazem a <strong>opção de sair</strong>: quem responde <strong>SAIR</strong> (ou pede de outro jeito na conversa) deixa de receber os avisos de retorno, os convites, a pesquisa de satisfação e o convite para avaliar. Os lembretes das consultas já marcadas continuam.</p>
+          <p>No plano <strong>Enterprise</strong>, por instrução da clínica, a RXSync também se liga ao <strong>sistema indicado pela própria clínica</strong> (por exemplo, o sistema de gestão dela), por uma interface protegida por chave de acesso exclusiva da clínica:</p>
+          <ul>
+            <li><strong>Consulta e alteração:</strong> o sistema da clínica lê os dados dos pacientes dela (nome, telefone, consultas, resumo do paciente, nota da pesquisa e respostas da pré-consulta), a agenda e as configurações, e pode marcar, remarcar e cancelar consultas, como a equipe faz no painel;</li>
+            <li><strong>Avisos de eventos:</strong> quando a clínica pede, a RXSync avisa o sistema dela quando uma consulta é marcada, remarcada ou cancelada (com o código do paciente, sem nome nem telefone), quando a conversa é passada para a equipe (com o motivo resumido pela assistente) e quando chega mensagem dos números da equipe cadastrados pela clínica e do WhatsApp que recebe os avisos (com o texto da mensagem). Os avisos vão assinados e só para endereço seguro (https);</li>
+            <li><strong>Envio de mensagens:</strong> o sistema da clínica pede, e a RXSync envia a mensagem pelo WhatsApp da clínica, só a pacientes que já conversaram com ela, em horário e quantidade limitados e nunca a quem pediu para sair. O texto vai como a clínica escreveu, e a RXSync avisa o sistema dela se a mensagem saiu ou não.</li>
+          </ul>
+          <p>O que o sistema da clínica faz com os dados que recebe é decisão da clínica e segue o contrato dela com o fornecedor desse sistema.</p>
+          <h3>4.3. O que a RXSync não faz</h3>
+          <ul>
+            <li>Não usa dados de pacientes para finalidade própria, nem os comercializa;</li>
+            <li>Não os usa para treinar modelos de linguagem de terceiros;</li>
+            <li>Não dá orientação clínica, diagnóstico ou prescrição por meio da assistente, nem interpreta o conteúdo clínico de exames, receitas ou laudos enviados pelo paciente.</li>
+          </ul>
+          <h3>4.4. Se você é paciente</h3>
+          <p>Para saber como seus dados são tratados e para exercer seus direitos, <strong>fale primeiro com a clínica</strong>: ela é a controladora e informou, na primeira mensagem, o endereço da sua política de privacidade quando o cadastrou na Plataforma. Se você escrever para a RXSync, <strong>encaminharemos o pedido à clínica</strong> e a auxiliaremos a atendê-lo no prazo previsto no contrato.</p>
+        </section>
+
+        <section id="ia">
+          <h2>5. Assistente virtual e inteligência artificial</h2>
+          <ul>
+            <li>A assistente <strong>se identifica como virtual</strong>, e não como pessoa, na primeira interação;</li>
+            <li>As respostas são geradas por modelo de linguagem de provedor externo (veja as seções <a href="#compartilhamento">6</a> e <a href="#internacional">7</a>), que recebe apenas o conteúdo necessário para gerar a resposta;</li>
+            <li>A assistente atua só no atendimento administrativo. Diante de urgência, de assunto fora do seu limite ou de pedido do paciente para falar com uma pessoa, <strong>passa a conversa para a equipe humana</strong> da clínica;</li>
+            <li>O conteúdo que a assistente usa (horários, serviços, preços, orientações) é <strong>informado pela clínica</strong>, que responde por ele. A aprovação pelo responsável técnico da clínica é opcional e, quando dada, fica registrada.</li>
+          </ul>
+          <p>A assistente não toma decisões com efeitos jurídicos ou semelhantes sobre o paciente. Se, ainda assim, você quiser a revisão de uma decisão tomada com base em tratamento automatizado (art. 20 da LGPD), basta pedir à clínica ou a nós, e a revisão será feita por uma pessoa.</p>
+          <p id="assistente-rxsync">O atendimento da RXSync pode ser automatizado, feito pela assistente virtual da RXSync, uma inteligência artificial que diz que é IA quando alguém pergunta. Se você deixar o seu WhatsApp no cadastro e não terminar, ou no teste ao vivo ou no pedido de demonstração, mesmo que tenha terminado, ela pode chamar você até 3 vezes, em até 5 dias, para ajudar e falar sobre a RXSync. Se você começou o cadastro e não terminou, a RXSync também manda um e-mail com o link que volta ao ponto onde parou, junto da primeira mensagem dela; se você não deixou um WhatsApp válido, até 3 e-mails, em até 5 dias. Antes de cada e-mail, a RXSync pergunta à assistente só se você já está conversando com ela ou pediu para parar, com o código do seu cadastro e, se ela não o conhecer, com o WhatsApp que você deu; o seu e-mail nunca vai nessa pergunta. O e-mail só sai se ela não conhece você, ou se ela ainda não conversou com você e não escreveu a você nas últimas 72 horas; se você já está conversando com ela, se pediu para parar ou se a resposta não vier, o e-mail não sai, e sem essa pergunta nenhum e-mail sai. Todo e-mail tem o link “Não quero receber”: vale na hora e para sempre. Responder “pare” à assistente também vale para esses e-mails: ela avisa a RXSync, que guarda o resumo do seu e-mail e não manda mais nenhum, nem a um cadastro novo com o mesmo e-mail, e a pergunta antes de cada e-mail pega o “pare” que ainda não chegou. Se você criou a conta e não conectou o WhatsApp da clínica, a RXSync pode avisar a assistente para ajudar, uma vez, com o seu nome, o seu WhatsApp, o seu e-mail e o nome da clínica. A dúvida que você escrever no chat do site (o botão do canto, com o aviso “Atendimento automatizado”) é respondida no seu WhatsApp porque você pediu a resposta (art. 7º, V); o seu contato é usado só para responder ao seu pedido. Quando o atendimento automatizado está fora do ar, o chat mostra o formulário de contato do site, e a equipe da RXSync responde por ele; se o atendimento sair do ar no meio do seu pedido, a dúvida vai à equipe da RXSync, que responde no WhatsApp, em horário comercial. Basta responder “pare” para ela não escrever mais, nunca. Quando você pediu contato pelo site (no cadastro, no teste ao vivo, no pedido de demonstração ou no chat do site) ou escreveu primeiro no nosso WhatsApp, a assistente conta à RXSync o andamento do contato dela com você: que ela escreveu a você, que você respondeu, que pediu o link para contratar, que criou a conta de teste ou que disse que não quer, e por quê, se você disser; o assunto de cada contato, de uma lista fechada; o preço combinado com você, se houver; e quando voltaremos a falar, só com a hora e um código, nunca o texto da conversa; a RXSync guarda esse andamento por 90 dias, e a situação do seu pedido de contato que resulta dele (em conversa, ou encerrado porque você não quer) fica com o pedido por até 12 meses, ou até o pedido ser apagado (<a href="#retencao">seção 8</a>). Na conversa, a assistente pode perguntar, uma vez, como você conheceu a RXSync, para sabermos de onde vêm os contatos (legítimo interesse, art. 7º, IX). Responder é opcional. Ela guarda só a fonte, de uma lista fechada (Google, outro buscador, ChatGPT, Claude, Gemini, outra IA, Instagram, Facebook, YouTube, LinkedIn, TikTok, indicação, prospecção, internet, outra ou não lembra), e quando perguntou (ou que não houve resposta); na indicação, nunca o nome de quem indicou. Quando fomos nós que procuramos você, ou quando você conta que alguém indicou, registramos essa fonte sem perguntar. A fonte sai junto com o seu contato, no mesmo prazo das conversas (<a href="#retencao">seção 8</a>), e também quando você responde “pare” ou pede a exclusão dos seus dados. O Jean acompanha as conversas e decide tudo o que envolve preço diferente, contrato e pagamento.</p>
+          <p id="contato-rxsync">A RXSync pode procurar uma clínica pelo WhatsApp, no número comercial que ela publicou no Google ou que alguém indicou. Para isso, guardamos o nome da clínica e de quem responde, o número, a cidade, a especialidade e o andamento do contato: quando escrevemos, se houve resposta e quando voltaremos a falar, e as anotações da nossa equipe sobre esse contato. A base legal é o legítimo interesse (art. 7º, IX). Apagamos esses dados 6 meses depois do último contato. Para não receber mais, basta responder “pare”: apagamos na hora e guardamos só um código que não permite ler o número, para não escrever de novo.</p>
+          <p>Para as clínicas clientes, as perguntas de uso mandadas ao WhatsApp de atendimento da RXSync podem ser respondidas primeiro pela assistente; o que for de conta, cobrança ou paciente vai à equipe da RXSync. Durante o contrato, ela também pode falar com o responsável pela conta, no WhatsApp que ele informou no cadastro, sobre a implantação que ficou parada, o fim do teste grátis, a conexão do WhatsApp da clínica, como está o uso, o pedido de cancelamento e a mensalidade em atraso, com o texto aprovado pela RXSync. Para isso, a RXSync manda ao servidor da assistente só o que está na <a href="#dados-rxsync">seção 3</a> (“Mensagens da assistente virtual da RXSync ao responsável pela conta”). Ela nunca trata de dados de pacientes e nunca oferece desconto: isso é com a equipe da RXSync. Se você responder “pare”, ela não escreve mais e avisa a RXSync, que deixa de mandar a ela os avisos sobre você, sem apagar o seu cadastro (seção 8); os avisos do contrato continuam no seu e-mail.</p>
+          <p>A equipe da RXSync também pode usar uma assistente de inteligência artificial na Central RXSync, a ferramenta interna em que administra os clientes (<a href="#dados-rxsync">seção 3</a>), com o mesmo fornecedor de modelo de linguagem. Ela responde perguntas e prepara ações, mas <strong>não toma decisões sozinha</strong>: toda mudança só é feita depois da confirmação de uma pessoa da RXSync. Ela nunca recebe CPF, CNPJ, senhas, chaves de acesso, dados de pacientes, nem o texto das conversas do teste ao vivo do site.</p>
+        </section>
+
+        <section id="compartilhamento">
+          <h2>6. Com quem compartilhamos</h2>
+          <p>Compartilhamos dados pessoais apenas com quem é necessário para operar o serviço, na medida do necessário, e exigimos de cada um deles proteção compatível com esta Política. Esses fornecedores atuam como <strong>suboperadores</strong> (quando tratam dados de pacientes) ou como prestadores da RXSync (nos demais casos):</p>
+          <div class="tabela"><table>
+            <thead><tr><th>Fornecedor</th><th>Para quê</th><th>Dados</th><th>Onde</th></tr></thead>
+            <tbody>
+              <tr><td>Hostinger International Ltd.</td><td>Hospedagem da Plataforma e das bases de dados (conversas, agendamentos, atendimento): o servidor onde ficam a automação (n8n), o banco de dados (Postgres), o atendimento (Chatwoot) e a conexão do WhatsApp (Evolution API)</td><td>Todos os dados da Plataforma</td><td>Brasil (datacenter em São Paulo)</td></tr>
+              <tr><td>Anthropic, PBC e OpenAI, L.L.C., na assistente virtual da RXSync (<a href="#assistente-rxsync">seção 5</a>)</td><td>Geram as respostas da assistente virtual da RXSync, e a OpenAI também transforma em texto os áudios que você mandar. A assistente fica num servidor próprio na Hostinger, no Brasil, separado dos sistemas das clínicas, e é operada pelo Jean em nome da RXSync</td><td>O texto da conversa, o seu primeiro nome e o nome da sua clínica; nunca o seu e-mail, o seu telefone, CPF, CNPJ nem endereço. O WhatsApp (Meta) entrega as mensagens</td><td>Estados Unidos</td></tr>
+              <tr><td>Anthropic, PBC</td><td>Geração das respostas da assistente que atende os pacientes, do assistente de gestão da clínica e da assistente da Central RXSync (seções 3 e 5)</td><td>Conteúdo da conversa necessário para a resposta; na assistente da Central, o que a Central mostra sobre as clínicas clientes e os pedidos de demonstração, nunca CPF, CNPJ, senhas, chaves de acesso, dados de pacientes, nem o texto das conversas do teste ao vivo do site</td><td>Estados Unidos</td></tr>
+              <tr><td>OpenAI, L.L.C.</td><td>Reserva da Anthropic: gera as respostas dessas mesmas assistentes quando a Anthropic não responde; e, sempre, as respostas do teste ao vivo do site, a transcrição de áudio e a leitura de fotos e documentos enviados pelo paciente (seções 3 e 5)</td><td>Os mesmos dados da linha acima, quando é a reserva; no teste ao vivo do site, as mensagens do teste e o seu primeiro nome, nunca o WhatsApp que você informou; o áudio, as fotos e os documentos necessários para a resposta</td><td>Exterior</td></tr>
+              <tr><td>Meta Platforms, Inc. (WhatsApp)</td><td>Canal de mensagens com o paciente. A conexão é feita pela Evolution API, instalada no nosso servidor (conexão não oficial, sem a API oficial do WhatsApp Business)</td><td>Mensagens e número de telefone</td><td>Exterior</td></tr>
+              <tr><td>Google LLC</td><td>Análise de uso do site (Google Analytics), sem anúncio personalizado nem remarketing; só com o seu aceite no aviso de cookies</td><td>Dados de navegação e a campanha de origem do acesso</td><td>Exterior</td></tr>
+              <tr><td>Resend, Inc.</td><td>Envio de e-mails operacionais aos clientes (inclusive, a pedido, o arquivo com o histórico das conversas no fim do contrato) e dos lembretes a quem começou o cadastro e não terminou, dos avisos internos à equipe da RXSync quando alguém faz o teste ao vivo, pede uma demonstração ou começa o cadastro e recebimento dos e-mails enviados às caixas da RXSync</td><td>Nome e e-mail do cliente e conteúdo do aviso ou do arquivo; nos avisos internos, os dados do pedido (no teste ao vivo, o nome, o WhatsApp, a página de origem e a escolha na caixa do WhatsApp), nunca a conversa do teste; nos e-mails recebidos, o remetente, o assunto e o texto</td><td>Exterior</td></tr>
+              <tr><td>Asaas</td><td>Cobrança, recebimento e emissão de nota fiscal</td><td>Dados cadastrais e de cobrança do cliente</td><td>Brasil</td></tr>
+              <tr><td>GitHub, Inc.</td><td>Hospedagem das páginas do site</td><td>Endereço IP e dados técnicos do acesso às páginas</td><td>Exterior</td></tr>
+              <tr><td>BrasilAPI</td><td>Busca do endereço pelo CEP e da razão social pelo CNPJ, no painel, quando o responsável pela conta escolhe o plano (Conta › Plano e pagamento › “Escolher o plano”); o CPF nunca vai a ela</td><td>O CEP e o CNPJ digitados (a consulta sai do navegador de quem escolhe o plano)</td><td>Exterior</td></tr>
+              <tr><td>sslip.io</td><td>Nome do endereço dos servidores da RXSync (o de automação, o de atendimento e o do WhatsApp), usado pelas páginas do site e do painel, pelo chat do site, pela página de teste da assistente e pelo próprio servidor</td><td>Só a consulta do nome do endereço (DNS), sem o conteúdo dos pedidos</td><td>Exterior</td></tr>
+              <tr><td>Asaas, quando a clínica conecta a conta de pagamentos que ela contratou (não é suboperador da RXSync: é escolhido e contratado pela clínica)</td><td>Link de pagamento de cada consulta e aviso de pagamento desses links (seção 4.2)</td><td>Valor, data e código da consulta; o paciente informa os próprios dados diretamente ao Asaas</td><td>Conforme contrato próprio da clínica</td></tr>
+              <tr><td>Sistema indicado pela clínica (sistema de gestão integrado, como o Reservio, na integração da agenda; ou, no plano Enterprise, o sistema ligado à RXSync). Não é suboperador da RXSync: é escolhido e contratado pela clínica</td><td>Agendamento e prontuário, conforme escolha da clínica; no plano Enterprise, por instrução da clínica, recebe os avisos de eventos, consulta e altera os dados da clínica e pede o envio de mensagens (seção 4.2)</td><td>Dados de agendamento; no plano Enterprise, também os dados de pacientes consultados, o motivo dos encaminhamentos e as mensagens dos números da equipe</td><td>Conforme contrato próprio da clínica</td></tr>
+            </tbody>
+          </table></div>
+          <p>A RXSync também mantém seu próprio ambiente de atendimento (Chatwoot), de automação (n8n), de conexão do WhatsApp (Evolution API) e o banco de dados (Postgres), instalados na infraestrutura contratada junto ao provedor de hospedagem acima, no Brasil.</p>
+          <p>Além desses fornecedores, compartilhamos dados quando a lei, uma ordem judicial ou uma autoridade competente exigir, para defender direitos da RXSync em processo judicial, administrativo ou arbitral, ou, em caso de reorganização societária, com quem vier a suceder a RXSync, mantidas as garantias desta Política.</p>
+          <p>A lista oficial de suboperadores para fins do contrato é a do Anexo II dos Termos de Uso. Alterações nela são comunicadas aos clientes com 30 dias de antecedência.</p>
+        </section>
+
+        <section id="internacional">
+          <h2>7. Transferência internacional de dados</h2>
+          <p>Alguns dos fornecedores acima (em especial os provedores dos modelos de linguagem, a Anthropic e a OpenAI, nos Estados Unidos, o canal de mensagens, o envio de e-mail, a análise de uso do site, a hospedagem das páginas, a consulta de CEP e CNPJ e o nome do endereço do servidor) têm infraestrutura no exterior. Por isso, parte dos dados pode ser transferida para fora do Brasil, com fundamento no art. 33 da LGPD e, quando aplicável, nas cláusulas-padrão contratuais aprovadas pela Resolução CD/ANPD nº 19/2024, limitada ao conteúdo estritamente necessário para cada finalidade.</p>
+        </section>
+
+        <section id="retencao">
+          <h2>8. Por quanto tempo guardamos</h2>
+          <div class="tabela"><table>
+            <thead><tr><th>Dado</th><th>Prazo</th></tr></thead>
+            <tbody>
+              <tr><td>Teste ao vivo do site</td><td>Até <strong>90 dias</strong> do teste. Depois, apagamos automaticamente, se não houver contratação.</td></tr>
+              <tr><td>Pedido de demonstração (formulário do site)</td><td>Até <strong>180 dias</strong> do pedido, para responder e acompanhar o contato. Depois, apagamos automaticamente. Se você contratar, os dados da contratação seguem o prazo do cadastro (abaixo).</td></tr>
+              <tr><td>Conversas com a assistente virtual da RXSync</td><td>Até <strong>6 meses</strong> depois da última mensagem. A fonte de como você conheceu a RXSync, quando registrada, sai junto, no mesmo prazo. O pedido para parar fica guardado para sempre, só como um código que não permite ler o número, para ela nunca mais escrever. Quando ela avisa a RXSync do pedido para parar, a RXSync também guarda para sempre só o código do seu cadastro e um código do seu número que não permite lê-lo, para nunca mais mandar a ela avisos sobre você.</td></tr>
+              <tr><td>Andamento do contato da assistente virtual da RXSync com quem pediu contato pelo site (o que ela conta à RXSync: só a situação, o assunto, a hora e um código)</td><td>Até <strong>90 dias</strong> depois de a RXSync receber cada registro. Depois, apagamos automaticamente. A situação do seu pedido de contato que resulta desse andamento (em conversa, ou encerrado porque você não quer), com o código do pedido, fica até <strong>12 meses</strong>, ou até o pedido ser apagado no prazo dele, o que vier primeiro. As anotações da nossa equipe sobre esse contato são apagadas junto com o pedido.</td></tr>
+              <tr><td>Contato de quem escreveu primeiro no WhatsApp da RXSync ou que a RXSync procurou (o nome, a clínica, o número, a cidade, a especialidade, o andamento e as anotações da nossa equipe)</td><td>Até <strong>6 meses</strong> depois do último contato. Depois, apagamos automaticamente.</td></tr>
+              <tr><td>O “pare” ou o pedido de exclusão de quem ainda não tem conta</td><td>Na hora: apagamos o nome, o número, o e-mail, o que você escreveu no site, o andamento do contato e as anotações da nossa equipe. Ficam só os códigos que não permitem ler o número, para não escrever de novo.</td></tr>
+              <tr><td>Cadastro iniciado e não concluído (antes de a conta nascer pelo código no e-mail)</td><td>Até <strong>30 dias</strong> depois do último contato da RXSync para retomar o cadastro (os lembretes pelo WhatsApp e pelo e-mail); sem esse contato, até <strong>12 meses</strong> depois da última mudança no cadastro. Depois, apagamos automaticamente os dados pessoais.</td></tr>
+              <tr><td>Lembretes do cadastro por e-mail</td><td>O link de cada e-mail vale <strong>60 dias</strong>; o registro de cada envio (sem o texto), <strong>12 meses</strong>. De quem pediu para não receber, guardamos <strong>para sempre</strong> só um resumo do e-mail que não permite lê-lo, para nunca mandar de novo.</td></tr>
+              <tr><td>Código de confirmação para criar a conta</td><td>O código vale <strong>15 minutos</strong> e só uma vez. O pedido (um resumo do e-mail que não permite lê-lo, um resumo do código, o endereço IP de quem pediu e a prova do aceite) é apagado <strong>90 dias</strong> depois de criado.</td></tr>
+              <tr><td>Pedido no chat do site</td><td>A dúvida e o nome saem assim que o atendimento automatizado recebe o pedido (se a dúvida for à equipe, até <strong>30 dias</strong> do pedido; a cópia no aviso interno da equipe, até <strong>90 dias</strong>, como os outros avisos internos). O WhatsApp e o registro do pedido (nos pedidos feitos antes da versão 2026-12-v31 desta Política, com a caixa, a prova da autorização) ficam até <strong>6 meses</strong> do pedido, o mesmo prazo das conversas com a assistente. Depois, apagamos automaticamente.</td></tr>
+              <tr><td>Perguntas feitas à assistente da Central RXSync (até 500 caracteres, sem a resposta) e as ações preparadas por ela</td><td>Até <strong>12 meses</strong>, como o registro da Central.</td></tr>
+              <tr><td>Cadastro, contratação, aceite e cobrança</td><td>Durante o contrato e, depois dele, por 5 anos contados do fim do contrato ou do encerramento do teste. Passado esse prazo, apagamos os dados pessoais do cadastro (nomes, CPF ou CNPJ, razão social, telefones, e-mail, endereço e os dados do representante e do responsável técnico); ficam só o código da clínica, as datas, o plano, a situação e o registro do aceite dos Termos, como prova.</td></tr>
+              <tr><td>Teste grátis encerrado sem continuidade</td><td>Configuração e histórico mantidos por até <strong>15 dias corridos</strong> do término, para retomada ou exportação: nesse prazo, o responsável pela conta entra no painel só para baixar a agenda e os pacientes, e o histórico das conversas é enviado a pedido. Depois, são eliminados.</td></tr>
+              <tr><td>Cadastro iniciado, mas WhatsApp nunca conectado</td><td>No teste grátis, se a conexão não ocorrer em até <strong>30 dias corridos</strong> do aceite, a configuração preenchida pode ser eliminada, mantido o registro do aceite. Na contratação paga, o cadastro não é encerrado por prazo enquanto o contrato estiver pago.</td></tr>
+              <tr><td>Contrato encerrado</td><td>Por <strong>15 dias corridos</strong> do encerramento, o responsável pela conta entra no painel (com o e-mail e a senha, ou só com um código de uso único mandado ao e-mail) só para baixar a agenda e os pacientes em planilha (CSV), em “Baixar meus dados”. Nesse mesmo prazo, o histórico das conversas, a agenda e os pacientes são enviados a pedido, em planilha (CSV), direto ao e-mail do cadastro. Depois, eliminação segura e irreversível, com declaração de expurgo se solicitada. Se a clínica pedir para apagar antes e abrir mão desse prazo, a eliminação é feita na hora, e ficam só o cadastro, o registro do aceite e o pedido, pelos prazos abaixo. Ressalva: retenção mínima exigida por lei.</td></tr>
+              <tr><td>Contrato congelado (pausa da cobrança combinada com a RXSync)</td><td>A configuração, a agenda, os pacientes e o histórico das conversas ficam guardados enquanto durar o congelamento (até <strong>90 dias</strong>, renováveis por acordo). Nesse período, não há cobrança, a assistente não atende, o painel fica fechado e o WhatsApp da clínica é desconectado da Plataforma. A pedido, o histórico das conversas, a agenda e os pacientes são enviados em planilha (CSV) ao e-mail do cadastro.</td></tr>
+              <tr><td>Pedido da clínica para apagar os dados na hora, abrindo mão dos 15 dias (como e quando pediu, e o motivo)</td><td>Até <strong>5 anos</strong> depois do fim do contrato, como prova do pedido, mesmo depois de os demais dados da clínica serem eliminados.</td></tr>
+              <tr><td>Pedido de cancelamento e exclusão da conta feito pelo painel: quem pediu, o e-mail para onde foi o link de confirmação, a data, o endereço IP e o navegador do pedido e da confirmação, e o resultado (o link não é guardado)</td><td>Pedido não confirmado: até <strong>12 meses</strong>. Pedido confirmado: até <strong>5 anos</strong> depois do fim do contrato, como prova do pedido, mesmo depois de os demais dados da clínica serem eliminados.</td></tr>
+              <tr><td>Pedidos de envio do histórico das conversas, da agenda e dos pacientes (só a data, a situação e a quantidade de mensagens; os arquivos não são guardados)</td><td>Até <strong>12 meses</strong> do pedido.</td></tr>
+              <tr><td>Respostas do paciente às perguntas antes do agendamento (pré-consulta), guardadas no agendamento e no resumo do paciente, quando a clínica usa essa função</td><td>Apagadas automaticamente <strong>90 dias</strong> depois da consulta. O que o paciente escreveu na própria conversa segue o prazo das conversas (linha abaixo).</td></tr>
+              <tr><td>Conversas do WhatsApp com pacientes (histórico do atendimento)</td><td>Enquanto durar o contrato, sob decisão da clínica; eliminadas com os demais dados da clínica ao fim do contrato. As cópias que a equipe da clínica recebe no próprio WhatsApp ficam com ela.</td></tr>
+              <tr><td>Registro dos documentos lidos pela assistente (dados administrativos)</td><td>Enquanto durar o contrato, podendo a clínica excluí-los a qualquer momento no painel; eliminados com os demais dados da clínica ao fim do contrato.</td></tr>
+              <tr><td>Registro das mensagens de relacionamento enviadas (aviso de retorno, convite para voltar e convite para avaliar no Google: data, tipo e situação do envio, sem o texto da mensagem)</td><td>Apagado automaticamente <strong>400 dias</strong> depois do envio (o convite para voltar olha até um ano para trás, para não repetir).</td></tr>
+              <tr><td>Cadastro do paciente na área Pacientes do painel (plano Gestão): nome, telefone, e-mail, data de nascimento, observação administrativa e, se veio de importação, a origem e a data</td><td>Enquanto durar o contrato, sob decisão da clínica, que pode corrigir os dados a qualquer momento. A pedido do paciente, a clínica exclui o cadastro: as consultas passadas ficam na agenda sem nome, telefone, resumo nem comentário, e fica só um registro com o código do paciente, a data e a origem da exclusão, como prova do atendimento ao pedido. O cadastro é eliminado com os demais dados da clínica ao fim do contrato; o registro da exclusão (só o código do paciente, a data e a origem) fica até <strong>5 anos</strong> depois do fim do contrato, como prova.</td></tr>
+              <tr><td>Pedido do paciente para não receber as mensagens de relacionamento (“não contatar”)</td><td>Enquanto durar o contrato, para que o pedido continue sendo respeitado; eliminado com os demais dados da clínica ao fim do contrato.</td></tr>
+              <tr><td>Avisos de eventos enviados ao sistema da clínica (plano Enterprise)</td><td>Apagados <strong>30 dias</strong> depois do evento. O que chega ao sistema da clínica fica com ela.</td></tr>
+              <tr><td>Pedidos de envio de mensagem feitos pelo sistema da clínica (plano Enterprise)</td><td>O texto da mensagem é apagado assim que o pedido termina (enviada, não enviada ou expirada); o registro do pedido, sem o texto, <strong>90 dias</strong> depois.</td></tr>
+              <tr><td>Consultas importadas pela clínica de outro sistema</td><td>As mesmas regras da agenda: enquanto durar o contrato, sob decisão da clínica, e eliminadas com os demais dados da clínica ao fim do contrato. A clínica pode desfazer a importação em até 7 dias. O registro de cada importação guarda só contagens, sem nome de arquivo nem dado de paciente.</td></tr>
+              <tr><td>Situação do pagamento da consulta e data do envio do link de pagamento (quando a clínica usa essa função)</td><td>Enquanto durar o contrato, junto do agendamento; eliminados com os demais dados da clínica ao fim do contrato.</td></tr>
+              <tr><td>Links de pagamento do Asaas da clínica (valor, data, código da consulta e situação) e a chave de acesso da clínica, guardada cifrada</td><td>Os links, enquanto durar o contrato, junto do agendamento, e eliminados com os demais dados da clínica ao fim do contrato. A chave é apagada quando a clínica desconecta a conta ou no fim do contrato. Avisos de pagamentos que não são de links criados pela RXSync não são guardados.</td></tr>
+              <tr><td>Nota e comentário da pesquisa de satisfação</td><td>Enquanto durar o contrato, junto do agendamento; eliminados com os demais dados da clínica ao fim do contrato.</td></tr>
+              <tr><td>Dados de contexto da conversa em bases transitórias (a única são os registros técnicos das automações)</td><td>Os das automações que dão certo não são guardados; os das que dão erro, até <strong>7 dias</strong> (linha dos registros técnicos, abaixo). A mensagem de WhatsApp que chega antes de a assistente da clínica entrar no ar espera até <strong>1 hora</strong> para ser respondida: enquanto espera, a automação guarda a mensagem como chegou (o texto, o nome e o telefone de quem escreveu), e esse registro é apagado quando a espera termina; no banco de dados da RXSync ficam só os números de controle da mensagem e a hora, por até <strong>2 horas</strong>.</td></tr>
+                            <tr><td>Entrada no painel: e-mail de acesso e resumo da senha (quando houver)</td><td>Enquanto a pessoa tiver acesso ao painel; apagados com os demais dados da clínica ao fim do contrato. O responsável pela conta pode remover uma pessoa da equipe a qualquer momento: os dados de entrada dela são apagados <strong>30 dias</strong> depois da remoção. O convite não usado vence em 7 dias e é apagado 7 dias depois de vencer.</td></tr>
+              <tr><td>Entrada no painel: códigos de confirmação, sessões e aparelhos lembrados</td><td>O código vale <strong>10 minutos</strong> e é apagado 1 dia depois; a sessão vale até 8 horas (2 horas sem uso); o aparelho lembrado vale até <strong>90 dias</strong> (30 dias sem uso). Os registros deles são apagados 30 dias depois do fim.</td></tr>
+              <tr><td>Registro das entradas e das ações no painel (entradas, tentativas erradas, bloqueios, ações feitas e quem fez cada uma, endereço IP, aparelho e navegador)</td><td>Até <strong>12 meses</strong>, para a segurança da Plataforma.</td></tr>
+              <tr><td>Registros técnicos das automações que deram erro (podem conter os dados da mensagem ou do pedido que falhou)</td><td>Até <strong>7 dias</strong>, para corrigir a falha. Os das automações que dão certo não são guardados.</td></tr>
+              <tr><td>Registros de acesso (logs)</td><td>Pelo prazo mínimo exigido pelo Marco Civil da Internet (Lei nº 12.965/2014) e pelo tempo necessário à segurança da Plataforma.</td></tr>
+              <tr><td>Dados de navegação (Google Analytics)</td><td>Conforme a configuração de retenção da ferramenta, em regra de poucos meses.</td></tr>
+              <tr><td>Programa de indicação</td><td>Até <strong>5 anos</strong> depois do fim do contrato de quem indicou, como o cadastro, porque muda o valor cobrado.</td></tr>
+            </tbody>
+          </table></div>
+          <p>O servidor da Plataforma é copiado pelo serviço do provedor de hospedagem, em regra uma vez por semana, só para recuperar o serviço. O que apagamos nos prazos acima pode continuar nessas cópias até elas serem substituídas, em até <strong>30 dias</strong>, sem outro uso.</p>
+          <p>Os dados de pacientes pertencem à clínica (controladora). Ao fim do contrato, são exportados e eliminados conforme a tabela acima e a Cláusula 19 dos Termos de Uso.</p>
+        </section>
+
+        <section id="cookies">
+          <h2>9. Cookies e tecnologias do site</h2>
+          <p>O site usa:</p>
+          <ul>
+            <li><strong>Google Analytics 4</strong> (medição de audiência), <strong>só se você tocar em “Aceitar” no aviso de cookies</strong>: grava cookies próprios (como <em>_ga</em>) e envia ao Google dados de navegação — páginas, cliques em botões e planos, profundidade de rolagem, aparelho, navegador, origem do acesso e localização aproximada. Nas páginas com link pessoal de cadastro, o endereço enviado ao Google é reescrito <strong>sem o código de acesso</strong> do link; em todas as páginas, o código de acesso não vai ao Google, nem no endereço da página nem no da página anterior;</li>
+            <li><strong>Endereço de chegada com a campanha</strong>: quando o endereço traz a campanha (utm_source, utm_medium e utm_campaign), o site guarda só na aba aberta o endereço de chegada, para o Google Analytics saber de onde veio a visita depois do seu aceite. O código de clique de anúncio que um endereço antigo trouxer (como o <em>gclid</em>) é tirado e não vai ao Google. O endereço some quando a aba é fechada; sem o aceite, nada disso vai ao Google;</li>
+            <li><strong>Campanha de chegada</strong>: quando o endereço traz a campanha (utm_source, utm_medium e utm_campaign), o site guarda só na aba aberta os três nomes, para mandar junto do cadastro que você enviar; eles somem quando a aba é fechada e não vão ao Google (necessário para saber a origem do contato, sem dado pessoal);</li>
+            <li><strong>Site de onde você veio</strong>: na primeira página da visita, se você chegou por um link de outro site, o site guarda só na aba aberta o domínio dele (como google.com ou instagram.com), nunca o endereço completo, para mandar junto do teste da assistente, do pedido de demonstração ou do pedido no chat que você enviar; ele some quando a aba é fechada e não vai ao Google (necessário para saber a origem do contato);</li>
+            <li><strong>Chat de teste da assistente (Chatwoot)</strong>: só na página de teste que a RXSync envia à clínica, para ela conversar com a própria assistente como se fosse um paciente. Guarda no navegador um identificador para manter a conversa de teste aberta; é necessário para o teste funcionar. O chat do site (o botão do canto e o link de suporte que a RXSync enviou) é código do próprio site e não guarda nada no seu navegador;</li>
+            <li><strong>Sua escolha no aviso de cookies</strong>: o navegador guarda se você aceitou ou recusou a medição de audiência, para não perguntar de novo (necessário, sem dado pessoal);</li>
+            <li><strong>Conversa do teste ao vivo</strong>: depois que você informa o nome e o WhatsApp, o site guarda só na aba aberta a conversa do teste e o código dela, para você continuar de onde parou se recarregar a página; ela some quando a aba é fechada e não vai ao Google (necessário para o teste funcionar);</li>
+            <li><strong>Armazenamento no aparelho do painel de configuração</strong> (necessário para o painel funcionar, sem medição nem publicidade): a sessão de quem entrou (também a que a página de criar a conta abre logo depois do código) fica guardada só na aba aberta e some quando ela é fechada; se você marcar “Lembrar este aparelho”, o navegador guarda uma lembrança (um código que muda a cada uso e vale até 90 dias), apagada quando você toca em “Sair”. Nada de e-mail, senha ou dado de paciente é guardado no aparelho;</li>
+            <li><strong>Fontes e bibliotecas do site</strong> (inclusive a dos gráficos do painel): ficam guardadas no próprio site; nenhuma é carregada de servidores de terceiros.</li>
+          </ul>
+          <p><strong>Como recusar ou mudar a escolha:</strong> sem tocar em “Aceitar”, ou tocando em “Só os necessários”, o Google Analytics não é carregado. Para mudar depois, use “Preferências de cookies” no rodapé da página inicial. Você também pode bloquear cookies nas configurações do navegador. O site funciona normalmente sem o Analytics.</p>
+          <p>Não usamos cookies para anúncios, anúncio personalizado, remarketing ou para criar perfis de comportamento para terceiros: as permissões de anúncio ficam sempre negadas ao Google.</p>
+        </section>
+
+        <section id="seguranca">
+          <h2>10. Segurança</h2>
+          <p>Adotamos medidas técnicas e administrativas para proteger os dados contra acesso não autorizado, perda e uso indevido, entre elas: criptografia em trânsito (TLS) nas conexões externas; separação lógica entre clientes; controle de acesso individualizado (no painel, cada pessoa da clínica entra com o próprio e-mail, com a senha ou com um código de uso único mandado a esse e-mail, e com o papel que o responsável pela conta der); e registros de acesso.</p>
+          <p>Nenhum sistema é totalmente invulnerável. Se ocorrer um incidente de segurança que possa causar risco ou dano relevante, a RXSync (i) notifica a clínica controladora <strong>em até 24 horas</strong> da confirmação, nos casos de dados de pacientes, e (ii) comunica a ANPD e os titulares afetados nos prazos da Resolução CD/ANPD nº 15/2024, quando a RXSync for a controladora dos dados.</p>
+          <p>O painel de configuração abre de dois jeitos: com o e-mail e a senha (de pelo menos 10 caracteres), confirmados por um código enviado ao e-mail a cada acesso de um aparelho novo; ou só com um código de uso único enviado ao e-mail a cada entrada. A conta criada pela página de criar a conta não tem senha: o responsável entra pelo código no e-mail, e quem tem acesso ao e-mail tem acesso ao painel. Tentativas erradas repetidas bloqueiam o acesso por um tempo, e a pessoa recebe um e-mail a cada novo acesso, troca de senha ou aparelho bloqueado.</p>
+          <p>Cuide também da sua parte: <strong>não compartilhe</strong> a senha do painel, os códigos que chegam ao e-mail nem o link da página de conexão do WhatsApp (que vale só por alguns dias, antes de a assistente entrar no ar), e não marque “Lembrar este aparelho” num aparelho de outra pessoa.</p>
+        </section>
+
+        <section id="direitos">
+          <h2>11. Seus direitos</h2>
+          <p>Como titular, você pode pedir à RXSync, em relação aos dados de que somos controladora:</p>
+          <ul>
+            <li>confirmação de que tratamos seus dados e acesso a eles;</li>
+            <li>correção de dados incompletos, inexatos ou desatualizados;</li>
+            <li>anonimização, bloqueio ou eliminação de dados desnecessários, excessivos ou tratados em desconformidade com a LGPD;</li>
+            <li>portabilidade dos dados, nos termos da regulamentação;</li>
+            <li>eliminação dos dados tratados com base em consentimento, quando houver;</li>
+            <li>informação sobre as entidades com as quais compartilhamos seus dados;</li>
+            <li>informação sobre a possibilidade de não fornecer consentimento e suas consequências, e revogação do consentimento, quando for a base legal;</li>
+            <li>oposição a tratamento feito com base em legítimo interesse ou outra hipótese que dispense consentimento, se houver descumprimento da lei;</li>
+            <li>revisão de decisões tomadas unicamente com base em tratamento automatizado.</li>
+          </ul>
+          <p><strong>Como pedir:</strong> escreva para <a href="mailto:contato@rxsync.com.br?subject=Privacidade%20e%20dados%20pessoais">contato@rxsync.com.br</a>, com o assunto “Privacidade”, informando seu nome e e-mail ou telefone usados no cadastro. Para sua segurança, podemos pedir uma confirmação de identidade antes de entregar ou alterar dados. Respondemos em até <strong>15 dias</strong>, como prevê o art. 19, II, da LGPD.</p>
+          <p><strong>Alguns pedidos têm limites legais.</strong> Por exemplo, não podemos eliminar dados que a lei nos obriga a guardar (como os fiscais) nem os que precisamos manter para nos defendermos em processo; nesses casos, explicamos o motivo e a duração da guarda.</p>
+          <p><strong>Pacientes:</strong> o pedido deve ser dirigido à clínica; veja a <a href="#dados-pacientes">seção 4.4</a>.</p>
+          <p>Se entender que o tratamento de seus dados viola a LGPD, você também pode reclamar à <strong>Autoridade Nacional de Proteção de Dados (ANPD)</strong>, em <a href="https://www.gov.br/anpd" target="_blank" rel="noopener">gov.br/anpd</a>, sem prejuízo de procurar os órgãos de defesa do consumidor ou o Poder Judiciário.</p>
+        </section>
+
+        <section id="criancas">
+          <h2>12. Crianças e adolescentes</h2>
+          <p>O site e a contratação da RXSync são dirigidos a clínicas, consultórios e profissionais de saúde, e não a menores de 18 anos. Pacientes menores de idade podem ser atendidos pela clínica por meio da Plataforma, caso em que a clínica, como controladora, é a responsável por observar o art. 14 da LGPD (tratamento no melhor interesse da criança e do adolescente, com o consentimento específico de ao menos um dos pais ou do responsável legal, quando exigido).</p>
+        </section>
+
+        <section id="alteracoes">
+          <h2>13. Alterações desta política</h2>
+          <p>Podemos atualizar esta Política para refletir mudanças no serviço, nos fornecedores ou na lei. A versão vigente é sempre a publicada nesta página, com o número da versão e a data de início de vigência no topo. Mudanças relevantes que afetem clientes serão comunicadas ao e-mail cadastrado, com a antecedência prevista nos Termos de Uso. O uso do site e do serviço depois da vigência da nova versão não afeta os direitos que você tem pela lei.</p>
+          <p><strong>Histórico de versões</strong></p>
+          <ul>
+            <li><strong>2026-12-v44</strong>, vigente a partir de 24 de dezembro de 2026: a aprovação do conteúdo pelo responsável técnico da clínica passa a aparecer como ela é, opcional (seções 3 e 5); entram as cópias de segurança do servidor e em quanto tempo o que apagamos sai delas (seção 8); o link dos Termos de Uso passa à versão 2026-12-v19. Nada muda no que é coletado.</li>
+            <li><strong>2026-12-v43</strong>, vigente a partir de 23 de dezembro de 2026: a RXSync volta a poder procurar uma clínica pelo WhatsApp, no número comercial que ela publicou ou que alguém indicou, com o que guardamos, a base legal (legítimo interesse, art. 7º, IX), o prazo de 6 meses depois do último contato e a saída pelo “pare”; o que a assistente virtual conta à RXSync sobre o contato com você passa a ter o assunto, de uma lista fechada, por que você não quer, se disser, o preço combinado e quando voltaremos a falar, sempre sem o texto da conversa; entram também as anotações da nossa equipe sobre o contato; e o “pare” de quem ainda não tem conta passa a apagar os dados na hora, e não só a parar as mensagens (seções 3, 5 e 8).</li>
+            <li><strong>2026-12-v42</strong>, vigente a partir de 23 de dezembro de 2026: o teste ao vivo do site passa a ser com uma clínica de exemplo da RXSync, a mesma para todos: deixamos de pedir o nome da clínica e de quem atende e passamos a pedir o nome de quem testa, junto do WhatsApp; o nome, o WhatsApp e a caixa do WhatsApp passam a ser a condição para esse teste continuar, com o aviso antes, e o que se escreve antes disso só sai do navegador depois que a pessoa informa o nome, o WhatsApp e o aceite; guardamos também a versão desta Política que valia no aceite do teste; a conversa do teste, no navegador, fica só na aba aberta; à OpenAI vai, no teste, o primeiro nome, nunca o WhatsApp informado; fica mais claro que a assistente virtual da RXSync também pode chamar quem terminou o teste ao vivo ou fez o pedido de demonstração, e que o aviso interno de cada novo pedido de contato sai pelo Resend (seções 3, 5, 6 e 9).</li>
+            <li><strong>2026-12-v41</strong>, vigente a partir de 16 de dezembro de 2026: a assistente virtual da RXSync pode perguntar, uma vez, como a pessoa conheceu a RXSync, e guarda só a fonte, de uma lista fechada, e quando perguntou (ou que não houve resposta), sem o nome de quem indicou, para saber de onde vêm os contatos, com a base legal do legítimo interesse (art. 7º, IX); quando foi a RXSync que procurou a pessoa, ou quando ela conta que alguém indicou, a fonte é registrada sem perguntar; responder é opcional, e a fonte sai junto com o contato, no mesmo prazo das conversas, e também com o “pare” ou o pedido de exclusão (seções 3, 5 e 8).</li>
+            <li><strong>2026-12-v40</strong>, vigente a partir de 15 de dezembro de 2026: o plano intermediário passa a se chamar “Gestão” (antes, “Gestão Inteligente”); o link dos Termos de Uso passa à versão 2026-12-v17. A troca é só do nome: nada muda no que é coletado, nas finalidades, nos prazos nem nos seus direitos.</li>
+            <li><strong>2026-12-v39</strong>, vigente a partir de 15 de dezembro de 2026: sai o Google Ads (a RXSync não faz mais anúncios no Google): o Google Analytics passa a ser só a medição de audiência, com as permissões de anúncio sempre negadas, e o endereço de chegada guardado na aba passa a levar só a campanha, sem o código de clique de anúncio (seções 6, 8 e 9). O Google Analytics, só com o aceite no aviso de cookies, continua como antes.</li>
+            <li><strong>2026-12-v38</strong>, vigente a partir de 11 de dezembro de 2026: sai do site o chat da equipe pelo Chatwoot (o link de suporte); o link de suporte passa a abrir o chat do site, e quem quer falar com uma pessoa pede por ele; saem a linha “Conversa no chat da equipe” (seção 3) e o prazo das conversas dele (seção 8); o cookie do Chatwoot passa a descrever só o chat da página de teste da assistente que a RXSync envia à clínica (seção 9); a linha do sslip.io deixa de citar o chat da equipe (seção 6). Nada novo é coletado.</li>
+            <li><strong>2026-12-v37</strong>, vigente a partir de 11 de dezembro de 2026: quando você pediu contato pelo site (no cadastro, no teste ao vivo, no pedido de demonstração ou no chat do site), a assistente virtual da RXSync conta à RXSync o andamento do contato dela com você (que ela escreveu, que você respondeu, que pediu o link para contratar, que criou a conta de teste ou que disse que não quer), só com a hora e o código do pedido, nunca o texto da conversa, com a base legal do legítimo interesse (art. 7º, IX); a RXSync guarda esse andamento por 90 dias e depois o apaga automaticamente, e a situação do pedido de contato que resulta dele (em conversa, ou encerrado porque a pessoa não quer) fica até 12 meses, ou até o pedido ser apagado (seções 3, 5 e 8).</li>
+            <li><strong>2026-12-v36</strong>, vigente a partir de 10 de dezembro de 2026: o assistente de gestão no painel passa a valer em todos os planos; as conversas com ele e o que ele mudou nos ajustes a seu pedido, com como estava antes (para o “Desfazer”; apagado na limpeza diária, em até 3 dias), entram nos dados de todas as clínicas clientes; os números autorizados e as conversas pelo WhatsApp continuam só no plano Gestão; para as clínicas clientes, a mudança vale com os Termos de Uso 2026-12-v15 (seção 3).</li>
+            <li><strong>2026-12-v35</strong>, vigente a partir de 10 de dezembro de 2026: o site passa a guardar na aba aberta só o domínio do site de onde você veio (como google.com), nunca o endereço completo, e a mandá-lo junto do teste da assistente, do pedido de demonstração e do pedido no chat que você enviar, para saber a origem do contato (seções 3 e 9).</li>
+            <li><strong>2026-12-v34</strong>, vigente a partir de 10 de dezembro de 2026: a Anthropic, PBC, nos Estados Unidos, passa a gerar as respostas da assistente que atende os pacientes, do assistente de gestão da clínica e da assistente da Central RXSync, com a OpenAI como reserva quando a Anthropic não responde; a OpenAI continua com o teste ao vivo do site, a transcrição de áudio e a leitura de fotos e documentos; os dados enviados são os mesmos; para as clínicas clientes, a mudança vale com os Termos de Uso 2026-12-v14 (Anexo II, item 9); a mensagem de WhatsApp que chega antes de a assistente da clínica entrar no ar espera até 1 hora, com o registro da automação apagado no fim da espera e só os números de controle e a hora guardados no banco, por até 2 horas (seções 6, 7, 8 e 13).</li>
+            <li><strong>2026-12-v33</strong>, vigente a partir de 7 de dezembro de 2026: entra o lembrete por e-mail a quem começou o cadastro e não terminou, com o link que volta ao ponto onde parou (um e-mail junto da primeira mensagem da assistente virtual; até 3, em até 5 dias, a quem não deixou um WhatsApp válido), com as duas bases legais (procedimentos preliminares, art. 7º, V, e legítimo interesse, art. 7º, IX); antes de cada e-mail, a RXSync pergunta à assistente, com o código do cadastro ou o WhatsApp (nunca o e-mail), se a pessoa já está conversando com ela ou pediu para parar, e sem essa pergunta nenhum e-mail sai; o “pare” à assistente vale para os e-mails; o aviso à assistente da conta sem o WhatsApp conectado, com o nome, o WhatsApp e o e-mail do responsável e o nome da clínica; o “Não quero receber” em todo e-mail, guardado para sempre só como um resumo do e-mail; a base do contato da assistente depois do teste ao vivo e do pedido de demonstração passa a ser o legítimo interesse (seções 3, 5, 6, 8 e 13).</li>
+            <li><strong>2026-12-v32</strong>, vigente a partir de 7 de dezembro de 2026: o programa de indicação entre clínicas clientes (seções 3 e 8): quem indicou quem, o código, as datas e os valores do desconto e dos meses grátis, e a conferência da indicação de si mesma, guardados 5 anos depois do fim do contrato de quem indicou. O programa começa depois de os Termos de Uso 2026-12-v13 valerem para todos.</li>
+            <li><strong>2026-12-v31</strong>, vigente a partir de 7 de dezembro de 2026: o chat do site deixa de ter a caixa de autorização: a dúvida é respondida no WhatsApp porque a pessoa pediu a resposta (procedimentos preliminares a pedido do titular, art. 7º, V), e o contato é usado só para responder ao pedido; a janela não mostra mais o nome da assistente e diz “Atendimento automatizado”; com o atendimento automatizado fora do ar, o chat mostra o formulário de contato do site no lugar de mandar a dúvida à equipe; os pedidos de antes guardam a prova da caixa pelo mesmo prazo; o chat que só abre pelo link de suporte passa a se chamar “chat da equipe”, com o seu prazo próprio, para não confundir com o pedido no chat do site (seções 3, 5, 6, 8 e 9).</li>
+            <li><strong>2026-12-v30</strong>, vigente a partir de 6 de dezembro de 2026: a conta nasce pelo código de 6 dígitos no e-mail, sem senha e sem plano, com o aceite único dos Termos (com o Acordo de Tratamento de Dados) e desta Política, guardado com a data, a hora, o endereço IP, o navegador e a versão (seção 3); o endereço IP de quem pede o código, guardado 90 dias com o pedido (seções 3 e 8); o CNPJ ou CPF, o nome e o endereço de quem paga passam a entrar pelo painel, ao escolher o plano, com a consulta do CNPJ e do CEP na BrasilAPI (seções 3 e 6); o cadastro iniciado antes de a conta nascer é apagado 30 dias depois do último contato da RXSync para retomá-lo (seção 8); a sessão do painel aberta pela página de criar a conta (seção 9); o painel abre também só com um código de uso único no e-mail, e a conta criada pela página de criar a conta não tem senha (seções 3, 8 e 10); o link dos Termos de Uso passa à versão 2026-12-v12.</li>
+            <li><strong>2026-12-v29</strong>, vigente a partir de 5 de dezembro de 2026: durante o contrato, a assistente virtual da RXSync pode falar com o responsável pela conta sobre a implantação parada, o fim do teste grátis, a conexão do WhatsApp da clínica, o uso, o pedido de cancelamento e a mensalidade em atraso, com os dados que a RXSync manda a ela para isso e a base legal (execução do contrato e legítimo interesse), e o “pare” que ela avisa à RXSync, guardado só como código (seções 3, 5 e 8); as perguntas de uso ao WhatsApp de atendimento podem ser respondidas primeiro por ela (seção 5); saem as mensagens de retomada de conversa aos pacientes (seção 4.2); o link dos Termos de Uso passa à versão 2026-12-v11.</li>
+            <li><strong>2026-12-v28</strong>, vigente a partir de 5 de dezembro de 2026: o atendimento pela assistente virtual da RXSync, a Maria Luísa (seções 3 e 5), com a caixa opcional de autorização do contato pelo WhatsApp no cadastro, no teste ao vivo e no pedido de demonstração; a Anthropic e a OpenAI na assistente (seções 6 e 7); a campanha de chegada guardada na aba e enviada com o cadastro (seções 3 e 9); os prazos das conversas com a assistente (6 meses) e do cadastro iniciado e não concluído (12 meses, seção 8); o chat da Maria, o botão do canto do site: o pedido com a dúvida, o nome, o WhatsApp e a autorização na caixa, a equipe da RXSync quando a assistente está fora e os prazos (a dúvida até a assistente receber, ou 30 dias, e a prova da autorização por 6 meses; seções 3, 5 e 8).</li>
+            <li><strong>2026-12-v27</strong>, vigente a partir de 2 de dezembro de 2026, à noite: o chat do site e o WhatsApp das clínicas passam a usar endereços do sslip.io, como o servidor de automação já usava; a linha do sslip.io na lista de quem trata dados passa a citar os três (seção 6); o link dos Termos de Uso passa à versão 2026-12-v10. Nada muda no que é coletado, nem no lugar onde os dados ficam (o mesmo servidor, em São Paulo).</li>
+            <li><strong>2026-12-v26</strong>, vigente a partir de 2 de dezembro de 2026: sai a prospecção comercial pelo WhatsApp, com a busca de negócios no Google Maps pela SerpApi, a assistente virtual nas conversas da prospecção, o registro de que o link de contratação foi aberto, o código desse link guardado na aba, o pedido para não receber mais mensagens e os prazos dela (resumo e seções 2, 3, 3.1, 5, 6, 7, 8, 9 e 11); sai a origem curta do anúncio que ia ao cadastro na contratação (seção 9). A medição pelo Google Analytics e pelo Google Ads, só com o aceite no aviso de cookies, continua como antes.</li>
+            <li><strong>2026-11-v25</strong>, vigente a partir de 30 de novembro de 2026: sai a demonstração de projeto sob medida do plano Enterprise, com o registro do uso, o prazo dele e o que ficava guardado no aparelho (seções 3, 8 e 9). O plano Enterprise e a ligação com o sistema indicado pela clínica continuam como antes.</li>
+            <li><strong>2026-11-v24</strong>, vigente a partir de 19 de novembro de 2026: sai a análise das conversas encerradas da prospecção por inteligência artificial para sugerir melhorias nas mensagens, que nunca foi ligada (seções 3.1 e 6); sai a “mensageria interna” da lista de fornecedores no exterior (seção 7); o prazo do cadastro, da contratação, do aceite e da cobrança passa a dizer os 5 anos contados do fim do contrato ou do encerramento do teste e o que fica depois deles (seção 8); os links para os Termos de Uso passam a levar à versão 2026-11-v9.</li>
+            <li><strong>2026-11-v23</strong>, vigente a partir de 13 de novembro de 2026: sai a demonstração por link (o link de demonstração com o nome da clínica que a RXSync enviava), com o registro do uso, os prazos dela e o que ficava guardado no aparelho (seções 3, 3.2, 8 e 9). O pedido de demonstração pelo formulário do site continua como antes.</li>
+            <li><strong>2026-11-v22</strong>, vigente a partir de 10 de novembro de 2026: a clínica pode pedir para apagar os dados na hora, abrindo mão dos 15 dias depois do encerramento, e ficam só o cadastro, o registro do aceite e o pedido; entra o contrato congelado (pausa da cobrança combinada, até 90 dias, renovável), com os dados guardados e o envio a pedido; o envio a pedido leva também a agenda e os pacientes, além do histórico das conversas (seção 8).</li>
+            <li><strong>2026-11-v21</strong>, vigente a partir de 2 de novembro de 2026: entra o Google Ads, só para medir os anúncios da RXSync e só com o aceite no aviso de cookies, sem anúncio personalizado nem remarketing (seções 6, 8 e 9); entra a origem do anúncio guardada só na aba e a origem curta no cadastro de quem contrata (seção 9).</li>
+            <li><strong>2026-11-v20</strong>, vigente a partir de 1 de novembro de 2026: a RXSync passa a ser identificada pelo nome RXSync Tecnologia e Automação em Saúde e pelo CNPJ (quem somos); sai o Telegram da lista de quem trata dados: os avisos internos ficam na própria Central da RXSync; entram os e-mails de novidades e promoções só para quem aceitou na contratação; os links para os Termos de Uso passam a levar à versão 2026-11-v8.</li>
+            <li><strong>2026-10-v19</strong>, vigente a partir de 24 de outubro de 2026: entram o registro de que o link de contratação enviado na prospecção foi aberto e o código desse link guardado só na aba (seções 3, 3.1 e 9); nem esse código nem o código de acesso do link de cadastro vão ao Google Analytics (seção 9); entram a aparência escolhida e a opção dos números dos itens guardadas na aba da demonstração por link (seção 9); as bases transitórias passam a ser descritas como são (os registros técnicos das automações com erro, até 7 dias; seção 8) e o controle de acesso passa a dizer o que existe hoje, sem o “menor privilégio” (seção 10); os links para os Termos de Uso passam a levar à versão vigente (2026-10-v7).</li>
+            <li><strong>2026-10-v18</strong>, vigente a partir de 23 de outubro de 2026: a prospecção passa a procurar só clínicas, consultórios e profissionais de saúde e o SAIR vale por palavra curta ou por pedido em qualquer parte da mensagem (resumo e seções 2, 3, 3.1, 5 e 12); entram a pausa da assistente pelo painel, com o registro de quem fez, e os acessos recentes que o responsável pela conta vê (seção 3); entram a demonstração de projeto sob medida do plano Enterprise e a assistente de inteligência artificial da Central RXSync, ferramenta interna da equipe, que só age com a confirmação de uma pessoa (seções 3, 5, 6, 8 e 9); os avisos internos no Telegram deixam de levar os dados do teste ao vivo do site e de pacientes, exceto quando um aviso de urgência não chega à clínica (seção 6); a lista de fornecedores passa a citar a BrasilAPI, o sslip.io, o Reservio, a Evolution API e o recebimento de e-mails pelo Resend, e a biblioteca dos gráficos do painel passa a ficar no próprio site (seções 6, 7 e 9); entram ou mudam os prazos do chat do site, da equipe do painel, dos convites, dos pedidos de exclusão de pacientes, dos registros técnicos das automações e do fim do contrato, com o painel aberto só para baixar os dados e o histórico das conversas enviado a pedido (seção 8); sai o recado do “Quero conversar” da demonstração por link (seções 3, 3.2 e 8); saem, até existir a prova, as cópias de segurança cifradas, as bases sem exposição à rede pública, o ambiente de testes separado e o termo de confidencialidade (seções 8 e 10).</li>
+            <li><strong>2026-10-v17</strong>, vigente a partir de 21 de outubro de 2026: entra a demonstração por link, enviada pela RXSync com o nome da clínica, com o registro do uso (base legal: legítimo interesse), o aviso interno sem o nome do médico, o prazo de 180 dias depois do último acesso e o que fica guardado no aparelho (seções 3, 3.2, 6, 8 e 9).</li>
+            <li><strong>2026-10-v16</strong>, vigente a partir de 20 de outubro de 2026: as fontes do site deixam de vir do Google Fonts e passam a ficar guardadas no próprio site (seção 9); entram as pessoas da equipe que o responsável pela conta convida para o painel e o registro de quem fez cada ação (seções 3 e 8); entram o pedido de cancelamento e exclusão da conta pelo painel, confirmado por um link no e-mail, com o prazo da prova do pedido, e o “Baixar meus dados” (seção 8).</li>
+            <li><strong>2026-10-v15</strong>, vigente a partir de 20 de outubro de 2026: o Google Analytics passa a depender do seu aceite no aviso de cookies (base legal: consentimento) e o chat do site só carrega quando você toca nele (seções 3 e 9); a seção 9 deixa de citar Tailwind CSS e Lucide, que hoje ficam guardados no próprio site; o link para os Termos de Uso passa a levar à versão vigente (2026-10-v6).</li>
+            <li><strong>2026-10-v14</strong>, vigente a partir de 18 de outubro de 2026: entra a importação da agenda de outro sistema pela clínica (seção 4.1) e o prazo das consultas importadas (seção 8).</li>
+            <li><strong>2026-10-v13</strong>, vigente a partir de 18 de outubro de 2026: o painel de configuração passa a abrir com e-mail, senha e código de confirmação (seções 3, 8, 9 e 10), com o armazenamento no aparelho da sessão e do “Lembrar este aparelho” (seção 9); entra a análise das conversas encerradas da prospecção por inteligência artificial para sugerir melhorias nas mensagens, sem telefone, nome ou código do contato (seções 3.1 e 6); os links para os Termos de Uso passam a levar à versão 2026-10-v5.</li>
+            <li><strong>2026-10-v12</strong>, vigente a partir de 16 de outubro de 2026: entra a cobrança pela conta de pagamentos da própria clínica no Asaas, com um link para cada consulta (seções 4.1, 4.2, 6 e 8), e os links para os Termos de Uso passam a levar à versão 2026-10-v4.</li>
+            <li><strong>2026-10-v11</strong>, vigente a partir de 16 de outubro de 2026: entram, nos dados de pacientes, a situação do pagamento da consulta e o envio do link de pagamento definido pela clínica (seções 4.1 e 4.2) e o prazo de guarda desses dados (seção 8).</li>
+            <li><strong>2026-10-v10</strong>, vigente a partir de 15 de outubro de 2026: entra a prospecção comercial pelo WhatsApp (seções 2, 3, 3.1, 5, 6, 7, 8 e 11): de onde vêm os dados (Google Maps, por meio da SerpApi), a base legal (legítimo interesse), como sair (SAIR), os limites de mensagens, o uso da assistente virtual, que a base de pacientes das clínicas não é usada, o registro para medir as campanhas e os prazos de guarda; o subtítulo e a seção 12 passam a falar de profissionais e empresas que atendem com hora marcada.</li>
+            <li><strong>2026-10-v9</strong>, vigente a partir de 14 de outubro de 2026: o pedido de demonstração feito pelo formulário do site passa a ter prazo de guarda próprio, de 180 dias do pedido, com exclusão automática (seção 8); o prazo das conversas do chat do site não muda.</li>
+            <li><strong>2026-10-v8</strong>, vigente a partir de 14 de outubro de 2026: o link para os Termos de Uso na seção 1 passa a levar à versão vigente (2026-10-v3).</li>
+            <li><strong>2026-10-v7</strong>, vigente a partir de 14 de outubro de 2026: entram, nos dados de pacientes (seção 4), a data em que o telefone conversou com a clínica pela primeira vez e, no plano Gestão, o cadastro da área Pacientes do painel (e-mail, data de nascimento, observação administrativa e, para quem foi importado pela clínica, a origem e a data da importação); as mensagens de relacionamento só vão a quem já conversou com a clínica (seção 4.2); a seção 8 ganha o prazo do cadastro e o que acontece na exclusão a pedido do paciente.</li>
+            <li><strong>2026-10-v6</strong>, vigente a partir de 11 de outubro de 2026: entra a ligação do plano Enterprise com o sistema indicado pela clínica (consulta e alteração pela interface de acesso, avisos de eventos, inclusive as mensagens dos números da equipe, e envio de mensagens pedido pelo sistema da clínica) na seção 4; a seção 6 diz o que esse sistema recebe; a seção 8 ganha os prazos dos avisos (30 dias) e dos pedidos de envio (texto apagado no fim do pedido; registro, 90 dias).</li>
+            <li><strong>2026-10-v5</strong>, vigente a partir de 11 de outubro de 2026: entram as mensagens de relacionamento do plano Gestão (aviso de retorno, convite para voltar e convite para avaliar a clínica no Google, enviado a todos, qualquer que seja a nota), com limites e a opção de responder SAIR (seção 4); a seção 8 ganha os prazos do registro dessas mensagens (400 dias), do pedido para não recebê-las e da nota da pesquisa de satisfação.</li>
+            <li><strong>2026-10-v4</strong>, vigente a partir de 11 de outubro de 2026: as respostas da pré-consulta entram nos dados de pacientes (seção 4); a seção 8 diz onde elas ficam guardadas e ganha o prazo das conversas do WhatsApp com pacientes; o Google deixa de guardar o cadastro e a base de conhecimento, e fica só a análise de uso do site (seções 6 e 7).</li>
+            <li><strong>2026-10-v3</strong>, vigente a partir de 11 de outubro de 2026: o encarregado pelo tratamento de dados pessoais passa a ser Jean Duarte Cavalheiro (seção 1) e entra o prazo de guarda das respostas da pré-consulta, apagadas 90 dias depois da consulta (seção 8).</li>
+            <li><strong>2026-10-v2</strong>, vigente a partir de 7 de outubro de 2026: versão anterior.</li>
+          </ul>
+          <p>Dúvidas sobre esta Política? Escreva para <a href="mailto:contato@rxsync.com.br?subject=Privacidade%20e%20dados%20pessoais">contato@rxsync.com.br</a>.</p>
+        </section>
+      </div>
+    </div>
+
+    <p class="text-center text-xs text-slate-400 mt-6">
+      &copy; 2026 RXSync Tecnologia e Automação em Saúde · CNPJ 52.970.673/0001-78 · Florianópolis/SC
+      <br><a href="/" class="underline">Voltar ao site</a> · <a href="/termos/2026-12-v19.html" class="underline">Termos de Uso</a>
+    </p>
+  </main>
+<!-- rodapé do site: montado pelo scripts/montar/guias_montar.mjs a partir do guias/_fonte/molde.html (não edite à mão) -->
+<footer class="rodape">
+  <div class="rodape-faixa">
+    <div class="rodape-grid">
+      <div>
+        <a href="/" class="marca"><span class="marca-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>RXSync</a>
+        <p class="desc">Assistente virtual que atende e marca consultas pelo WhatsApp de clínicas e consultórios.</p>
+      </div>
+      <div>
+        <p class="sr">Navegação</p>
+        <p class="rodape-tit">Produto</p>
+        <ul>
+          <li><a href="/#teste-ao-vivo">Teste a assistente</a></li>
+          <li><a href="/#como-funciona">Como funciona</a></li>
+          <li><a href="/#recursos">O que faz</a></li>
+          <li><a href="/painel-da-clinica/">O painel da clínica</a></li>
+          <li><a href="/precos/">Planos e preços</a></li>
+          <li><a href="/painel/">Entrar no painel</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="rodape-tit">Conteúdo</p>
+        <ul>
+          <li><a href="/guias/">Guias</a></li>
+          <li><a href="/guias/ia-whatsapp-clinica-cfm/">IA e o CFM</a></li>
+          <li><a href="/guias/lgpd-whatsapp-recepcao/">LGPD no WhatsApp</a></li>
+          <li><a href="/material/clinica/">Apresentação</a></li>
+          <li><a href="/#duvidas">Dúvidas</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="sr">Contato e legal</p>
+        <p class="rodape-tit">Legal</p>
+        <ul>
+          <li><a href="/#seguranca">Segurança</a></li>
+          <li><a href="/termos/2026-12-v19.html">Termos de Uso</a></li>
+          <li><a href="/privacidade.html">Privacidade</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="rodape-tit">Contato</p>
+        <ul>
+          <li><a href="mailto:contato@rxsync.com.br">contato@rxsync.com.br</a></li>
+          <li><a href="/#contato">Pedir demonstração</a></li>
+          <li>Seg. a sex., 9h às 18h</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rodape-base">
+      <span>© 2026 RXSync Tecnologia e Automação em Saúde<span class="rodape-sep"> — </span><span class="rodape-cnpj">CNPJ 52.970.673/0001-78</span></span>
+      <span>Feita em Florianópolis/SC</span>
+    </div>
+  </div>
+</footer>
+<!-- /rodapé do site -->
+</body>
+</html>

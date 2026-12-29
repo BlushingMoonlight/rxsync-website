@@ -1,0 +1,19 @@
+# Modelo padrão da operação (rxsync-sistema DEC-222). O .env.example fica de fora do ignore.
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+dist/
+build/
+.DS_Store
+.vscode/
+__pycache__/
+*.pyc
+
+# Deste site
+# as pastas de saída dos testes e das Actions
+fotos-central/
+_material/
+_capturas/
+_antes/

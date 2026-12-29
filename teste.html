@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-eqmXrUXEC6+qOj5/5jehOojemUTuWcGsPXaJ1c0/9ig=' https://rxsync-chatwoot-7680ea-187-127-49-110.sslip.io; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://rxsync-chatwoot-7680ea-187-127-49-110.sslip.io; connect-src https://rxsync-chatwoot-7680ea-187-127-49-110.sslip.io wss://rxsync-chatwoot-7680ea-187-127-49-110.sslip.io; frame-src https://rxsync-chatwoot-7680ea-187-127-49-110.sslip.io; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icones/rxsync-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/icones/rxsync-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icones/rxsync-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RXSync">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://rxsync.com.br/teste.html">
+<meta property="og:title" content="Teste da sua assistente | RXSync">
+<meta property="og:description" content="Converse com a assistente como se fosse um paciente da sua clínica.">
+<meta property="og:image" content="https://rxsync.com.br/assets/og-rxsync.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RXSync: a assistente da clínica que responde e marca consultas no WhatsApp, 24 horas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Teste da sua assistente | RXSync">
+<meta name="twitter:description" content="Converse com a assistente como se fosse um paciente da sua clínica.">
+<meta name="twitter:image" content="https://rxsync.com.br/assets/og-rxsync.png">
+<meta name="robots" content="noindex, nofollow">
+<title>Teste da sua assistente | RXSync</title>
+<link rel="stylesheet" href="/assets/ancora/tokens.css">
+<style>
+  body { margin: 0; min-height: 100vh; background: var(--superficie-2); color: var(--texto); font-family: var(--fonte); font-size: var(--t-corpo); line-height: var(--l-corpo); -webkit-font-smoothing: antialiased; }
+  header { background: var(--superficie); color: var(--texto); border-bottom: 1px solid var(--borda); padding-top: env(safe-area-inset-top); }
+  .wrap { box-sizing: border-box; max-width: 520px; margin: 0 auto; padding: 0 var(--e-5); }
+  .topo { display: flex; align-items: center; gap: 10px; height: 60px; font-weight: 600; font-size: var(--t-bloco); line-height: var(--l-bloco); }
+  .marca { width: 32px; height: 32px; border-radius: var(--r-botao); background: var(--primaria); color: var(--botao-texto); display: grid; place-items: center; }
+  .card { background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-cartao); padding: var(--e-6) var(--e-5); margin-top: var(--e-6); }
+  @media (min-width: 768px) { .card { padding: var(--e-8); } }
+  h1 { margin: 0; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--ls-titulo); font-weight: 600; }
+  p { margin: var(--e-3) 0 0; color: var(--texto-2); text-wrap: pretty; }
+  .status:empty { display: none; }
+  .abrir { margin-top: var(--e-4); width: 100%; min-height: var(--alvo-principal); border: 0; border-radius: var(--r-botao); background: var(--primaria); color: var(--botao-texto); font: inherit; font-weight: 600; cursor: pointer; }
+  .abrir:disabled { background: var(--desativado); cursor: wait; }
+  .abrir:focus-visible, a:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+  .status { text-wrap: balance; margin-top: var(--e-3); font-size: var(--t-2); line-height: var(--l-2); color: var(--texto-2); text-align: center; }
+  .status.erro { color: var(--perigo-texto); }
+  .rodape { margin-top: var(--e-4); font-size: var(--t-2); line-height: var(--l-2); color: var(--texto-2); text-align: center; }
+  .rodape a { color: var(--primaria); font-weight: 600; }
+</style>
+</head>
+<body>
+  <header><div class="wrap topo"><span class="marca" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>RXSync</div></header>
+
+  <main class="wrap">
+    <div class="card">
+      <h1>Teste da sua assistente</h1>
+      <p>Escreva como se fosse um paciente da sua clínica. Nada daqui chega ao WhatsApp de verdade.</p>
+      <button type="button" class="abrir" id="abrir" disabled>Carregando o chat...</button>
+      <p class="status" id="status" aria-live="polite"></p>
+    </div>
+    <p class="rodape">Precisa falar com a RXSync? <a href="https://rxsync.com.br/?suporte=1" target="_blank" rel="noopener">Fale com o suporte</a></p>
+  </main>
+
+<script>
+(function (d, t) {
+  var btn = document.getElementById('abrir');
+  var status = document.getElementById('status');
+  function erro(msg) { btn.textContent = 'Chat indisponível'; status.textContent = msg; status.className = 'status erro'; }
+
+  var token = new URLSearchParams(window.location.search).get('token');
+  if (!token) { erro('Link incompleto. Abra o teste de novo pelo painel.'); return; }
+
+  // O botão só funciona depois que o chat terminou de carregar (abrir antes deixa a janela em branco).
+  window.addEventListener('chatwoot:ready', function () {
+    clearTimeout(demora);
+    btn.disabled = false;
+    btn.textContent = 'Abrir a conversa';
+    status.textContent = '';
+  });
+  btn.addEventListener('click', function () {
+    if (window.$chatwoot) window.$chatwoot.toggle('open');
+  });
+  var demora = setTimeout(function () {
+    erro('O chat não carregou. Recarregue a página. Se continuar, avise o suporte.');
+  }, 15000);
+
+  var BASE_URL = 'https://rxsync-chatwoot-7680ea-187-127-49-110.sslip.io';
+  var g = d.createElement(t), s = d.getElementsByTagName(t)[0];
+  g.src = BASE_URL + '/packs/js/sdk.js';
+  g.async = true;
+  g.onerror = function () { clearTimeout(demora); erro('Não foi possível carregar o chat. Confira a internet e recarregue.'); };
+  s.parentNode.insertBefore(g, s);
+  g.onload = function () {
+    try { window.chatwootSDK.run({ websiteToken: token, baseUrl: BASE_URL }); }
+    catch (e) { clearTimeout(demora); erro('O chat não iniciou: ' + e.message); }
+  };
+})(document, 'script');
+</script>
+</body>
+</html>

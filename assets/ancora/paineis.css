@@ -1,0 +1,47 @@
+/* As peças iguais no painel da clínica e na Central, no padrão do site (28/12/2026): botão, etiqueta, campo, vazio e o
+   passar do mouse. Entra nos dois depois do tokens.css e do entrada.css e antes do estilo de cada um
+   (scripts/montar/painel_montar.mjs e central_montar.mjs), que só escreve a diferença. Cor, letra e canto só dos tokens. */
+
+/* botão: 44 px, 16 px, peso 600, canto 8; o principal, 48 px. O compacto (14 px) é o do botão dentro de linha de lista. */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--e-2); min-height: var(--alvo); padding: 0 var(--e-4); border: 1px solid transparent; border-radius: var(--r-botao);
+  background: none; font-weight: 600; font-size: var(--t-corpo); line-height: 1.25; text-align: center; text-decoration: none; cursor: pointer; transition: background-color var(--mov-rapido) var(--ease), border-color var(--mov-rapido) var(--ease); }
+.btn.pri { min-height: var(--alvo-principal); background: var(--primaria); color: var(--botao-texto); }
+.btn.sec { background: var(--superficie); color: var(--texto); border-color: var(--borda-campo); }
+.btn.fant { color: var(--primaria); padding: 0 var(--e-3); }
+.btn.perigo { background: var(--perigo-forte); color: var(--perigo-botao-texto); }
+.btn.perigo-sec { background: var(--superficie); color: var(--perigo-texto); border-color: var(--perigo-texto); }
+.btn.plena { width: 100%; }
+.linha .btn { font-size: var(--t-2); }
+.btn-ic { display: inline-grid; place-items: center; flex: none; position: relative; width: var(--alvo); height: var(--alvo); padding: 0; border: 0; border-radius: var(--r-botao); background: none; color: var(--texto-2); cursor: pointer; transition: background-color var(--mov-rapido) var(--ease); }
+
+/* o toque escurece o botão; o mouse, também (só onde há mouse: no celular, a cor não fica presa depois do toque) */
+.btn.pri:active { background: var(--primaria-forte); }
+.btn.sec:active, .btn.perigo-sec:active, .btn.fant:active, .btn-ic:active { background: var(--superficie-2); }
+@media (hover: hover) {
+  .btn.pri:hover { background: var(--primaria-forte); }
+  .btn.sec:hover { border-color: var(--texto); }
+  .btn.fant:hover, .btn-ic:hover { background: var(--superficie-2); }
+  .btn.perigo:hover { background: var(--perigo-texto); }
+  .btn.perigo-sec:hover { background: var(--perigo-fundo); }
+}
+.btn:disabled, .btn[aria-disabled="true"] { background: var(--superficie-2); color: var(--desativado); border-color: var(--borda); cursor: not-allowed; }
+
+/* etiqueta de situação: 24 px, 12 px, peso 600, canto 6, com ícone de 16 px ou ponto de 6 px, sempre com a palavra */
+.etq { display: inline-flex; align-items: center; gap: var(--e-1); min-height: 24px; padding: 0 var(--e-2); border-radius: var(--r-marcar); font-size: var(--t-peq); line-height: var(--l-peq); font-weight: 600; white-space: nowrap; background: var(--superficie-2); color: var(--texto-2); }
+.etq.ok { background: var(--ok-fundo); color: var(--ok-texto); }
+.etq.atencao { background: var(--atencao-fundo); color: var(--atencao-texto); }
+.etq.perigo { background: var(--perigo-fundo); color: var(--perigo-texto); }
+.etq.marca { background: var(--primaria-suave); color: var(--primaria); }
+
+/* campo: 44 px, 16 px (o iPhone não aproxima a tela), borda de 3:1; no foco, a borda vira a marca com 2 px */
+.entrada { display: block; width: 100%; min-height: var(--alvo); padding: 9px var(--e-3); border: 1px solid var(--borda-campo); border-radius: var(--r-botao); background: var(--superficie); color: var(--texto); font-size: var(--t-corpo); line-height: var(--l-corpo); -webkit-appearance: none; appearance: none; }
+.entrada:focus-visible { border-color: var(--foco); outline: 2px solid var(--foco); outline-offset: -1px; }
+.entrada::placeholder { color: var(--texto-2); opacity: .8; }
+.entrada:disabled { background: var(--superficie-2); color: var(--desativado); }
+/* a seta da lista de escolha, no traço dos ícones */
+select.entrada { padding-right: 36px; text-overflow: ellipsis; background-image: linear-gradient(45deg, transparent 42%, currentColor 42% 58%, transparent 58%), linear-gradient(135deg, transparent 42%, currentColor 42% 58%, transparent 58%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
+
+/* estado vazio: o título, uma frase curta e, no máximo, um botão */
+.vazio { padding: var(--e-8) var(--e-4); text-align: center; text-wrap: balance; color: var(--texto-2); }
+.vazio strong { display: block; margin-bottom: var(--e-1); color: var(--texto); font-weight: 600; }

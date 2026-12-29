@@ -1,0 +1,119 @@
+// ---------------------------------------------------------------- Assistente (molde D): o estado no topo, depois o que ela sabe, como ela fala e o que ela pode fazer
+const GRUPOS_IA = [
+  ['O que ela sabe', [['clinica', 'Sua clínica', 'clinica', 'Quem vocês são e o que fazem. É daqui que a assistente tira a maior parte das respostas.'],
+    ['valores', 'Valores, convênios e regras', 'etiqueta', 'Preços, formas de pagamento, convênios e regras de agendamento.'],
+    ['extras', 'Informações extras', 'notas', 'Avisos, campanhas, preparo de exames e tudo o que não coube nos outros itens.'],
+    ['faq', 'Perguntas frequentes', 'pergunta', 'As perguntas e respostas que a assistente usa. Mude pelo painel.']]],
+  ['Como ela fala', [['conversa', 'Jeito de conversar', 'chat', 'Como a assistente cumprimenta, que tom usa e o que informa sobre horários.'],
+    ['automaticas', 'Mensagens automáticas', 'sino', 'O que ela envia sozinha: lembretes, pesquisa de satisfação, retorno e convites.'],
+    ['limites', 'Limites', 'proibido', 'Assuntos e palavras que ela evita, e números que ela não responde.']]],
+  ['O que ela pode fazer', [['urgencia', 'Urgência e equipe', 'alerta', 'Quando a assistente chama uma pessoa da equipe e para quem ela avisa.'],
+    ['funcoes', 'O que ela faz', 'brilho', 'Cada função com o estado e o lugar dela.']]]];
+const CAMPOS_DA = g => CAMPOS.filter(c => c.grupo === g).map(c => c.key);
+tela('assistente', {
+  montar: () => [cabTela('Assistente', { sub: 'O que a assistente sabe e como ela atende seus pacientes no WhatsApp. As mudanças valem na hora.' }),
+    el('div', { class: 'cartao pad bloco', id: 'cardPausa' }, el('p', { class: 'tit-bloco' }, el('span', { class: 'ponto', 'data-ponto': '' }), el('span', { 'data-estado-curto': '', text: '…' })),
+      el('p', { class: 'mudo', id: 'pausaTxt', text: 'Carregando…' }), el('div', { class: 'linha-botoes pilha', id: 'iaAcoes' })),
+    GRUPOS_IA.map(([titulo, itens]) => el('div', { class: 'bloco', id: titulo === 'O que ela sabe' ? 'blocoSabe' : null }, el('h2', { text: titulo }), el('div', { class: 'lista' }, itens.map(([k, t, ic]) => linhaLink(t, null, 'assistente/' + k, ic)))))],
+  entrar: () => { assistenteEstadoRender(); assistenteResumos(); }
+});
+function assistenteEstadoRender() {
+  const txt = $('pausaTxt'), acoes = $('iaAcoes'); if (!txt) return;
+  const e = estadoAssistente();
+  document.querySelectorAll('#cardPausa [data-ponto]').forEach(p => { p.className = 'ponto ' + e.ponto; });
+  document.querySelectorAll('#cardPausa [data-estado-curto]').forEach(p => { p.textContent = e.curto; });
+  let t = e.t2;
+  if (!PAUSA) t = 'Não consegui ver a situação da assistente agora. Abra o painel de novo em instantes.';
+  else if (pausada()) t = pausaTexto();
+  else if (desconectada()) t = e.t1 + '. ' + e.t2;   // rxsync-sistema DEC-331 (DEC-317: quem pausou, quando e o que fazer)
+  txt.textContent = t;
+  const l = [];
+  // rxsync-sistema DEC-352: o teste roda em paralelo; não existe mais o "Voltar a atender no WhatsApp".
+  l.push(el('button', { class: 'btn sec', type: 'button', id: 'btnTeste', onclick: () => testar() }, icone('frasco', 'p'), 'Testar a assistente'));
+  trocar(acoes, l);
+}
+function assistenteResumos() {
+  document.querySelectorAll('#telas [data-tela="assistente"] .linha').forEach(b => {
+    const k = (b.getAttribute('data-ir') || '').split('/')[1], t2 = b.querySelector('.t2') || el('span', { class: 't2' });
+    let txt = '';
+    const cs = CAMPOS.filter(c => c.grupo === k && !['select', 'multi', 'switch'].includes(c.tipo) && !c.depende);
+    if (k === 'automaticas') txt = lembretesLigados() ? 'Lembretes ' + String(VAL.lembrete_horarios && VAL.lembrete_horarios !== 'nao' ? VAL.lembrete_horarios : '24,2').split(',').map(x => x === 'M' ? 'na manhã do dia' : x + 'h antes').join(' e ') : 'Lembretes desligados';
+    else if (k === 'funcoes') { const n = FUNCOES_LIGAVEIS.filter(([f]) => ligado(f)).length; txt = n + ' de ' + FUNCOES_LIGAVEIS.length + ' ligadas aqui'; }
+    else if (k === 'faq') txt = FAQ.n != null ? pl(FAQ.n, 'pergunta', 'perguntas') : '';
+    else if (cs.length) { const cheios = cs.filter(c => String(VAL[c.key] || '').trim()).length; txt = cheios === cs.length ? 'Completo' : cheios + ' de ' + cs.length + ' preenchidos'; }
+    t2.textContent = txt; if (!t2.parentNode) b.querySelector('.tx').append(t2);
+  });
+}
+AO_SALVAR.push(() => { if (TELAS.assistente && TELAS.assistente.sec) assistenteResumos(); });
+// O estado da assistente, pelo 29. rxsync-sistema DEC-334: o painel não pausa nem retoma (conectou, responde; desconectou,
+// para; reconectou, volta sozinha); a pausa é só da Central.
+function pausaCarregar() {
+  c29('assistente_estado').then(r => { if (r && r.sair) { location.reload(); return; } PAUSA = r && r.ok ? r : null; estadoMostrar(); });
+}
+// Testar a assistente (rxsync-sistema DEC-352): salva o que estiver pendente e abre a folha do teste. O teste roda em
+// paralelo, no link do teste, com a mesma configuração: nada sai do ar, então não há confirmação nem "Voltar".
+async function testar() {
+  if (!(await salvarPendentes())) { rapida('Não consegui salvar o que você escreveu. Tente de novo.'); return; }
+  let r;
+  try { r = await c23('testar'); } catch (e) { rapida('Erro ao abrir o teste. Tente de novo.'); return; }
+  if (!(r && r.ok && r.link)) { rapida((r && r.mensagem) || 'Não consegui gerar o teste.'); return; }
+  const f = folha('Testar a assistente', el('div', {},
+    el('p', { class: 'bloco', text: 'Converse com ela como se fosse um paciente. É a mesma assistente, com o que está salvo agora.' }),
+    semWhats() ? el('p', { class: 'dica bloco', text: 'Ela começa a responder os pacientes quando o WhatsApp da clínica conectar.' })
+      : aviso('ok', 'Os pacientes continuam sendo atendidos no WhatsApp enquanto você testa.'),
+    el('p', { class: 'dica', text: 'As conversas do teste não entram em Resultados. Pode fechar o teste quando quiser: nada fica ligado.' })),
+    { pe: [btn('Fechar', () => f.fechar(), 'sec'), el('a', { class: 'btn pri', href: r.link, target: '_blank', rel: 'noopener', id: 'testeLink', onclick: () => f.fechar() }, 'Abrir o teste')] });
+}
+// ---------------------------------------------------------------- as páginas de cada assunto (molde E): salvo ao sair de cada campo
+const VOLTA_IA = ['assistente', 'Assistente'];
+const paginaIa = (k, titulo, sub, corpo) => tela('assistente/' + k, { montar: () => [cabTela(titulo, { voltar: VOLTA_IA, sub }), corpo(), el('p', { class: 'legenda pilha', text: 'Salvo ao sair de cada campo.' })], entrar: () => dependenciasAplicar() });
+GRUPOS_IA.forEach(([, itens]) => itens.forEach(([k, t, , sub]) => { if (!['automaticas', 'limites', 'funcoes', 'faq'].includes(k)) paginaIa(k, t, sub, () => blocoCampos(CAMPOS_DA(k))); }));
+paginaIa('limites', 'Limites', 'Assuntos e palavras que a assistente evita, e números que ela não responde.', () => [blocoCampos(['func_regras_linguagem']),
+  el('div', { class: 'dependente pilha', 'data-depende': 'func_regras_linguagem' }, blocoCampos(['restricoes', 'nunca_dizer'])),
+  el('h2', { class: 'tit-bloco pilha', text: 'Números que ela não responde' }), blocoCampos(['numeros_sem_ia'])]);
+// Mensagens automáticas: lembretes num controle só (decisão 7: func_lembretes e os horários), pesquisa, retorno e convites.
+// A retomada da conversa parada saiu (rxsync-sistema DEC-272): a assistente nunca puxa conversa sozinha.
+const lembretesLigados = () => ligado('func_lembretes') && String(VAL.lembrete_horarios || '').trim() !== 'nao';
+paginaIa('automaticas', 'Mensagens automáticas', 'O que a assistente envia sozinha aos pacientes.', () => {
+  const { hid, sw } = chaveEl('lembretes', 'Lembretes de consulta', { semId: true, valor: lembretesLigados, aoMudar: async lig => {
+    if (!(await salvarCampo('func_lembretes', lig ? 'SIM' : ''))) return false;
+    if (lig && String(VAL.lembrete_horarios || '').trim() === 'nao') { if (!(await salvarCampo('lembrete_horarios', '24,2'))) return false; sincronizarCampo('lembrete_horarios'); }
+    rapida(lig ? 'Ligado: lembretes de consulta.' : 'Desligado: lembretes de consulta.', { desfazer: () => salvarCampo('func_lembretes', lig ? '' : 'SIM').then(() => sincronizarCampo('lembretes')) });
+    document.querySelectorAll('[data-lembretes]').forEach(x => x.classList.toggle('oculto', !lembretesLigados()));
+    return true;
+  } });
+  hid.setAttribute('data-campo', 'lembretes');
+  const horarios = el('div', { class: 'dependente' + (lembretesLigados() ? '' : ' oculto'), 'data-lembretes': '' }, campoEl('lembrete_horarios'));
+  return [el('h2', { class: 'tit-bloco', text: 'Lembretes de consulta' }), el('div', { class: 'cartao campos bloco' }, el('div', { class: 'chave-linha', id: 'fld_lembretes' }, el('div', { class: 'tx' },
+    el('div', { class: 't1' }, 'Lembretes de consulta', el('span', { class: 'estado-campo', 'data-estado-campo': 'func_lembretes' })), el('p', { class: 'dica', text: 'Mensagem antes da consulta, pedindo a confirmação de presença, para reduzir faltas.' })), sw, hid), horarios),
+    el('h2', { class: 'tit-bloco pilha', text: 'Pesquisa de satisfação e avaliação no Google' }), blocoCampos(['pesquisa_ativa', 'pesquisa_horas', 'link_avaliacao_google'], { beneficio: 'Depois da consulta, a assistente pede uma nota e convida o paciente a avaliar a clínica no Google.' }),
+    el('h2', { class: 'tit-bloco pilha', text: 'Retorno e convites' }), blocoCampos(['func_retorno', 'retorno_prazo_dias', 'func_reativacao', 'reativacao_dias', 'relac_limite_dia'], { beneficio: 'A assistente avisa quem passou do prazo de retorno e convida quem não volta há um tempo.' })];
+});
+// Perguntas frequentes (S2, rxsync-sistema sql/076): a página mora num arquivo à parte (painel/faq.js; DEC-178 e a decisão
+// FD-21 da auditoria de 01/11/2026: o painel fica abaixo de 400 KB), carregado na primeira vez que ela abre. Aqui fica só a
+// contagem para o índice do Assistente.
+const FAQ = { n: null };
+const faqArquivo = () => window.rxFaq ? Promise.resolve(window.rxFaq) : new Promise((ok, falha) => {
+  const s = el('script', { src: '/painel/faq.js' }); s.onload = () => window.rxFaq ? ok(window.rxFaq) : falha(new Error('faq.js')); s.onerror = () => falha(new Error('faq.js')); document.head.append(s); });
+tela('assistente/faq', {
+  montar: () => [cabTela('Perguntas frequentes', { voltar: VOLTA_IA, sub: 'As perguntas e respostas que a assistente usa. Toque numa pergunta para mudar ou remover.' }),
+    el('div', { id: 'faqCorpo' }, el('div', { class: 'cartao' }, esqueleto())),
+    el('p', { class: 'dica', text: 'O que muda com frequência (avisos, preparo de exames, campanhas) pode ir em Informações extras.' })],
+  entrar: () => faqArquivo().then(f => f.entrar($('faqCorpo')))
+});
+// O que ela faz (D): cada função com o estado; as sem nada para configurar ligam aqui, as outras levam à página delas.
+const FUNCOES_LIGAVEIS = [['func_agendamento', 'Agendamento pela assistente'], ['func_briefing', 'Resumo do paciente'], ['func_tipo_visita', '1ª vez ou retorno no resumo'],
+  ['func_reconhecer', 'Reconhecer quem volta'], ['func_documentos', 'Leitura de fotos e PDFs'], ['func_fila', 'Lista de espera']];
+const FUNCOES_EM_OUTRO_LUGAR = [['Lembretes de consulta', () => lembretesLigados(), 'assistente/automaticas'], ['Avisar retorno vencido', () => ligado('func_retorno'), 'assistente/automaticas'],
+  ['Convidar quem sumiu', () => ligado('func_reativacao'), 'assistente/automaticas'], ['Pesquisa de satisfação', () => ligado('pesquisa_ativa'), 'assistente/automaticas'],
+  ['Regras de linguagem', () => ligado('func_regras_linguagem'), 'assistente/limites'], ['Não atender em feriados', () => feriadosLigados(), 'agenda/horarios/feriados'],
+  ['Agenda por médico', () => ligado('func_medicos'), 'agenda/horarios/medicos'], ['Perguntas antes de agendar', preEstado, 'agenda/horarios/perguntas'], ['Perguntas antes de agendar também com o Reservio', () => ligado('func_preconsulta_reservio'), 'agenda/horarios/perguntas', rsvOn],
+  ['Agrupar pacientes', () => ligado('func_empilhamento'), 'agenda/horarios/regras'], ['Mandar o link de pagamento', () => ligado('func_pagamento_link'), 'agenda/horarios/pagamento'],
+  ['Integração com o Reservio', () => ligado('func_reservio'), 'agenda/horarios/integracao/reservio'], ['Enviar link de agendamento', () => ligado('link_agendamento_ativo'), 'agenda/horarios/integracao/link']];
+tela('assistente/funcoes', {
+  montar: () => [cabTela('O que ela faz', { voltar: VOLTA_IA, sub: 'Ligue ou desligue cada recurso. O que estiver desligado, a assistente não faz.' }), blocoCampos(FUNCOES_LIGAVEIS.map(f => f[0])),
+    el('h2', { class: 'tit-bloco pilha', text: 'Ligadas em outras páginas' }), el('div', { class: 'lista', id: 'funcOutras' })],
+  entrar: () => { funcOutras(); if (ligado('func_reservio')) intStatus().then(funcOutras); }
+});
+// O estado com o Reservio (rsvOn) pede o status do 12: só com o Reservio ligado, e a lista volta com ele.
+function funcOutras() { const b = $('funcOutras'); if (b) trocar(b, FUNCOES_EM_OUTRO_LUGAR.filter(f => !f[3] || f[3]()).map(([t, v, rota]) => { const e = v(); return linhaLink(t, null, rota, null, e.trim ? e : e ? 'Ligada' : 'Desligada'); })); }
