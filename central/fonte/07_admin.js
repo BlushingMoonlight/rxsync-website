@@ -76,7 +76,7 @@ TELAS.api = async c => {
 };
 
 // ---------- Ajustes da Central: liga/desliga num toque (DEC-066), com "Desfazer"
-const NOME_CHAVE = { tela_inicio: 'Hoje', tela_clientes: 'Clientes', tela_dinheiro: 'Financeiro', tela_uso: 'Uso e limites', tela_sistema: 'Saúde do sistema', tela_avisos: 'Avisos', tela_funil: 'Crescimento (30 dias)',
+const NOME_CHAVE = { aviso_negocio: 'Avisos pela Maria', tela_inicio: 'Hoje', tela_clientes: 'Clientes', tela_dinheiro: 'Financeiro', tela_uso: 'Uso e limites', tela_sistema: 'Saúde do sistema', tela_avisos: 'Avisos', tela_funil: 'Crescimento (30 dias)',
   tela_sessoes: 'Segurança (aparelhos)', tela_funil_completo: 'Crescimento (90 dias)', tela_registro: 'Registro', tela_chaves_api: 'API (Enterprise)',
   tela_agregados_pacientes: 'Agregados de pacientes', tela_cliente_completa: 'Ficha completa', tela_cliente_sensivel: 'Dados protegidos', tela_cliente_asaas: 'Cobranças do Asaas na ficha',
   editar_limites: 'Limites e franquia', editar_onboarding: 'Reenviar o onboarding', editar_chaves_api: 'Chaves da API', editar_avisos_eventos: 'Avisos de eventos', editar_empresa: 'Dados da empresa',

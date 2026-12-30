@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3YGl04mEXjQ3lh7eNzPkJptZAILKP1QuqpEzFj+MSio='; style-src 'sha256-Qkz++5YfcR06KlIazfZd3TVQJXfdC1a+5PVQv/OmsGQ='; font-src 'self'; img-src 'self' data:; connect-src https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WmafuIOli8J/1KWY9JvTdT6djKAU4Y+WY6TAieXzv3A='; style-src 'sha256-Qkz++5YfcR06KlIazfZd3TVQJXfdC1a+5PVQv/OmsGQ='; font-src 'self'; img-src 'self' data:; connect-src https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -1414,11 +1414,24 @@ const TIPOS = {
   // O programa de indicação (rxsync-sistema sql/148, DEC-298): os avisos que o banco grava.
   indicacao_conferir: 'Indicação para conferir', indicacao_volume: 'Muitas indicações em 30 dias',
   // As falhas como as da Maria (rxsync-sistema sql/189, DEC-346): a nova, a que continua (a cada 6 horas) e a que voltou.
-  falha_nova: 'Falha nova num workflow', falha_continua: 'A falha continua', falha_voltou: 'Voltou a funcionar'
+  falha_nova: 'Falha nova num workflow', falha_continua: 'A falha continua', falha_voltou: 'Voltou a funcionar',
+  // A lista única de avisos (rxsync-sistema DEC-520, sql/298).
+  calada: 'Assistente ficou calada', golive_parado: 'Clínica não entrou no ar', numero_reservado: 'Clínica com número reservado', teste_volta_sem_dia: 'Teste não começa a contar',
+  teste_volta_andou: 'Volta da clínica mudou de data', falha_cliente: 'Falha que pode afetar clientes', precisa_de_voce: 'Precisa de você (clínica)', congelamento: 'Clínica congelada',
+  whatsapp_sem_codigo: 'Código do WhatsApp não apareceu', whatsapp_continua_fora: 'WhatsApp continua desconectado', whatsapp_religando: 'Tentativa de religar o WhatsApp',
+  whatsapp_outro_numero: 'WhatsApp com outro número', desconectar_falhou: 'WhatsApp não desconectou', dono_nao_confirmado: 'Número do dono não confirmado',
+  chat_atrasado: 'Pedido do chat não chegou à Maria', aviso_maria: 'Aviso não chegou à Maria', pedido_chat: 'Pedido do chat', pedido_chat_equipe: 'Pedido do chat para a equipe',
+  central_tentativa: 'Tentativa de entrar na Central', central_entrada: 'Entrada na Central', central_mudanca: 'Mudança na Central', central_erro: 'Erro na Central', aviso_teste: 'Alerta de teste',
+  ia_reserva: 'IA na reserva: sem crédito', ia_voltou: 'IA voltou ao Claude', ia_falhou: 'Falha na IA', leitura_falhou_seguidas: 'Leitura de áudios e arquivos falhou', ia_custo_mes: 'Custo da IA no mês',
+  aviso_suspensao_nao_saiu: 'Aviso de suspensão NÃO saiu', estorno: 'Pagamento estornado', chave_asaas_recusada: 'Asaas recusou a chave da clínica', asaas_producao: 'Asaas em produção',
+  pix_fora_asaas: 'Pix fora do Asaas registrado', pix_cli904_nao_achada: 'Pix: clínica não encontrada', pix_cli904_cadastro_diferente: 'Pix: cadastro diferente', pix_cli904_sql108: 'Pix fora do Asaas não marcado',
+  cli904_sql113: 'Proposta aceita não registrada', cli904_fica: 'Proposta aceita pela clínica',
+  email_nao_saiu: 'E-mail à clínica NÃO saiu', email_mes_gratis: 'E-mail do mês grátis', email_avx: 'E-mail recebido (AVX)', termos_nao_saiu: 'Aviso dos Termos NÃO saiu',
+  copia_banco: 'Cópia do banco atrasada', retomada_falhou: 'Retomada do cadastro falhou', assinatura_recusada: 'Assinatura de aviso externo recusada', caminho_inventado: 'Assistente citou caminho que não existe'
 };
 const CATEGORIAS = ['alertas', 'falhas', 'clientes', 'financeiro', 'vendas', 'suporte', 'painel', 'sistema', 'entradas'];
 const NOME_ASSUNTO = { alertas: 'Alertas', falhas: 'Falhas', clientes: 'Clientes', financeiro: 'Financeiro', vendas: 'Vendas', suporte: 'Suporte', painel: 'Painel', sistema: 'Sistema', entradas: 'Entradas', painel_chamado: 'Precisa de você' };
-const rotuloTipo = t => TIPOS[t] || t || 'Aviso';
+const rotuloTipo = t => TIPOS[t] || (/^calada_/.test(t) ? TIPOS.calada : t) || 'Aviso';
 const irCliente = (id, aba) => ir('clientes/' + encodeURIComponent(id) + (aba ? '/' + aba : ''));
 function listaAvisos(avisos, comClinica) {
   if (!avisos || !avisos.length) return vazio('Nenhum aviso.', 'avisos');
@@ -1462,7 +1475,7 @@ TELAS.hoje = async c => {
     if (semConversa > 0) add('info', pl(semConversa, 'lead novo sem conversa', 'leads novos sem conversa'), 'Chegou há mais de 10 minutos, e a Maria ainda não escreveu', 'leads/funil/chegou');
   } else if (crm) { if (esperam) add('atencao', pl(esperam, 'lead espera você', 'leads esperam você'), 'Responder, ligar ou marcar a próxima ação', 'leads'); }
   else if (p.leads_24h) add('atencao', pl(p.leads_24h, 'lead sem resposta há mais de 24 horas', 'leads sem resposta há mais de 24 horas'), 'Toque para responder', 'leads');
-  if (!crm && (p.leads_sem_resposta || 0) > (p.leads_24h || 0)) add('info', pl(p.leads_sem_resposta - (p.leads_24h || 0), 'lead novo sem resposta', 'leads novos sem resposta'), 'Os novos chegam também por e-mail', 'leads');
+  if (!crm && (p.leads_sem_resposta || 0) > (p.leads_24h || 0)) add('info', pl(p.leads_sem_resposta - (p.leads_24h || 0), 'lead novo sem resposta', 'leads novos sem resposta'), 'Toque para ver', 'leads');
   if (novo) est.contadores.clientes = cliPrecisam;
   est.contadores.leads = novo ? precisam : crm ? esperam : p.leads_sem_resposta || 0;
   est.contadores.hoje = pend.filter(x => x.prior !== 'info').length || 0;
@@ -2304,7 +2317,7 @@ TELAS.avisos = async (c, [cat]) => {
       lista.length > (est.avisos.ver || 50) ? el('div', { class: 'acoes' }, btn('Mostrar mais 50', () => { est.avisos.ver = (est.avisos.ver || 50) + 50; rotear(); }, 'sec')) : null,
       hist ? el('div', { class: 'acoes-fim' },
         btn('Apagar os lidos', () => fazer('avisos_apagar_lidos', {}, { nivel: 2, titulo: 'Apagar os avisos lidos', texto: 'Os avisos já lidos saem da Central de vez. Os não lidos ficam.', botao: 'Apagar os lidos', perigo: true }), 'perigo-sec')) : null,
-      el('p', { class: 'mudo peq', text: 'Em "Pede ação" fica o que espera você; o mesmo aviso repetido aparece uma vez, com as vezes. O que só conta o que aconteceu e o que você já leu vão para o Histórico. Os avisos ficam 90 dias. Alertas e falhas também chegam por e-mail. A falha avisa uma vez, de novo a cada 6 horas se continuar, e avisa que voltou a funcionar quando o mesmo caminho do workflow roda 3 vezes seguidas com sucesso. "Fechada" é a falha antiga, fechada por 6 horas sem repetir, sem a prova de que voltou. Para testar o e-mail e a notificação: Mais › Segurança, "Mandar alerta de teste".' })));
+      el('p', { class: 'mudo peq', text: 'Em "Pede ação" fica o que espera você; o mesmo aviso repetido aparece uma vez, com as vezes. O que só conta o que aconteceu e o que você já leu vão para o Histórico. Os avisos ficam 90 dias. A falha aparece uma vez, de novo a cada 6 horas se continuar, e mais uma como "Voltou a funcionar" quando o mesmo caminho do workflow roda 3 vezes seguidas com sucesso. "Fechada" é a falha antiga, fechada por 6 horas sem repetir, sem a prova de que voltou. Para testar o e-mail e a notificação: Mais › Segurança, "Mandar alerta de teste".' })));
 };
 // O "Lido" de um aviso (rxsync-sistema DEC-426, aviso_lido): nível 1, sem janela, porque não apaga nada; o "Desfazer" da
 // mensagem rápida volta o aviso para "Pede ação" (o servidor aceita até 15 minutos depois).
@@ -2391,7 +2404,7 @@ TELAS.leads = async (c, [visao, etapa]) => {
     leadAberto(l) ? el('div', { class: 'direita' },
       leadWa(l.telefone) ? el('a', { class: 'btn sec', href: leadWa(l.telefone), target: '_blank', rel: 'noopener noreferrer', text: 'WhatsApp' }) : null,
       l.estado === 'sem_resposta' ? btn('Já respondi', () => leadMarcar(l), 'fant') : null) : null));
-  const vazios = { sem_resposta: 'Nenhum lead esperando. Os novos chegam também por e-mail.', conversa: 'Nenhum lead em conversa.',
+  const vazios = { sem_resposta: 'Nenhum lead esperando.', conversa: 'Nenhum lead em conversa.',
     teste: 'Nenhuma clínica no teste grátis.', contratou: 'Nenhuma clínica contratou ainda.', encerrados: 'Nenhum lead encerrado nos prazos da Política.' };
   const subtitulos = { encerrados: 'não quis, pediu para parar, sem retorno, o teste terminou ou cancelou', teste: 'clínicas no teste grátis, com o fim do teste',
     contratou: 'clínicas que contrataram, com a situação de cada uma' };
@@ -2633,7 +2646,7 @@ TELAS.api = async c => {
 };
 
 // ---------- Ajustes da Central: liga/desliga num toque (DEC-066), com "Desfazer"
-const NOME_CHAVE = { tela_inicio: 'Hoje', tela_clientes: 'Clientes', tela_dinheiro: 'Financeiro', tela_uso: 'Uso e limites', tela_sistema: 'Saúde do sistema', tela_avisos: 'Avisos', tela_funil: 'Crescimento (30 dias)',
+const NOME_CHAVE = { aviso_negocio: 'Avisos pela Maria', tela_inicio: 'Hoje', tela_clientes: 'Clientes', tela_dinheiro: 'Financeiro', tela_uso: 'Uso e limites', tela_sistema: 'Saúde do sistema', tela_avisos: 'Avisos', tela_funil: 'Crescimento (30 dias)',
   tela_sessoes: 'Segurança (aparelhos)', tela_funil_completo: 'Crescimento (90 dias)', tela_registro: 'Registro', tela_chaves_api: 'API (Enterprise)',
   tela_agregados_pacientes: 'Agregados de pacientes', tela_cliente_completa: 'Ficha completa', tela_cliente_sensivel: 'Dados protegidos', tela_cliente_asaas: 'Cobranças do Asaas na ficha',
   editar_limites: 'Limites e franquia', editar_onboarding: 'Reenviar o onboarding', editar_chaves_api: 'Chaves da API', editar_avisos_eventos: 'Avisos de eventos', editar_empresa: 'Dados da empresa',
@@ -3651,14 +3664,14 @@ function cartaoInstalar() {
 }
 // Segurança: notificações neste aparelho (só no app instalado; no iPad, iPadOS 16.4 ou mais novo) e o "Mandar alerta de
 // teste" (antes no fim de Avisos, onde ninguém achava: auditoria de 01/11/2026, FD-23). O teste vale também sem o app: o
-// e-mail dos urgentes chega do mesmo jeito.
+// e-mail do teste chega do mesmo jeito.
 const alertaTeste = () => btn('Mandar alerta de teste', async () => { const x = await chamar('aviso_teste'); rapida(x.mensagem || (x.ok ? 'Alerta de teste enviado.' : 'Não consegui.')); }, 'sec');
 async function cartaoNotificacoes() {
   const cx = corpo();
   const pronto = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
   if (!ehInstalado() || !pronto) {
     trocar(cx, el('p', { class: 'mudo', text: 'As notificações só funcionam com a Central instalada (no iPad, iPadOS 16.4 ou mais novo). Para instalar:' }), passosInstalar('a Central'),
-      el('p', { class: 'mudo', text: '"Mandar alerta de teste" manda um alerta para Avisos, para o e-mail de cadastro e, com a Central instalada, como notificação.' }), el('div', { class: 'acoes' }, alertaTeste()));
+      el('p', { class: 'mudo', text: '"Mandar alerta de teste" manda um alerta para Avisos, por e-mail e, com a Central instalada, como notificação.' }), el('div', { class: 'acoes' }, alertaTeste()));
     return cartao('Notificações neste aparelho', null, cx);
   }
   const reg = await navigator.serviceWorker.register('/central/sw.js', { scope: '/central/' });
