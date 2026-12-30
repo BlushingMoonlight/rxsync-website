@@ -21,7 +21,8 @@ const TIPOS_02 = ['deploy_recusado', 'github_recusado', 'deploy_sem_prova', 'lim
   'central_mudanca', 'central_erro', 'aviso_teste', 'ia_reserva', 'ia_voltou', 'ia_falhou', 'leitura_falhou_seguidas', 'ia_custo_mes', 'aviso_suspensao_nao_saiu', 'estorno', 'chave_asaas_recusada',
   'asaas_producao', 'pix_fora_asaas', 'pix_cli904_nao_achada', 'pix_cli904_cadastro_diferente', 'pix_cli904_sql108', 'cli904_sql113', 'cli904_fica', 'email_nao_saiu', 'email_mes_gratis', 'email_avx',
   'termos_nao_saiu', 'copia_banco', 'retomada_falhou', 'assinatura_recusada', 'caminho_inventado',
-  'falha_cobranca', 'email_cobranca_asaas', 'agenda_parada', 'banco_fora', 'pedido_demonstracao_teto', 'indicacao_movimento', 'exclusao_simulada'];
+  'falha_cobranca', 'email_cobranca_asaas', 'agenda_parada', 'banco_fora', 'pedido_demonstracao_teto', 'indicacao_movimento', 'exclusao_simulada',
+  'urgencia_nao_chegou', 'calada_inativa', 'calada_atribuida', 'calada_caixa_trocada', 'calada_sem_clinica'];
 // rxsync-sistema DEC-346 e DEC-349 (sql/189 e sql/192): as falhas com o estado em palavra ("Aberta", "Voltou a funcionar") e as vezes.
 const FALHAS = [{ id: 901, recebido_em: new Date(Date.now() - 3600000).toISOString(), categoria: 'falhas', tipo: 'falha_continua', cliente_id: '', texto: 'A falha continua: 20 - Clientes - Exemplo (erro), 4 vezes desde que abriu.', lido: true, estado: 'aberta', vezes: 4 },
   { id: 902, recebido_em: new Date(Date.now() - 7200000).toISOString(), categoria: 'falhas', tipo: 'falha_voltou', cliente_id: '', texto: 'Voltou a funcionar: 30 - Financeiro - Exemplo (erro).', lido: true, estado: 'voltou', vezes: 1 },
