@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WmafuIOli8J/1KWY9JvTdT6djKAU4Y+WY6TAieXzv3A='; style-src 'sha256-Qkz++5YfcR06KlIazfZd3TVQJXfdC1a+5PVQv/OmsGQ='; font-src 'self'; img-src 'self' data:; connect-src https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x2elf9RfRXd1Vg6Xtbg14ZK9VVrlOrzdG6zjF5sTKz0='; style-src 'sha256-Qkz++5YfcR06KlIazfZd3TVQJXfdC1a+5PVQv/OmsGQ='; font-src 'self'; img-src 'self' data:; connect-src https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -1427,7 +1427,9 @@ const TIPOS = {
   pix_fora_asaas: 'Pix fora do Asaas registrado', pix_cli904_nao_achada: 'Pix: clínica não encontrada', pix_cli904_cadastro_diferente: 'Pix: cadastro diferente', pix_cli904_sql108: 'Pix fora do Asaas não marcado',
   cli904_sql113: 'Proposta aceita não registrada', cli904_fica: 'Proposta aceita pela clínica',
   email_nao_saiu: 'E-mail à clínica NÃO saiu', email_mes_gratis: 'E-mail do mês grátis', email_avx: 'E-mail recebido (AVX)', termos_nao_saiu: 'Aviso dos Termos NÃO saiu',
-  copia_banco: 'Cópia do banco atrasada', retomada_falhou: 'Retomada do cadastro falhou', assinatura_recusada: 'Assinatura de aviso externo recusada', caminho_inventado: 'Assistente citou caminho que não existe'
+  copia_banco: 'Cópia do banco atrasada', retomada_falhou: 'Retomada do cadastro falhou', assinatura_recusada: 'Assinatura de aviso externo recusada', caminho_inventado: 'Assistente citou caminho que não existe',
+  falha_cobranca: 'A cobrança falhou', email_cobranca_asaas: 'E-mail de cobrança não mudou no Asaas', agenda_parada: 'Agenda ligada parou', banco_fora: 'Banco não respondeu',
+  pedido_demonstracao_teto: 'Pedidos de demonstração demais', indicacao_movimento: 'Movimento na indicação', exclusao_simulada: 'Exclusão simulada'
 };
 const CATEGORIAS = ['alertas', 'falhas', 'clientes', 'financeiro', 'vendas', 'suporte', 'painel', 'sistema', 'entradas'];
 const NOME_ASSUNTO = { alertas: 'Alertas', falhas: 'Falhas', clientes: 'Clientes', financeiro: 'Financeiro', vendas: 'Vendas', suporte: 'Suporte', painel: 'Painel', sistema: 'Sistema', entradas: 'Entradas', painel_chamado: 'Precisa de você' };

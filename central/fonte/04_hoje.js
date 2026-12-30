@@ -38,7 +38,9 @@ const TIPOS = {
   pix_fora_asaas: 'Pix fora do Asaas registrado', pix_cli904_nao_achada: 'Pix: clínica não encontrada', pix_cli904_cadastro_diferente: 'Pix: cadastro diferente', pix_cli904_sql108: 'Pix fora do Asaas não marcado',
   cli904_sql113: 'Proposta aceita não registrada', cli904_fica: 'Proposta aceita pela clínica',
   email_nao_saiu: 'E-mail à clínica NÃO saiu', email_mes_gratis: 'E-mail do mês grátis', email_avx: 'E-mail recebido (AVX)', termos_nao_saiu: 'Aviso dos Termos NÃO saiu',
-  copia_banco: 'Cópia do banco atrasada', retomada_falhou: 'Retomada do cadastro falhou', assinatura_recusada: 'Assinatura de aviso externo recusada', caminho_inventado: 'Assistente citou caminho que não existe'
+  copia_banco: 'Cópia do banco atrasada', retomada_falhou: 'Retomada do cadastro falhou', assinatura_recusada: 'Assinatura de aviso externo recusada', caminho_inventado: 'Assistente citou caminho que não existe',
+  falha_cobranca: 'A cobrança falhou', email_cobranca_asaas: 'E-mail de cobrança não mudou no Asaas', agenda_parada: 'Agenda ligada parou', banco_fora: 'Banco não respondeu',
+  pedido_demonstracao_teto: 'Pedidos de demonstração demais', indicacao_movimento: 'Movimento na indicação', exclusao_simulada: 'Exclusão simulada'
 };
 const CATEGORIAS = ['alertas', 'falhas', 'clientes', 'financeiro', 'vendas', 'suporte', 'painel', 'sistema', 'entradas'];
 const NOME_ASSUNTO = { alertas: 'Alertas', falhas: 'Falhas', clientes: 'Clientes', financeiro: 'Financeiro', vendas: 'Vendas', suporte: 'Suporte', painel: 'Painel', sistema: 'Sistema', entradas: 'Entradas', painel_chamado: 'Precisa de você' };
