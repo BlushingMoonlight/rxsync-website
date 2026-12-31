@@ -42,7 +42,7 @@ const abrir = async () => { const p = await ctx.newPage(); p.setDefaultTimeout(8
 // 1. S1
 let page = await abrir();
 await page.locator('#hojeAtencao').waitFor();
-ok(!(await page.locator('#faixaTeste').count()) && !/Atendendo só no teste/.test(await page.locator('body').innerText()), 'DEC-352: o "Atendendo só no teste" saiu; nem um servidor antigo com atendendo_teste o traz de volta');
+ok(!(await page.locator('#faixaTeste').count()) && !/Atendendo só no teste/.test(await page.locator('body').innerText()), 'DEC-352: o "Atendendo só no teste" saiu; nem uma resposta com atendendo_teste o traz de volta');
 await page.close(); estado.teste = false;
 page = await abrir();
 await page.locator('#hojeAtencao').waitFor();

@@ -15,11 +15,7 @@ function abrirPainel(termos) {
     document.body.classList.toggle('papel-equipe', PAPEL === 'equipe');
     Object.assign(RO, resp.somenteLeitura || {});
     CAMPOS.forEach(c => { let v = (resp.editaveis || {})[c.key]; if (v == null) v = ''; if (c.key === 'fuso_horario' && !v) v = 'America/Sao_Paulo'; VAL[c.key] = String(v); });
-    REC = resp.recursos && typeof resp.recursos === 'object' ? resp.recursos : null;
-    if (!REC) { // servidor antigo, sem "recursos": a regra de antes, pelo nome do plano
-      const g = !/^essencial/i.test(String(RO.plano || '')) && !!RO.plano;
-      REC = { assistente_painel: true }; GESTAO.forEach(k => { REC[k] = g; });
-    }
+    REC = resp.recursos || {};
     if (resp.limite_catalogo) LIMITE_CATALOGO = resp.limite_catalogo;
     CONTA = resp.conta || {};
     aplicarFuso(VAL.fuso_horario);

@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/XbF8ejohN3Dck9ZWnWNJuNKsvKd5BcO6VdvgH07XF4=' 'self'; style-src 'sha256-Rg0zJGqvDHaO8vwY8pYdlwGt7Je7gwdt5ZY4N3hsp+s=' 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io https://brasilapi.com.br; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9oaY/X8WldCqvopryOnA2gebm5ZmpEar1fcoHj+5mXU=' 'self'; style-src 'sha256-Rg0zJGqvDHaO8vwY8pYdlwGt7Je7gwdt5ZY4N3hsp+s=' 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io https://brasilapi.com.br; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -3644,11 +3644,7 @@ PAPEL=resp.papel==='equipe'?'equipe':'dono';
 document.body.classList.toggle('papel-equipe',PAPEL==='equipe');
 Object.assign(RO,resp.somenteLeitura||{});
 CAMPOS.forEach(c=>{let v=(resp.editaveis||{})[c.key];if(v==null)v='';if(c.key==='fuso_horario'&&!v)v='America/Sao_Paulo';VAL[c.key]=String(v);});
-REC=resp.recursos&&typeof resp.recursos==='object'?resp.recursos:null;
-if(!REC){
-const g=!/^essencial/i.test(String(RO.plano||''))&&!!RO.plano;
-REC={assistente_painel:true};GESTAO.forEach(k=>{REC[k]=g;});
-}
+REC=resp.recursos||{};
 if(resp.limite_catalogo)LIMITE_CATALOGO=resp.limite_catalogo;
 CONTA=resp.conta||{};
 aplicarFuso(VAL.fuso_horario);

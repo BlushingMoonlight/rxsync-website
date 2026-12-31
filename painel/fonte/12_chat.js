@@ -171,7 +171,7 @@ function chatEnviar() {
     const mudou = r && Array.isArray(r.mudou) ? r.mudou : null, areas = r && Array.isArray(r.areas) ? r.areas : [];
     if (mudou && mudou.length) chatMudou(mudou, r.desfazer);
     if (r && r.confirmar === true) chatConfirmacao();
-    // recarrega o que mudou (o servidor antigo não manda "mudou": aí recarrega a agenda e a grade, como antes)
+    // recarrega o que mudou (a resposta de erro, de bloqueio e de limite vem sem "mudou": aí recarrega a agenda e a grade)
     if (!mudou || areas.includes('agenda')) {
       const antes = JSON.stringify((AG.dados || []).map(a => [a.id, a.inicio, a.status]));
       Promise.resolve(agCarregar()).then(() => { if (JSON.stringify((AG.dados || []).map(a => [a.id, a.inicio, a.status])) !== antes) rapida('A agenda foi atualizada.'); }).catch(() => {});

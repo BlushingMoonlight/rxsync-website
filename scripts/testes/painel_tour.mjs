@@ -5,7 +5,7 @@
 //      e o nome de botão que a parada cita existe na tela;
 //      "Pular" grava que a pessoa não quer mais ("*": "pulado");
 //   3. Conta › "Rever o tour" recomeça (tour_marcar "*" "rever") e o tour de Hoje aparece de novo;
-//   4. sem o estado do tour vindo do servidor (servidor antigo), nada aparece.
+//   4. sem o estado do tour vindo do servidor, nada aparece.
 // Uso (precisa do Playwright): node scripts/testes/painel_tour.mjs
 import { abrirNavegador, servirSite } from './apoio/central_simulado.mjs';
 let falhas = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if (!c) falhas++; return c; };
