@@ -23,7 +23,7 @@ Tudo aqui é público, inclusive este arquivo: nada de token, senha, dado de cli
 | `privacidade.html` | a Política de Privacidade | o topo e o rodapé, por `guias_montar.mjs` |
 | `termos/` | os Termos de Uso: uma página por versão, que nunca muda | `termos/index.html` (a versão vigente), por `termos_fixo.mjs` |
 | `material/clinica/` | a apresentação para clínicas, em A4, fora da busca | o PDF, pela Action "Material de vendas", vai ao Release `material-de-vendas` |
-| `conta-excluir.html`, `parar-de-receber.html`, `teste.html` | páginas abertas por link de e-mail: excluir a conta, sair da lista e conversar com a assistente em teste | |
+| `conta-excluir.html`, `teste.html` | páginas abertas por link de e-mail: excluir a conta e conversar com a assistente em teste | |
 | `onboarding.html`, `conectar.html`, `assistente-whatsapp-clinica/` | endereços antigos: só levam ao painel ou à página inicial | |
 | `404.html` | página "não encontrada" | |
 

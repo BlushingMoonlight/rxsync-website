@@ -125,7 +125,7 @@
      "/assets/icones/rxsync-192.png 40x40 alt=\"\""
     ]
    },
-   "pesoKB": 442.8
+   "pesoKB": 443.2
   },
   "conectar.html": {
    "seo": {
@@ -3275,39 +3275,6 @@
    },
    "pesoKB": 395.5
   },
-  "parar-de-receber.html": {
-   "seo": {
-    "titulo": "Parar de receber os lembretes | RXSync",
-    "descricao": null,
-    "canonical": null,
-    "robots": "noindex, nofollow",
-    "og": {
-     "og:type": "website",
-     "og:site_name": "RXSync",
-     "og:locale": "pt_BR",
-     "og:url": "https://rxsync.com.br/parar-de-receber.html",
-     "og:title": "Parar de receber os lembretes | RXSync",
-     "og:description": "Pare de receber os e-mails que lembram o cadastro na RXSync.",
-     "og:image": "https://rxsync.com.br/assets/og-rxsync.png",
-     "og:image:width": "1200",
-     "og:image:height": "630",
-     "og:image:alt": "RXSync: a assistente da clínica que responde e marca consultas no WhatsApp, 24 horas",
-     "twitter:card": "summary_large_image",
-     "twitter:title": "Parar de receber os lembretes | RXSync",
-     "twitter:description": "Pare de receber os e-mails que lembram o cadastro na RXSync.",
-     "twitter:image": "https://rxsync.com.br/assets/og-rxsync.png"
-    },
-    "dados": [],
-    "titulos": [
-     "h1: Parar de receber os lembretes"
-    ],
-    "marcas": [],
-    "eventos": [],
-    "ids": [],
-    "imagens": []
-   },
-   "pesoKB": 55
-  },
   "precos/index.html": {
    "seo": {
     "titulo": "Preços da RXSync: planos a partir de R$&nbsp;299/mês",
@@ -3566,7 +3533,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 175.5
+   "pesoKB": 173.4
   },
   "termos/2026-10-v1.html": {
    "seo": {
