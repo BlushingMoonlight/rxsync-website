@@ -109,7 +109,7 @@ const medicaoCadastro = cad => {
       el('div', { class: 't1', text: 'Semana de ' + diaCurto(x.semana) }),
       el('div', { class: 't2 num', text: [pl(x.comecaram, 'começou', 'começaram'), pl(x.contas, 'conta', 'contas'), `${fmtNum(x.whatsapp_24h)} com WhatsApp em 24 h`,
         `${fmtNum(x.resposta_7d)} com resposta em 7 dias`, pl(x.pagaram, 'pagou', 'pagaram')].join(' · ') }),
-      el('div', { class: 't2 num mudo', text: [`códigos: ${fmtNum(x.codigos_usados)} de ${fmtNum(x.codigos_pedidos)} usados`, x.retomados ? `retomada: ${fmtNum(x.retomados_voltaram)} de ${fmtNum(x.retomados)} voltaram` : null,
+      el('div', { class: 't2 num mudo', text: [`códigos: ${fmtNum(x.codigos_usados)} de ${fmtNum(x.codigos_pedidos)} usados`,
         x.mediana_pago_dias != null ? `pagou em ${String(x.mediana_pago_dias).replace('.', ',')} dias (mediana)` : null].filter(Boolean).join(' · ') })),
     x.fechada ? null : el('div', { class: 'direita' }, etq('em andamento', 'info'))));
   return [resumo, cartao('Cadastro por semana', null, semanas.length ? el('ul', { class: 'lista' }, semanas.map(linha))

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TAnGwZlNesRcOGVKiKe5ih1pW9bRCWKh/XEfXeqPwXw='; style-src 'sha256-Qkz++5YfcR06KlIazfZd3TVQJXfdC1a+5PVQv/OmsGQ='; font-src 'self'; img-src 'self' data:; connect-src https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-i1hJxy60byAKbwOxG2JufUZv0vXfnKmUmVZAhSBMJsw='; style-src 'sha256-Qkz++5YfcR06KlIazfZd3TVQJXfdC1a+5PVQv/OmsGQ='; font-src 'self'; img-src 'self' data:; connect-src https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -2244,7 +2244,7 @@ const medicaoCadastro = cad => {
       el('div', { class: 't1', text: 'Semana de ' + diaCurto(x.semana) }),
       el('div', { class: 't2 num', text: [pl(x.comecaram, 'começou', 'começaram'), pl(x.contas, 'conta', 'contas'), `${fmtNum(x.whatsapp_24h)} com WhatsApp em 24 h`,
         `${fmtNum(x.resposta_7d)} com resposta em 7 dias`, pl(x.pagaram, 'pagou', 'pagaram')].join(' · ') }),
-      el('div', { class: 't2 num mudo', text: [`códigos: ${fmtNum(x.codigos_usados)} de ${fmtNum(x.codigos_pedidos)} usados`, x.retomados ? `retomada: ${fmtNum(x.retomados_voltaram)} de ${fmtNum(x.retomados)} voltaram` : null,
+      el('div', { class: 't2 num mudo', text: [`códigos: ${fmtNum(x.codigos_usados)} de ${fmtNum(x.codigos_pedidos)} usados`,
         x.mediana_pago_dias != null ? `pagou em ${String(x.mediana_pago_dias).replace('.', ',')} dias (mediana)` : null].filter(Boolean).join(' · ') })),
     x.fechada ? null : el('div', { class: 'direita' }, etq('em andamento', 'info'))));
   return [resumo, cartao('Cadastro por semana', null, semanas.length ? el('ul', { class: 'lista' }, semanas.map(linha))
