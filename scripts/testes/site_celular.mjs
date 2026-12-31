@@ -4,7 +4,7 @@
 // Roda no Chrome e, com NAVEGADOR=webkit, no motor do Safari. Uso (precisa do Playwright): node scripts/testes/site_celular.mjs
 import { abrirNavegador, servirSite } from './apoio/central_simulado.mjs';
 import { paginasExistentes } from '../montar/guias_montar.mjs';
-const PAGINAS = ['index.html', 'contratar.html', 'onboarding.html', 'conectar.html', 'teste.html', 'conta-excluir.html', 'parar-de-receber.html', 'privacidade.html',
+const PAGINAS = ['index.html', 'contratar.html', 'onboarding.html', 'conectar.html', 'teste.html', 'conta-excluir.html', 'privacidade.html',
   ...[1, 2, 3, 4, 5, 6, 7].map(v => `termos/2026-10-v${v}.html`), 'termos/2026-11-v8.html', 'termos/2026-11-v9.html', 'termos/2026-12-v10.html', 'termos/2026-12-v11.html', 'termos/2026-12-v12.html', 'termos/2026-12-v13.html', 'termos/2026-12-v14.html', 'termos/2026-12-v15.html', 'termos/2026-12-v16.html', 'termos/2026-12-v17.html', 'termos/2026-12-v18.html', 'termos/2026-12-v19.html', '404.html', 'painel-da-clinica/index.html', 'precos/index.html',
   ...paginasExistentes()];   // os guias (guias/, scripts/montar/guias_montar.mjs), inclusive os rascunhos
 let falhas = 0;

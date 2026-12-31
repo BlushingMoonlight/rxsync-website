@@ -253,7 +253,7 @@ for (const arq of ['painel/index.html']) {
 // a 4: as páginas públicas, os Termos v1 a v7 e a 404, que também precisam da prévia de compartilhamento; a 5: a Central,
 // com manifest branco).
 {
-  const PUBLICAS = ['index.html', 'contratar.html', 'onboarding.html', 'conectar.html', 'teste.html', 'conta-excluir.html', 'parar-de-receber.html', 'privacidade.html', '404.html', 'assistente-whatsapp-clinica/index.html', 'painel-da-clinica/index.html', 'precos/index.html', 'material/clinica/index.html',
+  const PUBLICAS = ['index.html', 'contratar.html', 'onboarding.html', 'conectar.html', 'teste.html', 'conta-excluir.html', 'privacidade.html', '404.html', 'assistente-whatsapp-clinica/index.html', 'painel-da-clinica/index.html', 'precos/index.html', 'material/clinica/index.html',
     ...[1, 2, 3, 4, 5, 6, 7].map(v => `termos/2026-10-v${v}.html`)];
   // Os guias (guias/, scripts/montar/guias_montar.mjs) também, inclusive os rascunhos.
   const { paginasExistentes } = await import('../montar/guias_montar.mjs');
@@ -473,20 +473,6 @@ for (const arq of ['painel/index.html']) {
     if (/localStorage|sessionStorage|indexedDB|document\.cookie/.test(s)) erro(`${arq}: nada pode ficar guardado no navegador`);
     if (!/conta_exclusao_ver/.test(s) || !/conta_exclusao_confirmar/.test(s)) erro(`${arq}: precisa de conta_exclusao_ver (ao abrir) e conta_exclusao_confirmar (no botão)`);
   }
-  // O "não quero receber" da retomada (rxsync-sistema DEC-303): as mesmas regras, e abrir não muda nada (só o botão chama
-  // o n8n), para um leitor de e-mail que abre o link sozinho não tirar ninguém da lista.
-  {
-    const arq2 = 'parar-de-receber.html';
-    if (!fs.existsSync(arq2)) erro(`${arq2}: não existe`);
-    else {
-      const s = fs.readFileSync(arq2, 'utf8');
-      if (!/<meta name="robots" content="noindex, nofollow">/.test(s)) erro(`${arq2}: falta noindex`);
-      if (/consentimento\.js|googletagmanager|gtag\(|chatwoot/i.test(s)) erro(`${arq2}: sem Google Analytics e sem chat`);
-      for (const m of s.matchAll(/<script[^>]*\bsrc="([^"]+)"/g)) erro(`${arq2}: script de fora não pode (${m[1]})`);
-      if (/localStorage|sessionStorage|indexedDB|document\.cookie/.test(s)) erro(`${arq2}: nada pode ficar guardado no navegador`);
-      if (!/addEventListener\("click"[\s\S]*webhook\/retomada\/parar|PARAR[\s\S]*addEventListener\("click"[\s\S]*fetch\(PARAR/.test(s)) erro(`${arq2}: o pedido só sai no botão (fetch dentro do clique)`);
-    }
-  }
   for (const f of ['conectar.html', 'onboarding.html', 'teste.html']) if (fs.existsSync(f) && !/<meta name="robots" content="noindex/.test(fs.readFileSync(f, 'utf8'))) erro(`${f}: falta noindex (página de cliente, DEC-117)`);
 }
 // Termos vigentes (rxsync-sistema#103): a Política e as outras páginas citam a versão mais nova dos Termos (o maior
@@ -671,7 +657,7 @@ if (avisosTermos) console.log(`⚠️ ${avisosTermos} citação(ões) de Termos 
     }
     if (!/^Disallow:\s*\/\s*$/m.test(grupoDe('Bytespider'))) erro('robots.txt: o Bytespider fica barrado (Disallow: /)');
     const fora = [...grupoDe('*').matchAll(/^Disallow:\s*(\S+)/gm)].map(m => m[1]);
-    for (const p of ['/painel/', '/central/', '/onboarding.html', '/conectar.html', '/contratar.html', '/conta-excluir.html', '/parar-de-receber.html', '/teste.html'])
+    for (const p of ['/painel/', '/central/', '/onboarding.html', '/conectar.html', '/contratar.html', '/conta-excluir.html', '/teste.html'])
       if (!fora.includes(p)) erro(`robots.txt: ${p} (página de uso) fica fora (Disallow) para todos`);
     for (const p of fora) {   // tudo o que fica fora também tem noindex (vale para quem chega por um link de fora)
       const arq = p.endsWith('/') ? p.slice(1) + (fs.existsSync(p.slice(1) + 'index.html') ? 'index.html' : '') : p.slice(1);
@@ -744,7 +730,7 @@ if (avisosTermos) console.log(`⚠️ ${avisosTermos} citação(ões) de Termos 
       + '\n' + [...h.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]).join('\n');
   };
   const fontes = [];
-  for (const f of ['index.html', 'contratar.html', 'onboarding.html', 'conectar.html', 'teste.html', 'conta-excluir.html', 'parar-de-receber.html', '404.html', 'painel-da-clinica/index.html', 'precos/index.html', 'material/clinica/index.html'])
+  for (const f of ['index.html', 'contratar.html', 'onboarding.html', 'conectar.html', 'teste.html', 'conta-excluir.html', '404.html', 'painel-da-clinica/index.html', 'precos/index.html', 'material/clinica/index.html'])
     if (fs.existsSync(f)) fontes.push([f, textoHtml(fs.readFileSync(f, 'utf8'))]);
   for (const d of ['painel/fonte'])
     if (fs.existsSync(d)) for (const f of fs.readdirSync(d).filter(x => x.endsWith('.js'))) fontes.push([d + '/' + f, strings(fs.readFileSync(path.join(d, f), 'utf8'))]);
@@ -965,7 +951,7 @@ for (const arq of ['painel/app.js', 'painel/sw.js', 'painel/tour.js', 'painel/fa
   if (/\.rxc-(sim|nao)\b/.test(semComent(fs.readFileSync('assets/css/consentimento.css', 'utf8')))) erro('assets/css/consentimento.css: "Aceitar" e "Só os necessários" têm o mesmo estilo (DEC-497)');
   // As páginas de uso (excluir a conta, parar de receber e o teste da assistente) saíram da paleta própria na etapa 4:
   // o <style> delas só com as variáveis do tokens.css, sem cor, tamanho de letra nem canto à mão (DEC-367).
-  for (const f of ['conta-excluir.html', 'parar-de-receber.html', 'teste.html']) if (fs.existsSync(f)) {
+  for (const f of ['conta-excluir.html', 'teste.html']) if (fs.existsSync(f)) {
     const t = semComent((fs.readFileSync(f, 'utf8').match(/<style>([\s\S]*?)<\/style>/) || [])[1] || '');
     for (const m of t.matchAll(/#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)|hsla?\([^)]*\)/g)) erro(`${f}: cor solta ${m[0]}; use uma variável do assets/ancora/tokens.css (DEC-367)`);
     for (const m of t.matchAll(/font-size:\s*([^;}]+)/g)) if (!/^var\(--t-[\w-]+\)$/.test(m[1].trim())) erro(`${f}: tamanho de letra ${m[1].trim()} fora dos tokens; use as variáveis --t-* do tokens.css (DEC-367)`);

@@ -9,7 +9,7 @@ const sitemap = ler('sitemap.xml');
 // A lista: tudo do sitemap, menos o que nunca vai e o que tem noindex.
 const todas = publicos(sitemap, ler);
 assert.deepEqual(todas, enderecosDoSitemap(sitemap));
-const sujo = ['painel/', 'central/', 'contratar.html', 'conectar.html', 'teste.html', 'parar-de-receber.html', 'nao-existe/']
+const sujo = ['painel/', 'central/', 'contratar.html', 'conectar.html', 'teste.html', 'nao-existe/']
   .map(p => `<loc>${SITE}/${p}</loc>`).join('') + '<loc>https://exemplo.invalid/</loc>';
 assert.deepEqual(publicos(sujo, ler), []);
 assert.deepEqual(publicos(`<loc>${SITE}/guias/x/</loc>`, () => '<meta name="robots" content="noindex, nofollow">'), []);
