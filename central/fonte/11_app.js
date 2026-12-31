@@ -32,14 +32,14 @@ function cartaoInstalar() {
 }
 // Segurança: notificações neste aparelho (só no app instalado; no iPad, iPadOS 16.4 ou mais novo) e o "Mandar alerta de
 // teste" (antes no fim de Avisos, onde ninguém achava: auditoria de 01/11/2026, FD-23). O teste vale também sem o app: o
-// e-mail dos urgentes chega do mesmo jeito.
+// e-mail do teste chega do mesmo jeito.
 const alertaTeste = () => btn('Mandar alerta de teste', async () => { const x = await chamar('aviso_teste'); rapida(x.mensagem || (x.ok ? 'Alerta de teste enviado.' : 'Não consegui.')); }, 'sec');
 async function cartaoNotificacoes() {
   const cx = corpo();
   const pronto = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
   if (!ehInstalado() || !pronto) {
     trocar(cx, el('p', { class: 'mudo', text: 'As notificações só funcionam com a Central instalada (no iPad, iPadOS 16.4 ou mais novo). Para instalar:' }), passosInstalar('a Central'),
-      el('p', { class: 'mudo', text: '"Mandar alerta de teste" manda um alerta para Avisos, para o e-mail de cadastro e, com a Central instalada, como notificação.' }), el('div', { class: 'acoes' }, alertaTeste()));
+      el('p', { class: 'mudo', text: '"Mandar alerta de teste" manda um alerta para Avisos, por e-mail e, com a Central instalada, como notificação.' }), el('div', { class: 'acoes' }, alertaTeste()));
     return cartao('Notificações neste aparelho', null, cx);
   }
   const reg = await navigator.serviceWorker.register('/central/sw.js', { scope: '/central/' });

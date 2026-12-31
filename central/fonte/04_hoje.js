@@ -25,11 +25,27 @@ const TIPOS = {
   // O programa de indicação (rxsync-sistema sql/148, DEC-298): os avisos que o banco grava.
   indicacao_conferir: 'Indicação para conferir', indicacao_volume: 'Muitas indicações em 30 dias',
   // As falhas como as da Maria (rxsync-sistema sql/189, DEC-346): a nova, a que continua (a cada 6 horas) e a que voltou.
-  falha_nova: 'Falha nova num workflow', falha_continua: 'A falha continua', falha_voltou: 'Voltou a funcionar'
+  falha_nova: 'Falha nova num workflow', falha_continua: 'A falha continua', falha_voltou: 'Voltou a funcionar',
+  // A lista única de avisos (rxsync-sistema DEC-520, sql/298).
+  calada: 'Assistente ficou calada', golive_parado: 'Clínica não entrou no ar', numero_reservado: 'Clínica com número reservado', teste_volta_sem_dia: 'Teste não começa a contar',
+  teste_volta_andou: 'Volta da clínica mudou de data', falha_cliente: 'Falha que pode afetar clientes', precisa_de_voce: 'Precisa de você (clínica)', congelamento: 'Clínica congelada',
+  whatsapp_sem_codigo: 'Código do WhatsApp não apareceu', whatsapp_continua_fora: 'WhatsApp continua desconectado', whatsapp_religando: 'Tentativa de religar o WhatsApp',
+  whatsapp_outro_numero: 'WhatsApp com outro número', desconectar_falhou: 'WhatsApp não desconectou', dono_nao_confirmado: 'Número do dono não confirmado',
+  chat_atrasado: 'Pedido do chat não chegou à Maria', aviso_maria: 'Aviso não chegou à Maria', pedido_chat: 'Pedido do chat', pedido_chat_equipe: 'Pedido do chat para a equipe',
+  central_tentativa: 'Tentativa de entrar na Central', central_entrada: 'Entrada na Central', central_mudanca: 'Mudança na Central', central_erro: 'Erro na Central', aviso_teste: 'Alerta de teste',
+  ia_reserva: 'IA na reserva: sem crédito', ia_voltou: 'IA voltou ao Claude', ia_falhou: 'Falha na IA', leitura_falhou_seguidas: 'Leitura de áudios e arquivos falhou', ia_custo_mes: 'Custo da IA no mês',
+  aviso_suspensao_nao_saiu: 'Aviso de suspensão NÃO saiu', estorno: 'Pagamento estornado', chave_asaas_recusada: 'Asaas recusou a chave da clínica', asaas_producao: 'Asaas em produção',
+  pix_fora_asaas: 'Pix fora do Asaas registrado', pix_cli904_nao_achada: 'Pix: clínica não encontrada', pix_cli904_cadastro_diferente: 'Pix: cadastro diferente', pix_cli904_sql108: 'Pix fora do Asaas não marcado',
+  cli904_sql113: 'Proposta aceita não registrada', cli904_fica: 'Proposta aceita pela clínica',
+  email_nao_saiu: 'E-mail à clínica NÃO saiu', email_mes_gratis: 'E-mail do mês grátis', email_avx: 'E-mail recebido (AVX)', termos_nao_saiu: 'Aviso dos Termos NÃO saiu',
+  copia_banco: 'Cópia do banco atrasada', retomada_falhou: 'Retomada do cadastro falhou', assinatura_recusada: 'Assinatura de aviso externo recusada', caminho_inventado: 'Assistente citou caminho que não existe',
+  falha_cobranca: 'A cobrança falhou', email_cobranca_asaas: 'E-mail de cobrança não mudou no Asaas', agenda_parada: 'Agenda ligada parou', banco_fora: 'Banco não respondeu',
+  pedido_demonstracao_teto: 'Pedidos de demonstração demais', indicacao_movimento: 'Movimento na indicação', exclusao_simulada: 'Exclusão simulada',
+  urgencia_nao_chegou: 'URGÊNCIA não chegou à clínica', calada_inativa: 'Assistente parada', calada_atribuida: 'Conversa com a equipe', calada_caixa_trocada: 'Assistente só no teste', calada_sem_clinica: 'Caixa sem clínica'
 };
 const CATEGORIAS = ['alertas', 'falhas', 'clientes', 'financeiro', 'vendas', 'suporte', 'painel', 'sistema', 'entradas'];
 const NOME_ASSUNTO = { alertas: 'Alertas', falhas: 'Falhas', clientes: 'Clientes', financeiro: 'Financeiro', vendas: 'Vendas', suporte: 'Suporte', painel: 'Painel', sistema: 'Sistema', entradas: 'Entradas', painel_chamado: 'Precisa de você' };
-const rotuloTipo = t => TIPOS[t] || t || 'Aviso';
+const rotuloTipo = t => TIPOS[t] || (/^calada_/.test(t) ? TIPOS.calada : t) || 'Aviso';
 const irCliente = (id, aba) => ir('clientes/' + encodeURIComponent(id) + (aba ? '/' + aba : ''));
 function listaAvisos(avisos, comClinica) {
   if (!avisos || !avisos.length) return vazio('Nenhum aviso.', 'avisos');
@@ -73,7 +89,7 @@ TELAS.hoje = async c => {
     if (semConversa > 0) add('info', pl(semConversa, 'lead novo sem conversa', 'leads novos sem conversa'), 'Chegou há mais de 10 minutos, e a Maria ainda não escreveu', 'leads/funil/chegou');
   } else if (crm) { if (esperam) add('atencao', pl(esperam, 'lead espera você', 'leads esperam você'), 'Responder, ligar ou marcar a próxima ação', 'leads'); }
   else if (p.leads_24h) add('atencao', pl(p.leads_24h, 'lead sem resposta há mais de 24 horas', 'leads sem resposta há mais de 24 horas'), 'Toque para responder', 'leads');
-  if (!crm && (p.leads_sem_resposta || 0) > (p.leads_24h || 0)) add('info', pl(p.leads_sem_resposta - (p.leads_24h || 0), 'lead novo sem resposta', 'leads novos sem resposta'), 'Os novos chegam também por e-mail', 'leads');
+  if (!crm && (p.leads_sem_resposta || 0) > (p.leads_24h || 0)) add('info', pl(p.leads_sem_resposta - (p.leads_24h || 0), 'lead novo sem resposta', 'leads novos sem resposta'), 'Toque para ver', 'leads');
   if (novo) est.contadores.clientes = cliPrecisam;
   est.contadores.leads = novo ? precisam : crm ? esperam : p.leads_sem_resposta || 0;
   est.contadores.hoje = pend.filter(x => x.prior !== 'info').length || 0;

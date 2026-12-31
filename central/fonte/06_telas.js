@@ -185,7 +185,7 @@ TELAS.avisos = async (c, [cat]) => {
       lista.length > (est.avisos.ver || 50) ? el('div', { class: 'acoes' }, btn('Mostrar mais 50', () => { est.avisos.ver = (est.avisos.ver || 50) + 50; rotear(); }, 'sec')) : null,
       hist ? el('div', { class: 'acoes-fim' },
         btn('Apagar os lidos', () => fazer('avisos_apagar_lidos', {}, { nivel: 2, titulo: 'Apagar os avisos lidos', texto: 'Os avisos já lidos saem da Central de vez. Os não lidos ficam.', botao: 'Apagar os lidos', perigo: true }), 'perigo-sec')) : null,
-      el('p', { class: 'mudo peq', text: 'Em "Pede ação" fica o que espera você; o mesmo aviso repetido aparece uma vez, com as vezes. O que só conta o que aconteceu e o que você já leu vão para o Histórico. Os avisos ficam 90 dias. Alertas e falhas também chegam por e-mail. A falha avisa uma vez, de novo a cada 6 horas se continuar, e avisa que voltou a funcionar quando o mesmo caminho do workflow roda 3 vezes seguidas com sucesso. "Fechada" é a falha antiga, fechada por 6 horas sem repetir, sem a prova de que voltou. Para testar o e-mail e a notificação: Mais › Segurança, "Mandar alerta de teste".' })));
+      el('p', { class: 'mudo peq', text: 'Em "Pede ação" fica o que espera você; o mesmo aviso repetido aparece uma vez, com as vezes. O que só conta o que aconteceu e o que você já leu vão para o Histórico. Os avisos ficam 90 dias. A falha aparece uma vez, de novo a cada 6 horas se continuar, e mais uma como "Voltou a funcionar" quando o mesmo caminho do workflow roda 3 vezes seguidas com sucesso. "Fechada" é a falha antiga, fechada por 6 horas sem repetir, sem a prova de que voltou. Para testar o e-mail e a notificação: Mais › Segurança, "Mandar alerta de teste".' })));
 };
 // O "Lido" de um aviso (rxsync-sistema DEC-426, aviso_lido): nível 1, sem janela, porque não apaga nada; o "Desfazer" da
 // mensagem rápida volta o aviso para "Pede ação" (o servidor aceita até 15 minutos depois).
@@ -272,7 +272,7 @@ TELAS.leads = async (c, [visao, etapa]) => {
     leadAberto(l) ? el('div', { class: 'direita' },
       leadWa(l.telefone) ? el('a', { class: 'btn sec', href: leadWa(l.telefone), target: '_blank', rel: 'noopener noreferrer', text: 'WhatsApp' }) : null,
       l.estado === 'sem_resposta' ? btn('Já respondi', () => leadMarcar(l), 'fant') : null) : null));
-  const vazios = { sem_resposta: 'Nenhum lead esperando. Os novos chegam também por e-mail.', conversa: 'Nenhum lead em conversa.',
+  const vazios = { sem_resposta: 'Nenhum lead esperando.', conversa: 'Nenhum lead em conversa.',
     teste: 'Nenhuma clínica no teste grátis.', contratou: 'Nenhuma clínica contratou ainda.', encerrados: 'Nenhum lead encerrado nos prazos da Política.' };
   const subtitulos = { encerrados: 'não quis, pediu para parar, sem retorno, o teste terminou ou cancelou', teste: 'clínicas no teste grátis, com o fim do teste',
     contratou: 'clínicas que contrataram, com a situação de cada uma' };

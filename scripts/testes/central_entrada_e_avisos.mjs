@@ -8,20 +8,41 @@
 //       o "Já troquei no Asaas" na falha do e-mail de cobrança (DEC-401);
 //   3. Mais › Segurança: sem o cartão do app autenticador; o cartão das notificações explica como instalar (no navegador);
 //   4. Hoje: o cartão "Instale a Central no iPad", com "Agora não".
-// Uso (precisa do Playwright): node scripts/testes/central_entrada_e_avisos.mjs
+// Uso (precisa do Playwright): [RXSYNC_SISTEMA=../av-rxsync] node scripts/testes/central_entrada_e_avisos.mjs
+import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import { abrirNavegador, servirSite, CHAVES_LIGADAS, servidor, N8N, DADOS } from './apoio/central_simulado.mjs';
 // Os tipos que o workflow 02 grava e que a Central não sabia nomear (auditoria de 01/11/2026, FD-25): cada um tem rótulo.
 const TIPOS_02 = ['deploy_recusado', 'github_recusado', 'deploy_sem_prova', 'limpeza_falhou', 'coleta_recusada', 'lembrete_nao_saiu', 'link_conexao_nao_saiu', 'reenvio_sem_ip', 'encerramento_adiado',
   'contrato_sem_pagamento', 'contrato_parado', 'valor_nao_atualizado', 'recancelado', 'recancelamento_falhou', 'pedido_asaas_falhou', 'conversas_falhou', 'conversas_enviadas', 'pago_em_dobro',
-  'contatos_chatwoot_ficaram', 'contatos_antigos', 'taxa_recebida', 'chat_teto', 'chat_fora', 'saiu_do_teste', 'falha_nova', 'falha_continua', 'falha_voltou'];
+  'contatos_chatwoot_ficaram', 'contatos_antigos', 'taxa_recebida', 'chat_teto', 'chat_fora', 'saiu_do_teste', 'falha_nova', 'falha_continua', 'falha_voltou',
+  // rxsync-sistema DEC-520 (sql/298): os da lista única de avisos, e o "calada_<motivo>".
+  'calada_exemplo', 'golive_parado', 'numero_reservado', 'teste_volta_sem_dia', 'teste_volta_andou', 'falha_cliente', 'precisa_de_voce', 'congelamento', 'whatsapp_sem_codigo', 'whatsapp_continua_fora',
+  'whatsapp_religando', 'whatsapp_outro_numero', 'desconectar_falhou', 'dono_nao_confirmado', 'chat_atrasado', 'aviso_maria', 'pedido_chat', 'pedido_chat_equipe', 'central_tentativa', 'central_entrada',
+  'central_mudanca', 'central_erro', 'aviso_teste', 'ia_reserva', 'ia_voltou', 'ia_falhou', 'leitura_falhou_seguidas', 'ia_custo_mes', 'aviso_suspensao_nao_saiu', 'estorno', 'chave_asaas_recusada',
+  'asaas_producao', 'pix_fora_asaas', 'pix_cli904_nao_achada', 'pix_cli904_cadastro_diferente', 'pix_cli904_sql108', 'cli904_sql113', 'cli904_fica', 'email_nao_saiu', 'email_mes_gratis', 'email_avx',
+  'termos_nao_saiu', 'copia_banco', 'retomada_falhou', 'assinatura_recusada', 'caminho_inventado',
+  'falha_cobranca', 'email_cobranca_asaas', 'agenda_parada', 'banco_fora', 'pedido_demonstracao_teto', 'indicacao_movimento', 'exclusao_simulada',
+  'urgencia_nao_chegou', 'calada_inativa', 'calada_atribuida', 'calada_caixa_trocada', 'calada_sem_clinica'];
 // rxsync-sistema DEC-346 e DEC-349 (sql/189 e sql/192): as falhas com o estado em palavra ("Aberta", "Voltou a funcionar") e as vezes.
 const FALHAS = [{ id: 901, recebido_em: new Date(Date.now() - 3600000).toISOString(), categoria: 'falhas', tipo: 'falha_continua', cliente_id: '', texto: 'A falha continua: 20 - Clientes - Exemplo (erro), 4 vezes desde que abriu.', lido: true, estado: 'aberta', vezes: 4 },
   { id: 902, recebido_em: new Date(Date.now() - 7200000).toISOString(), categoria: 'falhas', tipo: 'falha_voltou', cliente_id: '', texto: 'Voltou a funcionar: 30 - Financeiro - Exemplo (erro).', lido: true, estado: 'voltou', vezes: 1 },
   { id: 903, recebido_em: new Date(Date.now() - 10800000).toISOString(), categoria: 'falhas', tipo: 'falha_voltou', cliente_id: '', texto: 'Voltou a funcionar: 41 - Site - Exemplo (erro).', lido: true, estado: 'resolvida', vezes: 1 },
   // rxsync-sistema DEC-401 (sql/217): a falha aberta do e-mail de cobrança que não foi ao Asaas fecha à mão.
   { id: 904, recebido_em: new Date(Date.now() - 1800000).toISOString(), categoria: 'falhas', tipo: 'falha_nova', cliente_id: '', texto: 'Falha nova: 24 - Clientes - Exemplo (sem o endereço do Asaas: Atualizar e-mail no Asaas (CLI-001)).', lido: true, estado: 'aberta', vezes: 1, fecha_a_mao: true }];
-const MAIS = Array.from({ length: 60 }, (_, i) => ({ id: 1000 + i, recebido_em: new Date(Date.now() - (3 + i) * 86400000).toISOString(), categoria: 'sistema', tipo: TIPOS_02[i % TIPOS_02.length], cliente_id: '', texto: 'Aviso antigo ' + (i + 1), lido: true }));
+const MAIS = Array.from({ length: TIPOS_02.length + 5 }, (_, i) => ({ id: 1000 + i, recebido_em: new Date(Date.now() - (3 + i) * 86400000).toISOString(), categoria: 'sistema', tipo: TIPOS_02[i % TIPOS_02.length], cliente_id: '', texto: 'Aviso antigo ' + (i + 1), lido: true }));
 let falhas = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if (!c) falhas++; return c; };
+// Com o rxsync-sistema ao lado (ou em RXSYNC_SISTEMA), todo tipo da lista única de avisos (rx_aviso_tipos, DEC-520) tem nome
+// na Central, sem depender da lista acima. Vale o último sql/ que define a função; sem a pasta ou sem a lista, nada a conferir.
+const SQL = path.join(process.env.RXSYNC_SISTEMA || fileURLToPath(new URL('../../../rxsync-sistema', import.meta.url)), 'sql');
+let lista = '';
+for (const a of fs.existsSync(SQL) ? fs.readdirSync(SQL).filter(x => /^\d{3}_.*\.sql$/.test(x)).sort() : [])
+  lista = fs.readFileSync(path.join(SQL, a), 'utf8').match(/FUNCTION rx_aviso_tipos\(\)[\s\S]*?\$\$([\s\S]*?)\$\$/)?.[1] || lista;
+if (lista) {
+  const fonte = fs.readFileSync(new URL('../../central/fonte/04_hoje.js', import.meta.url), 'utf8');
+  const nomes = new Function(fonte.slice(fonte.indexOf('const TIPOS = {'), fonte.indexOf('const CATEGORIAS')) + 'return TIPOS;')();
+  const tipos = [...lista.matchAll(/\('([a-z0-9_]+)', '(?:agora|emergencia|guardar|tecnico)'/g)].map(m => m[1]), sem = tipos.filter(t => !nomes[t]);
+  ok(tipos.length && !sem.length, `Avisos: os ${tipos.length} tipos da rx_aviso_tipos têm nome na Central` + (sem.length ? '; faltam: ' + sem.join(', ') : ''));
+} else console.log('- sem a rx_aviso_tipos ao lado: os tipos conferidos são só os da lista deste teste');
 const site = await servirSite(); const browser = await abrirNavegador();
 const chamadas = [];
 const respostas = {
