@@ -633,3 +633,14 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; } legend { padding: 0
   .linha.com-botao { flex-wrap: wrap; row-gap: var(--e-2); } .linha.com-botao > .tx { flex-basis: calc(100% - 44px - var(--e-3)); } .linha.com-botao > .btn { margin-left: calc(44px + var(--e-3)); }
   #pacConteudo > .controles > #pacFiltro { flex: 0 1 40%; } #pacConteudo > .controles > #pacBusca { flex: 1 1 60%; }
 }
+
+/* O detalhe de um ajuste, fechado (Conta › Assistente de gestão); o foco que só leva a leitura ao começo não desenha moldura */
+.mais-sobre { margin-top: var(--e-1); }
+.mais-sobre > summary { display: flex; align-items: center; gap: var(--e-2); width: fit-content; min-height: var(--alvo); font-size: var(--t-2); color: var(--primaria); cursor: pointer; list-style: none; }
+.mais-sobre > summary::-webkit-details-marker { display: none; }
+.mais-sobre > summary::after { content: ""; width: 6px; height: 6px; margin-top: -3px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); }
+.mais-sobre[open] > summary::after { transform: rotate(-135deg); margin-top: 3px; }
+.mais-sobre > .dica:first-of-type { margin-top: 0; }
+#primTela:focus-visible { outline: none; }
+/* Três ações no celular: a primeira na linha dela, as outras duas lado a lado */
+@media (max-width: 479px) { .acoes-rapidas .btn:first-child:nth-last-child(3) { flex-basis: 100%; } }

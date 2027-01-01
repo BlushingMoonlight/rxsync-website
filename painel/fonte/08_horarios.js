@@ -100,7 +100,7 @@ async function gradeSalvar() {
 tela('agenda/horarios/regras', {
   montar: () => [cabTela('Regras da agenda', { voltar: VOLTA_HOR, sub: 'Como a assistente calcula os horários livres. Salvo ao sair de cada campo.' }),
     blocoCampos(['duracao_padrao_min', 'buffer_min', 'antecedencia_minima_h', 'janela_agendamento_dias', 'fuso_horario']),
-    el('h2', { class: 'tit-bloco pilha', text: 'Agrupar pacientes' }), blocoCampos(['func_empilhamento'], { beneficio: 'A assistente oferece primeiro os horários colados às consultas já marcadas, para a agenda não ficar picada.' })]
+    el('div', { class: 'pilha' }, blocoCampos(['func_empilhamento'], { beneficio: 'A assistente oferece primeiro os horários colados às consultas já marcadas, para a agenda não ficar picada.' }))]
 });
 
 // ---------------------------------------------------------------- Médicos e tipos (D + C): a chave "Agenda por médico" no topo e a lista
