@@ -7,7 +7,7 @@ const NOMES_EVENTO = { entrada: 'Entrada', entrada_errada: 'Tentativa errada', b
   aviso_limitacao_franquia: 'Aviso de limitação da franquia', recurso_liberado: 'Recurso liberado', recurso_revogado: 'Liberação revogada', plano_trocado: 'Plano trocado', preco_especial: 'Preço especial',
   cobranca_proxima_data: 'Próxima cobrança mudada', cobranca_vencimento: 'Vencimento mudado', implantacao_isentar: 'Cobrança da implantação cancelada', pagamento_receber_dinheiro: 'Recebido em dinheiro',
   teste_estendido: 'Teste estendido', situacao_suspender: 'Suspensa', situacao_reativar: 'Reativada', situacao_pausar: 'Assistente pausada', situacao_retomar: 'Assistente retomada',
-  cancelamento_agendar: 'Cancelamento agendado', cancelamento_desfazer: 'Cancelamento desfeito', link_reenviado: 'Link reenviado', token_painel_novo: 'Acessos ao painel encerrados',
+  cancelamento_agendar: 'Cancelamento agendado', cancelamento_desfazer: 'Cancelamento desfeito', link_reenviado: 'Link reenviado', token_painel_novo: 'Acessos ao painel encerrados', entrada_bloqueada: 'Entrada bloqueada', entrada_liberada: 'Entrada liberada',
   cobranca_teste_cliente: 'Clínica de teste da cobrança', chave_api_limites: 'Limites da chave da API' };
 // O Pix combinado (DEC-226) diz se foi marcado ou desmarcado, pelo valor gravado no registro; o link reenviado diz qual,
 // pelo "link" que o servidor grava no detalhe ("painel" ou "conectar"; sem ele, fica "Link reenviado"; AF-8).

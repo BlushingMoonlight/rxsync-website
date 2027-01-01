@@ -134,6 +134,9 @@ const CASOS = [
   { acao: 'link_painel_reenviar', rota: F, abrirCom: () => menu('Reenviar o endereço do painel'), espera: C },
   { acao: 'conversas_enviar', rota: F, abrirCom: () => menu('Enviar os dados ao e-mail do cadastro'), espera: C },
   { acao: 'link_painel_novo', rota: F, abrirCom: () => menu('Encerrar todos os acessos'), nome: NOME, espera: C },
+  // A entrada no painel (rxsync-sistema DEC-570): bloquear e, na bloqueada, liberar; nível 2, sem digitar o nome.
+  { acao: 'cliente_bloquear', rota: F, abrirCom: () => menu('Bloquear a entrada'), espera: C },
+  { acao: 'cliente_desbloquear', rota: F, extra: { entrada_bloqueada_em: new Date().toISOString() }, abrirCom: () => menu('Liberar a entrada'), espera: C },
   { acao: 'cobranca_teste_definir', rota: F, abrirCom: () => menu('Usar como clínica de teste'), nome: NOME, espera: C },
   // Excluir e marcar clínicas (sql/086, DEC-190): de verdade encerra hoje (com o motivo); de teste, na hora; várias de teste pela lista
   { acao: 'cliente_marcar_teste', rota: F, abrirCom: () => menu('É uma clínica de teste'), nome: NOME, espera: C },
