@@ -140,7 +140,7 @@ ul.pontos li::before { top: 12px; }   /* o mesmo acerto do site.css, que esta p�
 .mt-fim .btn { margin-top: 10px; }
 .mt-link { background: none; border: 0; color: var(--primaria); font-weight: 500; min-height: 44px; padding: 6px 10px; font-size: var(--t-2); white-space: nowrap; }
 .mt-link:hover { text-decoration: underline; text-underline-offset: 3px; }
-.caixa-wa { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; font-size: var(--t-2); line-height: var(--l-2); color: var(--texto-2); cursor: pointer; }
+.caixa-wa { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; padding: 10px 0; margin: -10px 0; font-size: var(--t-2); line-height: var(--l-2); color: var(--texto-2); cursor: pointer; }   /* o toque de 44 px entra no vão dos vizinhos: o espaço é o mesmo com uma linha ou três */
 .caixa-wa input { width: 20px; height: 20px; margin: 0; flex-shrink: 0; accent-color: var(--primaria); }
 /* quem chega pelo link vê o título, a conversa e o campo de escrever de uma vez: o respiro de cima da seção fica atrás do topo */
 #teste-ao-vivo { scroll-margin-top: 20px; }
@@ -174,10 +174,9 @@ ul.pontos li::before { top: 12px; }   /* o mesmo acerto do site.css, que esta p�
   .momento { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: 48px; padding: 36px 0; }
 }
 @media (min-width: 1024px) {
-  .momentos { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 56px; }
-  .momento { border: 0; border-left: 1px solid var(--borda); padding: 4px 32px; align-content: start; gap: 28px; }
-  .momento:first-child { padding: 4px 32px 4px 0; border: 0; }
-  .momento:last-child { padding-right: 0; }
+  .momentos { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 48px; margin-bottom: 56px; }   /* o vão da lista de baixo, com o fio no meio: as três conversas têm a mesma largura */
+  .momento, .momento:first-child { position: relative; border: 0; padding: 4px 0; align-content: start; gap: 28px; }
+  .momento + .momento::before { content: ""; position: absolute; inset: 0 auto 0 -24px; width: 1px; background: var(--borda); }
   .momento-txt { min-height: 84px; }
 }
 
@@ -287,7 +286,7 @@ input[type=range] { display: block; width: 100%; height: 32px; margin: 2px 0 0; 
   .faq-tab[aria-selected="true"] { background: none; border-left-color: var(--primaria); }
   .faq-panel, .faq-mais { grid-column: 2; }
   .faq-item > button { font-size: var(--t-bloco); }
-  .faq-panel .faq-item:first-child > button { padding-top: 6px; min-height: 48px; }
+  .faq-panel .faq-item:first-child > button { padding-top: calc((44px - 1.4em) / 2); min-height: 48px; }   /* na linha da primeira aba, que tem 44 px */
 }
 
 /* ---------------------------------------------------------------- a chamada final e o pedido de demonstração */
