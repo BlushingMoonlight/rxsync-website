@@ -70,7 +70,7 @@ const paginaIa = (k, titulo, sub, corpo) => tela('assistente/' + k, { montar: ()
 GRUPOS_IA.forEach(([, itens]) => itens.forEach(([k, t, , sub]) => { if (!['automaticas', 'limites', 'funcoes', 'faq'].includes(k)) paginaIa(k, t, sub, () => blocoCampos(CAMPOS_DA(k))); }));
 paginaIa('limites', 'Limites', 'Assuntos e palavras que a assistente evita, e números que ela não responde.', () => [blocoCampos(['func_regras_linguagem']),
   el('div', { class: 'dependente pilha', 'data-depende': 'func_regras_linguagem' }, blocoCampos(['restricoes', 'nunca_dizer'])),
-  el('h2', { class: 'tit-bloco pilha', text: 'Números que ela não responde' }), blocoCampos(['numeros_sem_ia'])]);
+  el('div', { class: 'pilha' }, blocoCampos(['numeros_sem_ia']))]);
 // Mensagens automáticas: lembretes num controle só (decisão 7: func_lembretes e os horários), pesquisa, retorno e convites.
 // A retomada da conversa parada saiu (rxsync-sistema DEC-272): a assistente nunca puxa conversa sozinha.
 const lembretesLigados = () => ligado('func_lembretes') && String(VAL.lembrete_horarios || '').trim() !== 'nao';
@@ -85,7 +85,7 @@ paginaIa('automaticas', 'Mensagens automáticas', 'O que a assistente envia sozi
   } });
   hid.setAttribute('data-campo', 'lembretes');
   const horarios = el('div', { class: 'dependente' + (lembretesLigados() ? '' : ' oculto'), 'data-lembretes': '' }, campoEl('lembrete_horarios'));
-  return [el('h2', { class: 'tit-bloco', text: 'Lembretes de consulta' }), el('div', { class: 'cartao campos bloco' }, el('div', { class: 'chave-linha', id: 'fld_lembretes' }, el('div', { class: 'tx' },
+  return [el('div', { class: 'cartao campos bloco' }, el('div', { class: 'chave-linha', id: 'fld_lembretes' }, el('div', { class: 'tx' },
     el('div', { class: 't1' }, 'Lembretes de consulta', el('span', { class: 'estado-campo', 'data-estado-campo': 'func_lembretes' })), el('p', { class: 'dica', text: 'Mensagem antes da consulta, pedindo a confirmação de presença, para reduzir faltas.' })), sw, hid), horarios),
     el('h2', { class: 'tit-bloco pilha', text: 'Pesquisa de satisfação e avaliação no Google' }), blocoCampos(['pesquisa_ativa', 'pesquisa_horas', 'link_avaliacao_google'], { beneficio: 'Depois da consulta, a assistente pede uma nota e convida o paciente a avaliar a clínica no Google.' }),
     el('h2', { class: 'tit-bloco pilha', text: 'Retorno e convites' }), blocoCampos(['func_retorno', 'retorno_prazo_dias', 'func_reativacao', 'reativacao_dias', 'relac_limite_dia'], { beneficio: 'A assistente avisa quem passou do prazo de retorno e convida quem não volta há um tempo.' })];

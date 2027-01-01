@@ -401,12 +401,19 @@ function nomeAssistente() {
   const m = String(VAL.saudacao || '').match(NOME_DIZ), n = m ? m[2] : '';
   return n && !NOME_NAO.test(n) && !semAcento(String(VAL.nome_exibicao || '').trim().slice(0, 80)).split(/[^a-z0-9]+/).includes(semAcento(n)) ? n : '';
 }
+// O detalhe que só interessa a quem procura, fechado embaixo do ajuste.
+const maisSobre = (titulo, linhas) => el('details', { class: 'mais-sobre' }, el('summary', { text: titulo }), linhas.map(t => el('p', { class: 'dica', text: t })));
+const oQueMuda = () => maisSobre('O que ele pode mudar', [
+  'Na agenda: marca, remarca, bloqueia horários (“dia 20 não vou atender”) e muda a grade (“quarta não atendo mais de manhã”).',
+  'Nos ajustes: o que a assistente sabe e faz (“a consulta agora custa R$\u00a0380”), as regras da agenda e as mensagens automáticas.',
+  sem('assistente_dono') ? 'No plano Gestão, também avisa pacientes.' : 'Também avisa os pacientes do dia (“vou atrasar 30 minutos”).',
+  'Só no painel, sem ele: este assistente, o link de pagamento, o telefone de urgência, o WhatsApp dos avisos, o e-mail da conta, o responsável técnico, a equipe, o plano e o WhatsApp da clínica.']);
 function comoChamar() {
   const n = nomeAssistente(), ex = n || 'Assistente';
   return el('div', { class: 'como-chamar', id: 'comoChamar' }, el('strong', { text: 'Como chamar pelo WhatsApp' }),
     el('p', { text: 'Pelo WhatsApp da clínica, ele só responde à mensagem que começa com ' + (n ? '“' + n + '” ou “assistente”' : '“assistente”') + ', por texto ou áudio. Exemplo: “' + ex + ', como está a agenda de amanhã?”' }),
     el('p', { text: 'Se ele perguntar algo, responda logo em seguida, em até 10 minutos, sem repetir o nome. Para encerrar, escreva “pare”.' }),
-    el('p', { text: 'O resto ele ignora: esses números podem conversar com a clínica sem receber resposta dele e sem gastar as perguntas do dia. O áudio é transcrito para saber se ele foi chamado.' }),
+    maisSobre('Mensagens sem o nome', ['O resto ele ignora: esses números podem conversar com a clínica sem receber resposta dele e sem gastar as perguntas do dia. O áudio é transcrito para saber se ele foi chamado.']),
     el('p', { class: 'dica', text: n ? 'O nome é o da “Primeira mensagem” da clínica.' : 'Para chamar por um nome, escreva na “Primeira mensagem” algo como “Aqui é a Rúbia, assistente virtual da clínica”.' }),
     el('button', { class: 'link', type: 'button', 'data-ir': 'assistente/conversa', text: 'Assistente › Jeito de conversar' }));
 }
@@ -416,10 +423,10 @@ function comoChamarPor() {
 }
 AO_SALVAR.push(k => { if (k === 'saudacao' || k === 'nome_exibicao') comoChamarPor(); });
 tela('conta/gestao', {
-  montar: () => [cabTela('Assistente de gestão', { voltar: VOLTA_CONTA, sub: 'Converse com ele pelo balão, no canto de baixo: pergunte sobre a agenda e os resultados. Se você permitir, ele também marca, remarca, bloqueia horários ("dia 20 não vou atender"), muda a grade ("quarta não atendo mais de manhã"), atualiza o que a assistente diz aos pacientes ("a consulta agora custa R$\u00a0380")' + (sem('assistente_dono') ? '.' : ' e avisa os pacientes do dia ("vou atrasar 30 minutos").') }),
+  montar: () => [cabTela('Assistente de gestão', { voltar: VOLTA_CONTA, sub: 'Converse com ele pelo balão, no canto de baixo: pergunte sobre a agenda e os resultados ou, se você permitir, peça mudanças.' }),
     blocoCampos(CAMPOS_DA('gestao'), { oQue: 'o assistente de gestão e os números autorizados', beneficio: 'Pergunte e peça mudanças também pelo seu WhatsApp, sem abrir o painel, e receba o resumo do dia.' }),
     el('p', { class: 'legenda pilha', text: 'Até ' + (Number(REC && REC.assistente_limite_dia) || 20) + ' perguntas por dia. Elas não contam na franquia de mensagens.' })],
-  entrar: () => { dependenciasAplicar(); comoChamarPor(); }
+  entrar: () => { dependenciasAplicar(); comoChamarPor(); const c = document.querySelector('#fld_dono_pode_editar > .tx'); if (c && !c.querySelector('.mais-sobre')) c.append(oQueMuda()); }
 });
 const READONLY = [['razao_social', 'Razão social'], ['cnpj', 'CNPJ'], ['representante_nome', 'Representante'], ['representante_cpf', 'CPF do representante'], ['endereco_faturamento', 'Endereço de faturamento'], ['plano', 'Plano'], ['valor_mensal', 'Valor'], ['numero_whatsapp', 'WhatsApp que a assistente atende']];
 // O que mudou no painel (entrega 3, a troca): onde ficou cada coisa do painel de antes. Nada muda no servidor.
