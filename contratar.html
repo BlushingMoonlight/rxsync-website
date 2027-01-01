@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ap/mgTdOcRZLn2hC8UM4LIyII0HO/yVdMGym6l6G+8g=' 'self' https://*.googletagmanager.com; style-src 'sha256-5NFz5rnq8SCfyHVVls4FVqGweuZjhhB6bYLh90NSECQ=' 'self'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ap/mgTdOcRZLn2hC8UM4LIyII0HO/yVdMGym6l6G+8g=' 'self' https://*.googletagmanager.com; style-src 'sha256-QS4PfqDcW0jMYPQ4jKJBMxibV8H978ioLt37hI37hPo=' 'self'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icones/rxsync-32.png">
@@ -71,6 +71,7 @@
   .isca { position: absolute; left: -9999px; opacity: 0; height: 0; overflow: hidden; }
   .pe-pagina { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--e-4); text-align: center; padding: 0 var(--e-5) var(--e-8); }
   .pe-pagina p { flex-basis: 100%; margin: 0; text-wrap: balance; font-size: var(--t-peq); line-height: var(--l-peq); color: var(--texto-2); }
+  @media (max-width: 479px) { .pe-sep { display: none; } .pe-cnpj { display: block; } }
   .pe-pagina button { font-size: var(--t-peq); line-height: var(--l-peq); color: var(--texto-2); }
   [hidden] { display: none !important; }
   @media (min-width: 768px) { .fundo-f { padding-top: var(--e-10); } .cartao-f { padding: var(--e-8); } }
@@ -94,7 +95,7 @@
     <!-- D1. Criar a conta: o nome, o e-mail, o WhatsApp da clínica e o aceite único; sem plano, sem CPF ou CNPJ, sem senha. -->
     <section id="d1">
       <h1>Comece os 7 dias grátis</h1>
-      <p class="sub">Sem cartão e sem plano para escolher agora. São 3 passos: a conta, a clínica e o WhatsApp.</p>
+      <p class="sub">Sem cartão e sem plano para escolher agora. São&nbsp;3&nbsp;passos: a conta, a clínica e o WhatsApp.</p>
       <!-- rxsync-sistema DEC-299: o link de indicação (?indicacao=) só mostra esta linha e repassa o código; a página não consulta o código nem diz quem indicou (Q-IND-8). -->
       <p class="sub" id="indicacaoLinha" hidden>Você chegou pela indicação de uma clínica cliente: 15% de desconto na primeira mensalidade, se continuar depois do teste.</p>
       <form id="formConta" novalidate>
@@ -126,7 +127,7 @@
     <section id="d2" hidden>
       <button class="voltar" type="button" id="btnVoltarD1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Voltar</button>
       <h1>Confira o seu e-mail</h1>
-      <p class="sub">Mandamos um código de 6 dígitos para <strong class="quebra" id="emailMostrado"></strong>. Ele vale por 15 minutos.</p>
+      <p class="sub">Mandamos um código de 6&nbsp;dígitos para <strong class="quebra" id="emailMostrado"></strong>. Ele vale por 15&nbsp;minutos.</p>
       <form id="formCodigo" novalidate>
         <div class="cf-campo"><label for="codigo">Código do e-mail</label><input class="entrada codigo" id="codigo" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7"></div>
         <div id="msgCodigo" role="alert"></div>
@@ -145,7 +146,7 @@
 </main>
 
 <footer class="pe-pagina">
-  <p>RXSync Tecnologia e Automação em Saúde · CNPJ&nbsp;52.970.673/0001-78</p>
+  <p>RXSync Tecnologia e Automação em Saúde<span class="pe-sep"> · </span><span class="pe-cnpj">CNPJ&nbsp;52.970.673/0001-78</span></p>
   <button type="button" class="link" data-chat-menu>Falar no chat</button>
   <button type="button" class="link" data-cookies>Preferências de cookies</button>
 </footer>

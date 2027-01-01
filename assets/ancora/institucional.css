@@ -73,6 +73,7 @@ div.menu-m.aberto { display: block; position: absolute; left: 0; right: 0; top: 
 
 /* a versão do documento, na Política e no /termos/, logo abaixo do topo e perto do cartão (o -24 px desconta o respiro dele) */
 .doc-versao { box-sizing: border-box; max-width: 56rem; margin: 0 auto -24px; padding: 24px 20px 0; font-size: var(--t-2); line-height: var(--l-2); color: var(--texto-2); }
+@media (min-width: 640px) and (max-width: 959px) { .doc-versao, .doc-versao + main { padding-left: 32px; padding-right: 32px; } }   /* a margem do topo */
 
 /* ---------------------------------------------------------------- a janela do produto: a tela do painel */
 .janela { margin: 0; border-radius: var(--r-cartao); overflow: hidden; background: var(--superficie); box-shadow: var(--sombra-produto); position: relative; }

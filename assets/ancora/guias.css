@@ -77,6 +77,7 @@ img { max-width: 100%; height: auto; display: block; }
 .p-resposta-curta, .p-na-rxsync, .p-aviso { margin-top: var(--e-6); padding: var(--e-4) var(--e-5); border-radius: var(--r-cartao); }
 .p-resposta-curta > p + p, .p-na-rxsync > p + p, .p-aviso > p + p { margin-top: var(--e-3); }
 .p-resposta-curta { background: var(--superficie-2); border: 1px solid var(--borda); }
+.p-na-rxsync, .p-aviso { border: 1px solid transparent; }   /* o texto na mesma margem da "Resposta curta", que tem fio */
 .p-na-rxsync { background: var(--primaria-suave); }
 .p-na-rxsync .p-rotulo { color: var(--primaria); }
 .p-aviso { background: var(--atencao-fundo); color: var(--texto); }
@@ -126,12 +127,13 @@ img { max-width: 100%; height: auto; display: block; }
 .guias-cab h1 { font-size: var(--guia-h1); line-height: var(--guia-h1-l); }
 .guias-cab > p { margin-top: var(--e-3); color: var(--texto-2); }
 .temas ul { list-style: none; display: flex; flex-wrap: wrap; gap: var(--e-2); margin: var(--e-5) 0 0; padding: 0; }
-.temas a { display: inline-flex; align-items: center; min-height: var(--alvo); padding: 0 var(--e-4); border: 1px solid var(--borda-campo); border-radius: var(--r-capsula); color: var(--texto); text-decoration: none; font-size: var(--t-2); font-weight: 500; }
+.temas a { display: inline-flex; align-items: center; min-height: var(--alvo); padding: 0 var(--e-4); border: 1px solid var(--borda-campo); border-radius: var(--r-botao); color: var(--texto); text-decoration: none; font-size: var(--t-2); font-weight: 500; }
 .temas a:hover { border-color: var(--primaria); color: var(--primaria); }
 .tema { margin-top: var(--e-10); scroll-margin-top: var(--e-6); }
 .tema h2 { font-size: var(--guia-h2); line-height: var(--guia-h2-l); }
 @media (min-width: 768px) { .tema .cartoes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1100px) { .tema .cartoes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.guias-pagina .p-chamada { max-width: var(--guia-leitura); }
+/* a chamada final acaba na borda de um cartão: a faixa toda, ou duas das três colunas */
+@media (min-width: 1100px) { .guias-pagina .p-chamada { width: calc((100% - 2 * var(--e-4)) / 3 * 2 + var(--e-4)); } }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
