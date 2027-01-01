@@ -189,7 +189,7 @@ export const NIVEIS = { cliente_editar_assistente: 1, cliente_editar_configuraco
   // excluir e marcar clínicas (sql/086, DEC-190; o e-mail de entrada do dono e a modalidade vão pelo cliente_editar_cadastro desde o sql/093)
   cliente_excluir: 3, cliente_excluir_lote: 3, cliente_marcar_teste: 3,
   // congelar, renovar, reativar e o cadastro numa folha só (sql/093, DEC-205 e DEC-206)
-  cliente_congelar: 3, cliente_congelar_renovar: 2, cliente_descongelar: 3, cliente_editar_cadastro: 2,
+  cliente_congelar: 3, cliente_congelar_renovar: 2, cliente_descongelar: 3, cliente_editar_cadastro: 2, cliente_bloquear: 2, cliente_desbloquear: 2,
   // o "Vale" e o "Não vale" das indicações (sql/147, DEC-297): nível 1, com o motivo
   indicacao_marcar: 1 };
 // Os preços da IA (sql/239, DEC-429), que a folha "Mudar o preço" traz preenchidos.

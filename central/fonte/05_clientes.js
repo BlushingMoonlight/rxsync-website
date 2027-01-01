@@ -203,6 +203,9 @@ function abaGeral(c, x) {
   if (ehTesteCobranca(x)) avisos.push(el('div', { class: 'aviso atencao' }, icone('alerta'), el('div', {}, el('b', { text: 'Clínica de teste da cobrança. ' }), 'Plano, cobrança e situação mudam mesmo com as chaves desligadas.')));
   if (x.status === 'Suspenso') avisos.push(el('div', { class: 'aviso perigo' }, icone('alerta'), el('div', {}, el('b', { text: 'Suspensa' + (x.suspenso_em ? ' desde ' + fmtData(x.suspenso_em) : '') + '. ' }),
     x.suspensao_motivo === 'equipe' ? 'Pela equipe: só volta pela Central.' : 'Por inadimplência: volta sozinha quando pagar.')));
+  // rxsync-sistema DEC-570 (sql/333): ninguém da clínica entra no painel até a Central liberar, em Ações.
+  if (x.entrada_bloqueada_em) avisos.push(el('div', { class: 'aviso perigo' }, icone('alerta'), el('div', {}, el('b', { text: 'Entrada bloqueada desde ' + fmtHora(x.entrada_bloqueada_em) + '. ' }),
+    'Ninguém da clínica entra no painel. Para liberar, toque em Ações.')));
   // rxsync-sistema DEC-206 (sql/093): congelada (sem cobrança, painel nem assistente; os dados ficam). Renovar ou reativar em Ações.
   if (x.congelado) avisos.push(el('div', { class: 'aviso info' }, icone('info'), el('div', {}, el('b', { text: 'Congelada desde ' + fmtData(x.congelado.desde) + ' até ' + fmtData(x.congelado.ate) + '. ' }),
     'Sem cobrança, painel e assistente; os dados ficam. Para renovar ou reativar, toque em Ações.')));
@@ -565,6 +568,8 @@ function menuAcoes(x) {
     }
     if (x.cancelar_em) item('Desfazer o cancelamento', 'A clínica recebe um e-mail.', () => fazer('cancelamento_desfazer', { cliente_id: x.cliente_id }, { titulo: 'Desfazer o cancelamento de ' + x.nome, linhas: [['Cancelamento', fmtData(x.cancelar_em), '(nenhum)']], ok: 'Cancelamento desfeito.' }));
   }
+  if (x.entrada_bloqueada_em) item('Liberar a entrada', 'A clínica volta a entrar no painel.', () => fazer('cliente_desbloquear', { cliente_id: x.cliente_id }, { titulo: 'Liberar a entrada de ' + x.nome,
+    linhas: [['Entrada no painel', 'bloqueada', 'liberada']], texto: 'A clínica entra de novo com o e-mail e o código. Nenhum e-mail vai para ela.', ok: 'Entrada liberada.' }));
   // 3) Os perigosos, depois de uma linha.
   const antesPerigosos = itens.length;
   if (ehLead(x.cliente_id)) item('Marcar como perdido', 'Sai dos leads, com o motivo. Se a pessoa voltar a escrever, ela volta sozinha.', doLead(crmPerder), true);
@@ -580,6 +585,11 @@ function menuAcoes(x) {
     if (!x.cancelar_em && st !== 'Cancelado') item('Agendar o cancelamento', 'Nível 3. No dia, o 31 cancela a assinatura e desconecta o WhatsApp.', () => fazer('cancelamento_agendar', { cliente_id: x.cliente_id }, { titulo: 'Agendar o cancelamento de ' + x.nome, nome: x.nome, botao: 'Agendar o cancelamento', ok: 'Cancelamento agendado.',
       texto: 'A clínica recebe um e-mail agora.', campos: [{ k: 'data', rot: 'Data', tipo: 'date', min: somaDias(hojeISO(), 1), obrig: true }, MOTIVO] }), true);
   }
+  // rxsync-sistema DEC-570 (sql/333): a conta suspeita, num toque e um Confirmar. Não apaga nada e dá para liberar depois.
+  if (!x.entrada_bloqueada_em && !['Excluir agora', 'Dados apagados'].includes(st)) item('Bloquear a entrada', 'Nível 2. Quem está no painel sai e ninguém da clínica entra, até você liberar.', () => fazer('cliente_bloquear', { cliente_id: x.cliente_id }, {
+    titulo: 'Bloquear a entrada de ' + x.nome, botao: 'Bloquear', perigo: true, ok: 'Entrada bloqueada.',
+    texto: 'Use numa conta suspeita. Nada é apagado e nenhum e-mail vai para a clínica. A assistente e a cobrança não mudam: para parar a assistente, use "Suspender".',
+    linhas: [['Entrada no painel', 'liberada', 'bloqueada'], ['Quem está no painel', 'dentro', 'sai']] }), true);
   if (ligada('editar_links')) {
     item('Encerrar todos os acessos', 'Nível 3. Quem está no painel sai e os aparelhos lembrados não valem mais.', () => fazer('link_painel_novo', { cliente_id: x.cliente_id }, { titulo: 'Encerrar todos os acessos ao painel', nome: x.nome, botao: 'Encerrar os acessos',
       linhas: [['Quem está no painel', 'dentro', 'sai'], ['Aparelhos lembrados', 'valem', 'não valem mais']], texto: 'Use se alguém que não devia está com acesso. A senha continua a mesma, e a clínica recebe um e-mail avisando.' }), true);
