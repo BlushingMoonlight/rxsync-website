@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1gdM1k27xI1Siy3bNDzPXTgag+Tqg4HlXfbwaMCy+I4=' 'self' https://*.googletagmanager.com; style-src 'sha256-npp/cfX5IQ/5gBPYHIti7v12NsAD7TFKAlBNYIlWbKA=' 'self'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1gdM1k27xI1Siy3bNDzPXTgag+Tqg4HlXfbwaMCy+I4=' 'self' https://*.googletagmanager.com; style-src 'sha256-NvrJCninYtMELYSjDSCV2XqEAzHa9jgcM13gnbEzx4M=' 'self'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="only light">
     <meta name="theme-color" content="#FFFFFF">
@@ -99,6 +99,7 @@ div.menu-m.aberto { display: block; position: absolute; left: 0; right: 0; top: 
 @media (max-width: 767px) { #topo .topo-cta { display: none; } #topo.mostrar-cta .topo-cta { display: inline-flex; } }
 @media (max-width: 359px) { .topo .topo-cta, #topo.mostrar-cta .topo-cta { display: none; } }   
 .doc-versao { box-sizing: border-box; max-width: 56rem; margin: 0 auto -24px; padding: 24px 20px 0; font-size: var(--t-2); line-height: var(--l-2); color: var(--texto-2); }
+@media (min-width: 640px) and (max-width: 959px) { .doc-versao, .doc-versao + main { padding-left: 32px; padding-right: 32px; } }   
 .janela { margin: 0; border-radius: var(--r-cartao); overflow: hidden; background: var(--superficie); box-shadow: var(--sombra-produto); position: relative; }
 .janela img { display: block; width: 100%; height: auto; }
 .rodape { background: var(--fundo); color: var(--texto-2); border-top: 1px solid var(--borda); padding: 48px 0 32px; font-size: var(--t-2); line-height: var(--l-2); }
@@ -226,12 +227,14 @@ a.btn, button.btn { min-height: var(--alvo-principal); }
   .planos-cab { max-width: none; display: flex; align-items: end; justify-content: space-between; gap: 48px; }
   .ciclo-lugar { margin: 0; flex: none; }
   .comparar th, .comparar td { font-size: var(--t-corpo); line-height: var(--l-corpo); padding: 14px 12px; }
+  .comparar thead th:not(:first-child) { width: 14.5%; }
 }
 @media (min-width: 700px) and (max-width: 1023px) {
   .plano { display: grid; grid-template-columns: minmax(0, 1fr) 308px; column-gap: 40px; padding: 28px 28px 20px; }
   .plano > * { grid-column: 1; }
   .plano > h3 { justify-content: flex-start; }
   .plano > .preco { grid-column: 2; grid-row: 1; margin: -10px 0 0; }
+  .plano > .preco:has(.val:only-child) { margin: -5px 0; align-self: center; }   
   .plano > .preco-sub { grid-column: 2; grid-row: 2; }
   .plano > .btn { grid-column: 2; grid-row: 3; }
   .plano > .dobra { grid-row: 3; align-self: end; }
@@ -367,7 +370,7 @@ ul.pontos li::before { top: 12px; }
 .mt-fim .btn { margin-top: 10px; }
 .mt-link { background: none; border: 0; color: var(--primaria); font-weight: 500; min-height: 44px; padding: 6px 10px; font-size: var(--t-2); white-space: nowrap; }
 .mt-link:hover { text-decoration: underline; text-underline-offset: 3px; }
-.caixa-wa { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; font-size: var(--t-2); line-height: var(--l-2); color: var(--texto-2); cursor: pointer; }
+.caixa-wa { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; padding: 10px 0; margin: -10px 0; font-size: var(--t-2); line-height: var(--l-2); color: var(--texto-2); cursor: pointer; }   
 .caixa-wa input { width: 20px; height: 20px; margin: 0; flex-shrink: 0; accent-color: var(--primaria); }
 #teste-ao-vivo { scroll-margin-top: 20px; }
 .mt-avista .rxc-chat, .mt-avista .rxc-dica { visibility: hidden; }
@@ -396,10 +399,9 @@ ul.pontos li::before { top: 12px; }
   .momento { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: 48px; padding: 36px 0; }
 }
 @media (min-width: 1024px) {
-  .momentos { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 56px; }
-  .momento { border: 0; border-left: 1px solid var(--borda); padding: 4px 32px; align-content: start; gap: 28px; }
-  .momento:first-child { padding: 4px 32px 4px 0; border: 0; }
-  .momento:last-child { padding-right: 0; }
+  .momentos { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 48px; margin-bottom: 56px; }   
+  .momento, .momento:first-child { position: relative; border: 0; padding: 4px 0; align-content: start; gap: 28px; }
+  .momento + .momento::before { content: ""; position: absolute; inset: 0 auto 0 -24px; width: 1px; background: var(--borda); }
   .momento-txt { min-height: 84px; }
 }
 .tour-abas { display: none; }
@@ -498,7 +500,7 @@ input[type=range] { display: block; width: 100%; height: 32px; margin: 2px 0 0; 
   .faq-tab[aria-selected="true"] { background: none; border-left-color: var(--primaria); }
   .faq-panel, .faq-mais { grid-column: 2; }
   .faq-item > button { font-size: var(--t-bloco); }
-  .faq-panel .faq-item:first-child > button { padding-top: 6px; min-height: 48px; }
+  .faq-panel .faq-item:first-child > button { padding-top: calc((44px - 1.4em) / 2); min-height: 48px; }   
 }
 .final-grid { display: grid; gap: 40px; }
 .final .btn-prim { margin-top: 24px; width: 100%; }
@@ -961,7 +963,7 @@ input[type=range] { display: block; width: 100%; height: 32px; margin: 2px 0 0; 
             <p id="mtErro" class="erro-form hidden" role="alert"></p>
             <button type="submit" id="mtBtn" class="btn btn-prim btn-full">Continuar o teste</button>
             <button type="button" id="mtRecusar" class="mt-link">Prefiro não informar</button>
-            <p class="privac"><span>Não escreva dados de saúde de verdade. O teste é apagado em até 90 dias. Veja a <a href="/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></p>
+            <p class="privac"><span>Não escreva dados de saúde de verdade. O teste é apagado em até 90 dias. Veja&nbsp;a&nbsp;<a href="/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></p>
           </form>
         </div>
         <div class="mt-sug" id="mtSug" role="group" aria-label="Sugestões para começar">
@@ -1005,7 +1007,7 @@ input[type=range] { display: block; width: 100%; height: 32px; margin: 2px 0 0; 
         <div class="momento-txt"><h3>Responde na hora</h3><p>Valores, convênios e horários, também à noite e no feriado.</p></div>
         <div class="falas" role="img" aria-label="Exemplo de conversa: às 20h14, o paciente pergunta o valor da consulta e a assistente responde com o preço e as formas de pagamento."><p class="falas-dia">20:14</p>
           <div class="b b-out">Boa noite! Quanto é a primeira consulta? Aceitam cartão?</div>
-          <div class="b b-in">A primeira consulta é R$&nbsp;380, e o retorno em até 30 dias é sem custo. Pode ser no Pix, no débito ou no crédito em até 3 vezes. Quer ver os horários?</div></div>
+          <div class="b b-in">A primeira consulta é R$&nbsp;380, e o retorno em até 30 dias é sem custo. Pode ser no Pix, no débito ou no crédito em até 3&nbsp;vezes. Quer ver os horários?</div></div>
       </article>
       <article class="momento">
         <div class="momento-txt"><h3>Lembra e confirma</h3><p>O lembrete sai no horário que você escolher.</p></div>
@@ -1091,7 +1093,7 @@ input[type=range] { display: block; width: 100%; height: 32px; margin: 2px 0 0; 
         <article class="recurso"><h4>Resultados com gráficos</h4><p>Conversas, consultas marcadas, confirmações, cancelamentos e tempo da 1ª resposta.</p></article>
         <article class="recurso"><h4>Agenda no painel</h4><p>A mesma que a recepção usa.</p></article>
         <article class="recurso"><h4>O que a assistente responde</h4><p>Mudou um valor ou um horário, você altera e a assistente já responde com a informação nova.</p></article>
-        <article class="recurso"><h4>Assistente de gestão</h4><p>Pergunte sobre a agenda, peça para bloquear horários ou mudar um preço. Antes de mudar algo, ele mostra o que vai mudar e pede a sua confirmação, e dá para desfazer por 24 horas. No plano Gestão, também pelo seu WhatsApp, com o resumo da agenda no horário que você escolher.</p></article>
+        <article class="recurso"><h4>Assistente de gestão</h4><p>Pergunte sobre a agenda, peça para bloquear horários ou mudar um preço. Antes de mudar algo, ele mostra o que vai mudar e pede a sua confirmação, e dá para desfazer por 24&nbsp;horas. No plano Gestão, também pelo seu WhatsApp, com o resumo da agenda no horário que você escolher.</p></article>
       </div></div>
     </details>
   </div>
@@ -1135,7 +1137,7 @@ input[type=range] { display: block; width: 100%; height: 32px; margin: 2px 0 0; 
       </article>
       <article class="numero">
         <h3>De 21% para 15%</h3>
-        <p>de faltas com lembrete por mensagem, numa revisão de 21 estudos (2016).</p>
+        <p>de faltas com lembrete por mensagem, numa revisão de 21&nbsp;estudos (2016).</p>
         <p class="fonte">Fonte: <a href="https://bmjopen.bmj.com/content/6/10/e012116" target="_blank" rel="noopener">BMJ Open</a></p>
       </article>
     </div>
@@ -1150,7 +1152,7 @@ input[type=range] { display: block; width: 100%; height: 32px; margin: 2px 0 0; 
     </div>
     <ol class="passos">
       <li class="passo"><span class="n">1</span><h3>Crie a conta</h3><p>Nome, e-mail e WhatsApp da clínica. Leva poucos minutos.</p></li>
-      <li class="passo"><span class="n">2</span><h3>Conte sobre a clínica</h3><p>Um formulário guiado, de cerca de 10 minutos. Se quiser, o responsável técnico registra a aprovação ali mesmo.</p></li>
+      <li class="passo"><span class="n">2</span><h3>Conte sobre a clínica</h3><p>Um formulário guiado, de cerca de 10&nbsp;minutos. Se quiser, o responsável técnico registra a aprovação ali mesmo.</p></li>
       <li class="passo"><span class="n">3</span><h3>Conecte o WhatsApp</h3><p>Leia um QR Code com o celular da clínica. Antes, você pode testar.</p></li>
     </ol>
     <div class="acoes-par pilha">
@@ -1178,14 +1180,14 @@ input[type=range] { display: block; width: 100%; height: 32px; margin: 2px 0 0; 
           <div class="linhas duas">
             <article class="recurso"><h4>Só o administrativo</h4><p>Não interpreta exames, não orienta tratamento e passa para a equipe o que precisa do profissional.</p></article>
             <article class="recurso"><h4>Resolução CFM nº 2.454/2026</h4><p>A Resolução CFM nº 2.454/2026 classifica a IA de agendamento como de baixo risco (Anexo II). A assistente se apresenta como atendimento automatizado e cuida só do administrativo. Nas outras áreas da saúde, valem também as regras do seu conselho.</p></article>
-            <article class="recurso"><h4>LGPD</h4><p>Pela LGPD, a clínica é a controladora e a RXSync, a operadora: usamos os dados só para prestar o serviço. Eles são apagados 15 dias depois do fim do contrato ou do teste.</p></article>
+            <article class="recurso"><h4>LGPD</h4><p>Pela LGPD, a clínica é a controladora e a RXSync, a operadora: usamos os dados só para prestar o serviço. Eles são apagados 15&nbsp;dias depois do fim do contrato ou do teste.</p></article>
             <article class="recurso"><h4>IA com transferência informada</h4><p>Só o trecho necessário da conversa vai ao provedor de IA, no exterior, como dizem os Termos e a Política de Privacidade.</p></article>
           </div>
           <dl class="ficha">
             <div><dt>Onde os dados ficam</dt><dd>No Brasil, num datacenter em São Paulo</dd></div>
             <div><dt>Conexão e acesso</dt><dd>Criptografia em trânsito (TLS) e um acesso para cada pessoa da equipe</dd></div>
             <div><dt>Documento público</dt><dd><a href="/material/clinica/" target="_blank" rel="noopener">Apresentação para clínicas</a></dd></div>
-            <div><dt>Quem responde</dt><dd>RXSync Tecnologia e Automação em Saúde, CNPJ 52.970.673/0001-78</dd></div>
+            <div><dt>Quem responde</dt><dd>RXSync Tecnologia e Automação em Saúde, CNPJ&nbsp;52.970.673/0001-78</dd></div>
           </dl>
         </div>
       </details>
@@ -1490,7 +1492,7 @@ input[type=range] { display: block; width: 100%; height: 32px; margin: 2px 0 0; 
       </div>
       <p id="erroFormDemo" class="erro-form hidden" role="alert"></p>
       <button type="submit" id="btnFormDemo" class="btn btn-sec btn-full">Pedir demonstração</button>
-      <p class="privac"><span>Usamos seus dados só para falar sobre a demonstração e não os vendemos. Veja a <a href="/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></p>
+      <p class="privac"><span>Usamos seus dados só para falar sobre a demonstração e não os vendemos. Veja&nbsp;a&nbsp;<a href="/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></p>
     </form>
   </div>
 </section>

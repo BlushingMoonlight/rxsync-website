@@ -117,12 +117,14 @@ a.btn, button.btn { min-height: var(--alvo-principal); }
   .planos-cab { max-width: none; display: flex; align-items: end; justify-content: space-between; gap: 48px; }
   .ciclo-lugar { margin: 0; flex: none; }
   .comparar th, .comparar td { font-size: var(--t-corpo); line-height: var(--l-corpo); padding: 14px 12px; }
+  .comparar thead th:not(:first-child) { width: 14.5%; }
 }
 @media (min-width: 700px) and (max-width: 1023px) {
   .plano { display: grid; grid-template-columns: minmax(0, 1fr) 308px; column-gap: 40px; padding: 28px 28px 20px; }
   .plano > * { grid-column: 1; }
   .plano > h3 { justify-content: flex-start; }
   .plano > .preco { grid-column: 2; grid-row: 1; margin: -10px 0 0; }
+  .plano > .preco:has(.val:only-child) { margin: -5px 0; align-self: center; }   /* o "Sob consulta" na linha do nome do plano */
   .plano > .preco-sub { grid-column: 2; grid-row: 2; }
   .plano > .btn { grid-column: 2; grid-row: 3; }
   .plano > .dobra { grid-row: 3; align-self: end; }
