@@ -152,7 +152,7 @@ async function medAdicionar() {
 }
 // Um médico (C): as chaves, os tipos de consulta, os horários, renomear e remover (no fim).
 function medAbrir(m0) {
-  const id = m0.id; let f;
+  const id = m0.id; let f, gradeLista = null;   // os horários em edição ficam quando a folha se redesenha (uma chave, um tipo)
   const montar = () => {
     const m = MED.dados.find(x => x.id === id) || m0;
     const fun = k => Object.prototype.hasOwnProperty.call(m.funcoes || {}, k) ? m.funcoes[k] : MED.padrao[k];
@@ -161,7 +161,7 @@ function medAbrir(m0) {
       return el('div', { class: 'chave-linha' }, el('div', { class: 'tx' }, el('div', { class: 't1', text: t }), el('p', { class: 'dica', text: dica })), sw);
     };
     if (!m.ativo) return [el('p', { class: 'mudo', text: 'Removido: não recebe consultas novas. As que já estavam marcadas continuam.' }), el('div', { class: 'pilha' }, btn('Reativar', () => medAcao('agenda_medico_ativo', { id: m.id, ativo: true }, () => { rapida('Reativado.'); f.fechar(); }), 'pri plena'))];
-    const gradeLista = (m.grade || []).map(g => ({ dia: g.dia, inicio: g.inicio, fim: g.fim }));
+    if (!gradeLista) gradeLista = (m.grade || []).map(g => ({ dia: g.dia, inicio: g.inicio, fim: g.fim }));
     const gradeBox = el('div', { class: 'cartao' });
     const desenharGrade = () => trocar(gradeBox, gradeEditor(gradeLista, desenharGrade, false));
     desenharGrade();
@@ -177,7 +177,7 @@ function medAbrir(m0) {
       el('div', { class: 'bloco' }, btn('Tipo de consulta', () => tipoForm(m, null), 'sec', 'soma')),
       el('h2', { class: 'tit-bloco', text: 'Horários de ' + m.nome }), el('p', { class: 'dica bloco', text: 'Sem faixas, este médico fica sem atendimento: a assistente não marca consultas com ele.' }), gradeBox,
       el('div', { class: 'pilha' }, btn('Salvar horários de ' + m.nome, () => d24('agenda_grade_medico_salvar', { medico_id: m.id, grade: gradeLista }).then(r => {
-        if (r && r.ok) { rapida('Horários salvos.'); medCarregar(); } else rapida((r && r.mensagem) || 'Confira os horários: o fim precisa ser depois do começo, e as faixas de um mesmo dia não podem se sobrepor.', { ms: 8000 });
+        if (r && r.ok) { rapida('Horários salvos.'); f.limpar(); medCarregar(); } else rapida((r && r.mensagem) || 'Confira os horários: o fim precisa ser depois do começo, e as faixas de um mesmo dia não podem se sobrepor.', { ms: 8000 });
       }).catch(() => rapida('Não foi salvo: sem conexão.')), 'pri plena')),
       el('div', { class: 'pilha' }, btn('Renomear', () => renomear(m), 'sec plena')),
       el('div', { class: 'perigo-zona' }, btn('Remover ' + m.nome, async () => {
@@ -406,7 +406,7 @@ function pagEscolha() {
   const a = $('pagAsaas'); if (a) a.hidden = !asa;
 }
 function asaasCarregar() {
-  return c32('situacao').then(r => asaasRender(r)).catch(() => { const box = $('pagEscolha'); if (box) trocar(box, aviso('perigo', 'Não consegui ver se o Asaas da clínica está conectado. Tente de novo em instantes.')); });
+  return c32('situacao').then(r => { if (!r || (!r.ok && !r.situacao)) throw new Error('servidor'); asaasRender(r); }).catch(() => { const box = $('pagEscolha'); if (box) trocar(box, aviso('perigo', 'Não consegui ver se o Asaas da clínica está conectado. Tente de novo em instantes.')); });
 }
 function asaasRender(r) {
   const box = $('asaasBox'), sit = (r && r.situacao) || {};
@@ -423,7 +423,7 @@ function asaasRender(r) {
 // Voltar aos links com o Asaas conectado (nível 2): a chave é apagada e os links abertos são desativados.
 async function asaasDesconectar() {
   if (!(await confirmar({ titulo: 'Desconectar o Asaas?', texto: 'A chave é apagada da RXSync e os links abertos são desativados. As consultas voltam a receber o seu link de pagamento (se houver).', botao: 'Desconectar', perigo: true }))) return;
-  c32('desconectar').then(x => { rapida((x && x.mensagem) || 'Pronto.'); asaasRender(x); }).catch(() => rapida('Não consegui desconectar. Tente de novo.'));
+  c32('desconectar').then(x => { rapida((x && x.mensagem) || 'Pronto.'); if (x && (x.ok || x.situacao)) asaasRender(x); }).catch(() => rapida('Não consegui desconectar. Tente de novo.'));
 }
 // Conectar o Asaas (molde F): a chave e o aceite dos Termos; a chave vai uma vez e nunca volta à tela.
 function asaasConectar() {
