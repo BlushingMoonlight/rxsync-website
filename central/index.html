@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WTC4vJvfw5E8yD1byCSPfSgVeWGjLhHA16a24q6FzSQ='; style-src 'sha256-Qkz++5YfcR06KlIazfZd3TVQJXfdC1a+5PVQv/OmsGQ='; font-src 'self'; img-src 'self' data:; connect-src https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2IH0+sdIuPWkHTvf7hfUy4CqRWh5cHcjC+gdvQrt/Ug='; style-src 'sha256-BmsSBU4AlSQXv7fi9hqtJJSItTB8Ntq3FnbimNwPEYA='; font-src 'self'; img-src 'self' data:; connect-src https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -599,6 +599,16 @@ table.ad td.depois { font-weight: 600; color: var(--texto); }
 .abas.quebra button[aria-selected="true"] { background: var(--primaria-suave); }
 @media (max-width: 767px) { .abas.quebra button { flex: 1 1 auto; } }
 @media (max-width: 389px) { .abas.quebra button { padding: 0 6px; font-size: var(--t-peq); } }
+/* ajuste fino de 01/01/2027: as barras de uso com o mesmo comprimento, para comparar uma clínica com a outra (a etiqueta vai para baixo do nome) */
+@media (min-width: 1024px) { .mestre .linha.cli > .direita { flex: 1 1 100%; justify-content: flex-start; padding-left: calc(40px + var(--e-3)); } }
+@media (max-width: 1023px) and (min-width: 768px) { .mestre .linha.cli > .direita { flex: 0 0 11.5em; } }
+.linha.uso-linha { flex-wrap: nowrap; } .linha.uso-linha > .cresce { flex-basis: 0; } .linha.uso-linha > .direita { flex: 0 0 6em; }
+/* no caminho do alto, encolhe o nome da clínica; a aba em que se está aparece inteira */
+.migalhas li:last-child:nth-child(n+3) { flex-shrink: 0; }
+/* ficha: os três números numa fileira, sem sobrar um sozinho */
+@media (min-width: 768px) and (max-width: 1023px), (min-width: 1200px) { .ficha .kpis:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* a busca já tem o "Fechar": sem o segundo X do navegador ao lado */
+.paleta input::-webkit-search-cancel-button { display: none; }
 /* ---------- IA da Central (DEC-145): o assistente ao lado (1180 px ou mais) ou em tela cheia (iPad em pé e celular) ---------- */
 /* O balão do canto de baixo (rxsync-sistema DEC-326): no celular, só o desenho, acima da barra de baixo; do iPad em diante,
    com o nome. Some com a conversa aberta e com o teclado. */
@@ -1802,9 +1812,10 @@ function abaCobranca(c, x, pode) {
   if (!comp) anexar(c, nota('Para ver as cobranças do Asaas, ligue "' + nomeChave('tela_cliente_completa') + '" em Ajustes (só leitura).', 'tela_cliente_completa'));
   else if (verAsaas || editar) {
     const foto = comp.asaas, cobs = (foto && foto.cobrancas) || [];
+    const CB_FORMA = { BOLETO: 'boleto', PIX: 'Pix', CREDIT_CARD: 'cartão', UNDEFINED: 'a escolher' };
     const lista = cobs.length ? el('ul', { class: 'lista' }, cobs.map(cb => el('li', {}, el('div', { class: 'linha' },
       el('div', { class: 'cresce' }, el('div', { class: 't1', text: (cb.taxa ? 'Taxa de implantação' : (cb.descricao || 'Cobrança')) + ' · ' + fmtReal(cb.valor) }),
-        el('div', { class: 't2', text: 'vence ' + fmtData(cb.vencimento) + (cb.pago_em ? ' · paga ' + fmtData(cb.pago_em) : '') + (cb.forma ? ' · ' + cb.forma : '') + ' · ' + cb.id }),
+        el('div', { class: 't2', text: 'vence ' + fmtData(cb.vencimento) + (cb.pago_em ? ' · paga ' + fmtData(cb.pago_em) : '') + (cb.forma ? ' · ' + (CB_FORMA[cb.forma] || cb.forma) : '') + ' · ' + cb.id }),
         ind && ((ind.meses || {}).na_fila || []).includes(cb.id) ? el('div', { class: 't2', text: 'Mês grátis por indicação: esta cobrança sai pela fila.' }) : null),
       el('div', { class: 'direita' }, etqCob(cb.status)),
       editar && ['PENDING', 'OVERDUE'].includes(cb.status) ? el('div', { class: 'acoes' },
@@ -2267,7 +2278,7 @@ TELAS.uso = async c => {
     cartao('Mensagens por dia (todas as clínicas, 30 dias)', null, corpo(grafBarras(d.total_30d.map(x => ({ r: diaCurto(x.dia), v: x.mensagens })), 'Mensagens por dia'))),
     cartao('Clínicas', null, d.clinicas.length ? el('ul', { class: 'lista' }, d.clinicas.map(x => {
       const proj = frac ? Math.round(x.mensagens_mes / frac) : 0;
-      return el('li', {}, el('button', { class: 'linha', type: 'button', onclick: () => irCliente(x.cliente_id, 'recursos') }, el('div', { class: 'cresce' },
+      return el('li', {}, el('button', { class: 'linha uso-linha', type: 'button', onclick: () => irCliente(x.cliente_id, 'recursos') }, el('div', { class: 'cresce' },
         el('div', { class: 't1', text: x.nome }), el('div', { class: 't2 num', text: `${fmtNum(x.mensagens_mes)} de ${fmtNum(x.franquia)}${x.franquia_padrao ? ' (padrão)' : ''} · projeção ${fmtNum(proj)}${x.limitar_franquia ? ' · limita na franquia' : ''}` }),
         barraUso(x.mensagens_mes, x.franquia)), el('div', { class: 'direita' }, etq(planoMostrado(x), 'info', true))));
     })) : vazio())));
@@ -2465,7 +2476,7 @@ async function telaLead(c, id) {
     cht ? ['Dúvida no chat', (cht.detalhe || {}).duvida || ((cht.detalhe || {}).entregue_em ? 'a Maria recebeu (o texto saiu daqui)' : '—')] : null,
     cht ? ['Quem responde', (cht.detalhe || {}).rota === 'maria' ? 'a Maria, no WhatsApp' : 'a equipe (a Maria estava fora)'] : null];
   const conversa = tst && Array.isArray((tst.detalhe || {}).conversa) ? tst.detalhe.conversa : [];
-  trocar(c, cabecalho(leadNome(l), leadTipo(l), ...acoes),
+  trocar(c, cabecalho(leadNome(l).replace(' · ', '\u00a0· '), leadTipo(l), ...acoes),
     el('div', { class: 'pilha' },
       // A caixa marcada (no cadastro, no teste ou num pedido do chat de antes) é "Aceitou o WhatsApp"; o pedido do chat sem a
       // caixa (rxsync-sistema DEC-291, sql/143) é "Pediu resposta": a base é o pedido da pessoa, não uma autorização.

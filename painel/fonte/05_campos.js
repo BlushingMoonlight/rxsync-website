@@ -154,7 +154,7 @@ function campoEl(k, op) {
       input.addEventListener('input', () => { if (input.value !== (VAL[k] || '')) sujos[k] = input.value; else delete sujos[k]; if (area) cresce(input); contar(k, input, cont); });
       input.addEventListener('blur', () => { if (salvandoCampo(k) || input.value !== (VAL[k] == null ? '' : VAL[k])) salvarCampo(k, input.value); });
     }
-    const unidade = c.tipo === 'number' && /_min$/.test(k) ? ' (minutos)' : c.tipo === 'number' && /_h$/.test(k) ? ' (horas)' : c.tipo === 'number' && /_dias$/.test(k) ? ' (dias)' : '';
+    const unidade = c.tipo === 'number' && /_min$/.test(k) ? ' (minutos)' : c.tipo === 'number' && /_h$/.test(k) ? ' (horas)' : c.tipo === 'number' && /_dias$/.test(k) && !/\bdias\b/.test(c.label) ? ' (dias)' : '';
     const cont = LIMITES_CAMPOS[k] || k === 'catalogo_de_vendas' ? el('div', { class: 'contagem', 'aria-live': 'polite' }) : null;
     const rot = c.tipo === 'multi' || (c.tipo === 'select' && opcoesCurtas(c)) ? el('span', { class: 'rot', id: 'rot_' + k, text: c.label + unidade }) : el('label', { for: 'campo_' + k, id: 'rot_' + k, text: c.label + unidade });
     caixa = el('div', { class: 'campo', id: 'fld_' + k }, el('div', { class: 'rot-linha' }, rot, selo, estado), c.hint ? el('p', { class: 'dica', text: c.hint }) : null, input, cont);

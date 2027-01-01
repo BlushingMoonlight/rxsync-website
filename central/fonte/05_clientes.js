@@ -289,9 +289,10 @@ function abaCobranca(c, x, pode) {
   if (!comp) anexar(c, nota('Para ver as cobranças do Asaas, ligue "' + nomeChave('tela_cliente_completa') + '" em Ajustes (só leitura).', 'tela_cliente_completa'));
   else if (verAsaas || editar) {
     const foto = comp.asaas, cobs = (foto && foto.cobrancas) || [];
+    const CB_FORMA = { BOLETO: 'boleto', PIX: 'Pix', CREDIT_CARD: 'cartão', UNDEFINED: 'a escolher' };
     const lista = cobs.length ? el('ul', { class: 'lista' }, cobs.map(cb => el('li', {}, el('div', { class: 'linha' },
       el('div', { class: 'cresce' }, el('div', { class: 't1', text: (cb.taxa ? 'Taxa de implantação' : (cb.descricao || 'Cobrança')) + ' · ' + fmtReal(cb.valor) }),
-        el('div', { class: 't2', text: 'vence ' + fmtData(cb.vencimento) + (cb.pago_em ? ' · paga ' + fmtData(cb.pago_em) : '') + (cb.forma ? ' · ' + cb.forma : '') + ' · ' + cb.id }),
+        el('div', { class: 't2', text: 'vence ' + fmtData(cb.vencimento) + (cb.pago_em ? ' · paga ' + fmtData(cb.pago_em) : '') + (cb.forma ? ' · ' + (CB_FORMA[cb.forma] || cb.forma) : '') + ' · ' + cb.id }),
         ind && ((ind.meses || {}).na_fila || []).includes(cb.id) ? el('div', { class: 't2', text: 'Mês grátis por indicação: esta cobrança sai pela fila.' }) : null),
       el('div', { class: 'direita' }, etqCob(cb.status)),
       editar && ['PENDING', 'OVERDUE'].includes(cb.status) ? el('div', { class: 'acoes' },

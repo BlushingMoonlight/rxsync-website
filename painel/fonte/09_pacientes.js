@@ -271,7 +271,7 @@ function pacDupCarregar() {
     trocar(box, el('p', { class: 'mudo peq bloco', text: gs.length === 1 ? '1 grupo' : gs.length + ' grupos' + (gs.length >= 200 ? ' (os 200 primeiros, em ordem alfabética)' : '') }),
       gs.map(g => el('div', { class: 'bloco pc-painel' }, el('h2', { class: 'tit-bloco' }, g.nome, etq(g.mesmo_telefone ? 'mesmo telefone' : 'telefones diferentes', g.mesmo_telefone ? 'atencao' : '')),
         el('div', { class: 'lista' }, (g.pacientes || []).map(q => el('button', { class: 'linha', type: 'button', 'data-ir': 'pacientes/ficha/' + q.paciente_id }, el('span', { class: 'av', text: iniciais(q.nome) }),
-          el('span', { class: 'tx' }, el('span', { class: 't1', text: q.nome }), el('span', { class: 't2', text: [pacTel(q.telefone), q.paciente_id, pacOrigem(q)].filter(Boolean).join(' · ') })), el('span', { class: 'seta' }, icone('seta'))))),
+          el('span', { class: 'tx' }, el('span', { class: 't1', text: q.nome }), pecas([pacTel(q.telefone), q.paciente_id, pacOrigem(q)])), el('span', { class: 'seta' }, icone('seta'))))),
         (g.pacientes || []).length === 2 ? el('div', { class: 'pilha' }, btn('Juntar estes dois', () => pacJuntarConfirmar(g.pacientes[0], g.pacientes[1]), 'sec plena')) : el('p', { class: 'dica', text: 'Abra cada cadastro para juntar dois de cada vez.' }))));
   }).catch(() => trocar(box, aviso('perigo', PAC_ERROS.interno)));
 }
@@ -301,7 +301,7 @@ function impListaCarregar() {
     const l = d.importacoes || [];
     if (!l.length) { trocar(box, el('div', { class: 'cartao' }, vazio('Nenhuma importação ainda', null, btn('Importar pacientes', () => ir('pacientes/importar'), 'sec')))); return; }
     trocar(box, el('div', { class: 'lista' }, l.map(i => el('div', { class: 'linha' }, el('span', { class: 'tx' }, el('span', { class: 't1' }, fmtQuando(i.criado_em) + ' ', etq(i.origem === 'planilha' ? 'Planilha' : 'Reservio', '')),
-      el('span', { class: 't2', text: [pl(i.novos, 'novo', 'novos'), pl(i.existentes, 'já cadastrado', 'já cadastrados'), pl(i.completados, 'completado', 'completados'), i.erros + ' com erro'].join(' · ') }),
+      pecas([pl(i.novos, 'novo', 'novos'), pl(i.existentes, 'já cadastrado', 'já cadastrados'), pl(i.completados, 'completado', 'completados'), i.erros + ' com erro']),
       el('span', { class: 't2', text: i.desfeita_em ? 'Desfeita em ' + fmtQuando(i.desfeita_em) + '.' : i.pode_desfazer ? 'Desfazer até ' + fmtDia(new Date(new Date(i.criado_em).getTime() + 7 * 86400000).toISOString()) + '. Os que já existiam e foram completados não voltam atrás.' : 'Passou o prazo de 7 dias para desfazer.' })),
     !i.desfeita_em && i.pode_desfazer ? btn('Desfazer', () => impDesfazer({ id: i.id, completados: i.completados }, impListaCarregar), 'perigo-sec') : null))));
   }).catch(() => trocar(box, aviso('perigo', PAC_ERROS.interno)));

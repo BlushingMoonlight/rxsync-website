@@ -200,7 +200,7 @@ async function contaExcluirPedir(b) {
 // só para o dono, "Trocar o número", que abre o código no mesmo bloco de Hoje para o WhatsApp do número novo ler.
 tela('conta/whatsapp', {
   montar: () => [cabTela('WhatsApp da clínica', { voltar: VOLTA_CONTA, sub: 'É o número em que a assistente atende os pacientes.' }),
-    el('div', { class: 'cartao bloco' }, el('dl', { class: 'dados' }, el('dt', { text: 'Número' }), el('dd', { class: 'num', id: 'zapNumero', text: foneBonito(RO.numero_whatsapp) || 'Ainda não conectado' }))),
+    el('div', { class: 'cartao bloco' }, el('dl', { class: 'dados' }, el('dt', { text: 'Número' }), el('dd', { id: 'zapNumero', text: foneBonito(RO.numero_whatsapp) || 'Ainda não conectado' }))),
     // rxsync-sistema DEC-317 e DEC-334: parada, a parada em palavra (sem botão: a pausa é da Central).
     el('div', { class: 'cartao pad bloco', id: 'zapPausa', hidden: true }),
     ehDono() ? el('div', { class: 'molde-f' }, el('button', { class: 'btn sec plena', type: 'button', id: 'btnTrocarNumero', onclick: () => zapIniciar() }, icone('qr', 'p'), 'Trocar o número'),
@@ -466,7 +466,7 @@ function equipeCarregar() {
     if (r && r.sair) { location.reload(); return; }
     if (!r || !r.ok) { trocar(box, aviso('perigo', (r && r.mensagem) || 'Não consegui carregar a equipe agora.')); return; }
     const SIT = { ativa: '', convite: 'Convite enviado', convite_vencido: 'Convite vencido' };
-    trocar(box, el('div', { class: 'lista' }, (r.pessoas || []).map(p => el('div', { class: 'linha' }, el('span', { class: 'av', text: String(p.email || '?').charAt(0).toUpperCase() }),
+    trocar(box, el('div', { class: 'lista' }, (r.pessoas || []).map(p => el('div', { class: 'linha com-botao' }, el('span', { class: 'av', text: String(p.email || '?').charAt(0).toUpperCase() }),
       el('span', { class: 'tx' }, el('span', { class: 't1 quebra', text: p.email }), el('span', { class: 't2', text: p.papel === 'dono' ? 'Dono da conta' : SIT[p.situacao] ? SIT[p.situacao] + (p.situacao === 'convite' && p.convite_ate ? ', vale até ' + p.convite_ate : '') : 'Equipe' + (p.ultimo_acesso ? ' · último acesso ' + p.ultimo_acesso : '') })),
       p.papel !== 'dono' ? btn('Remover', async ev => {
         const b = ev.currentTarget;
@@ -490,7 +490,7 @@ tela('conta/acessos', {
       if (r && r.sair) { location.reload(); return; }
       if (!r || !r.ok) { trocar(box, aviso('perigo', (r && r.mensagem) || 'Não consegui carregar os acessos agora.')); return; }
       const l = r.acessos || [], q = t => { const d = new Date(t); return isNaN(d) ? String(t || '') : d.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }); };
-      trocar(box, l.length ? el('div', { class: 'lista' }, l.map(a => el('div', { class: 'linha' }, el('span', { class: 'tx' }, el('span', { class: 't1', text: a.o_que || a.evento || '' }), el('span', { class: 't2', text: [q(a.quando), a.quem, a.aparelho].filter(Boolean).join(' · ') })))))
+      trocar(box, l.length ? el('div', { class: 'lista' }, l.map(a => el('div', { class: 'linha' }, el('span', { class: 'tx' }, el('span', { class: 't1', text: a.o_que || a.evento || '' }), pecas([q(a.quando), ...[a.quem, a.aparelho].filter(Boolean).flatMap(t => String(t).split(' · '))])))))
         : el('div', { class: 'cartao' }, vazio(null, 'Nenhum acesso registrado ainda.')));
     });
   }

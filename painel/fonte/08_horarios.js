@@ -671,8 +671,8 @@ function aiListar() {
   trocar(box, el('div', { class: 'cartao' }, esqueleto()));
   d24('agenda_importacoes').then(lista => {
     if (!lista || !lista.length) { trocar(box, el('div', { class: 'cartao' }, vazio('Nenhuma importação ainda', null, btn('Importar a agenda de outro sistema', () => ir('agenda/horarios/integracao/importar'), 'sec')))); return; }
-    trocar(box, el('div', { class: 'lista' }, lista.map(i => el('div', { class: 'linha' }, el('span', { class: 'tx' }, el('span', { class: 't1', text: new Date(i.criado_em).toLocaleString('pt-BR') + (i.desfeita_em ? ' · desfeita' : '') }),
-      el('span', { class: 't2', text: (i.sistema === 'ics' ? 'Arquivo .ics · ' : '') + i.novas + ' entraram · ' + i.existentes + ' já existiam · ' + i.conflitos + ' conflitos · ' + i.erros + ' com erro' + (i.sem_telefone ? ' · ' + i.sem_telefone + ' sem telefone' : '') + (i.lembretes ? ' · com lembrete' : ' · sem lembrete') }),
+    trocar(box, el('div', { class: 'lista' }, lista.map(i => el('div', { class: 'linha' }, el('span', { class: 'tx' }, el('span', { class: 't1', text: fmtQuando(i.criado_em) + (i.desfeita_em ? ' · desfeita' : '') }),
+      pecas([i.sistema === 'ics' ? 'Arquivo .ics' : null, i.novas + ' entraram', i.existentes + ' já existiam', i.conflitos + ' conflitos', i.erros + ' com erro', i.sem_telefone ? i.sem_telefone + ' sem telefone' : null, i.lembretes ? 'com lembrete' : 'sem lembrete']),
       i.pode_desfazer ? el('span', { class: 't2', text: 'Desfazer até ' + fmtDia(new Date(new Date(i.criado_em).getTime() + 7 * 86400000).toISOString()) }) : null),
     i.pode_desfazer ? btn('Desfazer', async () => {
       if (!(await confirmar({ titulo: 'Desfazer esta importação?', texto: 'Saem as consultas dela que ninguém mexeu depois, e os pacientes criados por ela que não têm outra consulta.', botao: 'Desfazer importação', perigo: true }))) return;
