@@ -133,11 +133,11 @@ function chamadoLinha(ch) {
       : 'a assistente volta a responder ' + (dia === chave(hojeLocal()) ? '' : dia === chave(somaDias(hojeLocal(), 1)) ? 'amanhã ' : 'em ' + dia.slice(8, 10) + '/' + dia.slice(5, 7) + ' ') + 'às ' + hhmm(minDia(ch.volta_em));
   }
   const resolver = btn('Resolvido', ev => {
-    ev.currentTarget.disabled = true;
+    const b = ev.currentTarget; b.disabled = true;
     d24('agenda_chamado_resolver', { id: ch.id }).then(r => {
       if (r && r.ok) { HOJE.chamados = (HOJE.chamados || []).filter(x => x.id !== ch.id); rapida('Marcado como resolvido.'); hojeRender(); }
       else { rapida('Não consegui marcar agora. Tente de novo.'); hojeCarregar(); }
-    }).catch(() => rapida('Não consegui marcar agora. Tente de novo.'));
+    }).catch(() => { b.disabled = false; rapida('Não consegui marcar agora. Tente de novo.'); });
   }, 'sec', 'ok');
   return el('div', { class: 'linha chamado' + (ch.urgente ? ' urgente' : '') }, el('span', { class: 'ic' }, icone(ch.urgente ? 'alerta' : 'chat')),
     el('div', { class: 'tx' }, el('span', { class: 't1' }, ch.urgente ? etq('Urgência', 'perigo', 'alerta') : null, (ch.urgente ? ' ' : semPedido(ch.motivo) ? 'Esperando a equipe: ' : 'Pediu para falar com alguém: ') + quem),
@@ -189,7 +189,9 @@ const RES_NIVEIS = [[0, 'Começando'], [10, 'Bronze'], [50, 'Prata'], [150, 'Our
 function resultadosCarregar() {
   document.querySelectorAll('#resPeriodo button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.dias === RES.dias)));
   const box = $('resCorpo'); trocar(box, el('div', { class: 'cartao' }, esqueleto()));
-  d24('indicadores', { dias: RES.dias }).then(r => {
+  const dias = RES.dias;   // a resposta de um período que a pessoa já trocou não entra na tela
+  d24('indicadores', { dias }).then(r => {
+    if (dias !== RES.dias) return;
     const a = r.atual || r, p = r.anterior || null, ant = k => p ? p[k] : null;
     if (semNumeros(r)) { trocar(box, aindaSemNumeros()); return; }
     const pct = (x, y) => y ? Math.round((x / y) * 100) : null;
@@ -218,7 +220,7 @@ function resultadosCarregar() {
     trocar(box, blocos);
     resAvaliacoes();
     if (r.serie) resGraficos(r);
-  }).catch(() => trocar(box, el('div', { class: 'cartao' }, vazio('Não deu para carregar', 'Os resultados não carregaram agora.', btn('Tentar de novo', resultadosCarregar, 'sec')))));
+  }).catch(() => dias === RES.dias && trocar(box, el('div', { class: 'cartao' }, vazio('Não deu para carregar', 'Os resultados não carregaram agora.', btn('Tentar de novo', resultadosCarregar, 'sec')))));
 }
 const resCartaoGrafico = (t, id) => el('div', { class: 'bloco' }, el('h2', { text: t }), el('div', { class: 'cartao pad' }, el('div', { class: 'grafico-caixa baixo' }, el('canvas', { id, role: 'img', 'aria-label': t }))));
 function resDescreverSerie(s) { const ia = s.reduce((n, x) => n + (x.ia || 0), 0), eq = s.reduce((n, x) => n + (x.manual || 0), 0); return 'No período: ' + pl(ia, 'consulta marcada', 'consultas marcadas') + ' pela assistente e ' + eq + ' pela equipe.'; }

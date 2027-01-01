@@ -25,7 +25,17 @@ function estadoCampo(k, txt, tipo) {
   });
 }
 // Salva um campo. op.desfazer: mostra "Ligado · Desfazer" (chaves). Devolve true/false.
-async function salvarCampo(k, valor, op) {
+// Um salvar de cada vez por campo: o toque dado enquanto o anterior está a caminho espera a vez, e o último é o que fica.
+const SALVANDO = {};
+function salvarCampo(k, valor, op) {
+  const fila = SALVANDO[k] || (SALVANDO[k] = { n: 0, vez: Promise.resolve() });
+  fila.n++;
+  const r = fila.vez.then(() => salvarCampoJa(k, valor, op)).finally(() => { fila.n--; });
+  fila.vez = r.catch(() => {});
+  return r;
+}
+const salvandoCampo = k => !!(SALVANDO[k] && SALVANDO[k].n);
+async function salvarCampoJa(k, valor, op) {
   op = op || {};
   if (VAL[k] === valor && !op.forcar) return true;
   const antes = VAL[k] == null ? '' : VAL[k];
@@ -35,6 +45,7 @@ async function salvarCampo(k, valor, op) {
   // Recusado: chaves e escolhas voltam ao valor salvo; o texto digitado fica no campo para a pessoa corrigir (pente fino da camada 3, I-02).
   if (!r.ok) { estadoCampo(k, 'Não foi salvo. ' + (r.mensagem || 'Confira o campo.'), 'erro'); sincronizarCampo(k, true); return false; }
   VAL[k] = valor; delete sujos[k];
+  if (SALVANDO[k].n === 1) sincronizarCampo(k, true);   // o último da fila: a tela fica com o que foi salvo
   estadoCampo(k, 'Salvo', 'salvo');
   if (r.mensagem && r.mensagem !== 'Salvo!') rapida(r.mensagem);
   else if (op.desfazer) rapida((valor === 'SIM' ? 'Ligado' : 'Desligado') + ': ' + op.desfazer, { desfazer: () => salvarCampo(k, antes).then(() => sincronizarCampo(k)) });
@@ -77,7 +88,7 @@ function escolhaEl(c, desabilitar) {
     const hid = el('input', { type: 'hidden', id, 'data-campo': c.key });
     const g = el('div', { class: 'seg', role: 'group', 'aria-labelledby': 'rot_' + c.key }, ops.map(([v, t]) => el('button', { type: 'button', 'data-v': v, text: t, disabled: desabilitar,
       onclick: () => { hid.value = v; sinc(); salvarCampo(c.key, v); } })));
-    const sinc = () => { hid.value = hid.value || valorMostrado(); g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === hid.value))); };
+    const sinc = () => { g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === hid.value))); };
     hid._sinc = () => { hid.value = valorMostrado(); sinc(); }; hid._sinc();
     return el('div', {}, hid, g);
   }
@@ -141,7 +152,7 @@ function campoEl(k, op) {
       input._texto = true;
       input._sinc = () => { input.value = VAL[k] == null ? '' : VAL[k]; if (area) setTimeout(() => cresce(input), 0); contar(k, input, cont); };
       input.addEventListener('input', () => { if (input.value !== (VAL[k] || '')) sujos[k] = input.value; else delete sujos[k]; if (area) cresce(input); contar(k, input, cont); });
-      input.addEventListener('blur', () => { if (input.value !== (VAL[k] == null ? '' : VAL[k])) salvarCampo(k, input.value); });
+      input.addEventListener('blur', () => { if (salvandoCampo(k) || input.value !== (VAL[k] == null ? '' : VAL[k])) salvarCampo(k, input.value); });
     }
     const unidade = c.tipo === 'number' && /_min$/.test(k) ? ' (minutos)' : c.tipo === 'number' && /_h$/.test(k) ? ' (horas)' : c.tipo === 'number' && /_dias$/.test(k) ? ' (dias)' : '';
     const cont = LIMITES_CAMPOS[k] || k === 'catalogo_de_vendas' ? el('div', { class: 'contagem', 'aria-live': 'polite' }) : null;

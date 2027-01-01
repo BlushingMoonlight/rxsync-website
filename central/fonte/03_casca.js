@@ -118,7 +118,9 @@ async function listaClientes() {
   if (est.clientes) return est.clientes;
   if (!ligada('tela_clientes')) return [];
   const r = await chamar('clientes');
-  est.clientes = r.ok ? r.dados.clientes : [];
+  est.clientesFalha = r.ok ? null : r;   // a falha não fica guardada como lista vazia: a próxima vez pergunta de novo
+  if (!r.ok) return [];
+  est.clientes = r.dados.clientes;
   for (const x of est.clientes) { if (x.relacao) est.relacao[x.cliente_id] = x.relacao; if (x.quadro) est.quadros[x.cliente_id] = x.quadro; }
   return est.clientes;
 }
