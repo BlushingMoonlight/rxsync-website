@@ -5,6 +5,7 @@
 //   3. link usado (ok: false) mostra a mensagem do servidor; link incompleto nem chama o servidor;
 //   4. nada de fora além do n8n, nada guardado no navegador;
 //   5. a regra de segurança (CSP) está ligada, bloqueia de verdade e não bloqueia nada do uso normal.
+//   6. a página não abre dentro de outra (moldura).
 // Uso (precisa do Playwright): node scripts/testes/conta_excluir.mjs
 import { abrirNavegador, servirSite } from './apoio/central_simulado.mjs';
 import { bloqueios, regraDa, provarBloqueio } from './apoio/csp_comum.mjs';
@@ -59,6 +60,11 @@ p = await ctx.newPage(); p.on('pageerror', e => erros.push(String(e)));
 await p.goto(site.base + '/conta-excluir.html#123');
 ok(await p.getByText('Este link não está completo').isVisible() && chamadas.length === antes, 'link incompleto: avisa sem chamar o servidor');
 comBloqueio.push(...await bloqueios(p));
+const pedidos = chamadas.length;
+p = await ctx.newPage(); p.setDefaultTimeout(8000);
+await p.evaluate(u => { const f = document.createElement('iframe'); f.src = u; document.body.appendChild(f); }, site.base + '/conta-excluir.html#' + LINK);
+await p.frameLocator('iframe').getByText('Esta página não abre dentro de outra.').waitFor();
+ok(chamadas.length === pedidos, 'dentro de outra página: só o aviso, sem botão e sem chamar o servidor');
 ok(!comBloqueio.length, 'os 3 casos com a regra ligada: nenhum bloqueio' + (comBloqueio.length ? ': ' + comBloqueio.join(' | ') : ''));
 ok(!fora.length, 'nada de fora além do n8n' + (fora.length ? ': ' + fora.join(', ') : ''));
 ok(!erros.length, 'sem erro de JavaScript' + (erros.length ? ': ' + erros.join(' | ') : ''));

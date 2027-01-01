@@ -3,6 +3,7 @@
 //      página entregou ao Google (a fila de comandos, dataLayer): o endereço anterior vai sem o token, o resto fica.
 //   2. O endereço antigo do onboarding (onboarding.html?t=, dos e-mails antigos; saiu no CP-5, rxsync-sistema DEC-301)
 //      não passa o endereço adiante (no-referrer): quem sai dele pela marca chega à página inicial sem página anterior.
+//   3. No aparelho que entra no painel ou na Central, o Google nem carrega, mesmo com o aceite (rxsync-sistema DEC-574).
 // Nada sai para a internet. Uso (precisa do Playwright): node scripts/testes/site_analytics_sem_token.mjs
 import { abrirNavegador, servirSite } from './apoio/central_simulado.mjs';
 import { contextoCsp, conferidor } from './apoio/csp_comum.mjs';
@@ -28,6 +29,16 @@ await Promise.all([page.waitForURL(u => u.pathname === '/'), page.click('.topo-f
 await page.waitForFunction(() => (window.dataLayer || []).some(a => a[0] === 'config'));
 ok(await page.evaluate(() => document.referrer === ''), 'o endereço antigo do onboarding não passa o endereço (com o token) adiante');
 ok(!JSON.stringify(await page.evaluate(() => Array.from(window.dataLayer || []).map(a => Array.from(a)))).includes(TOKEN), 'nada do que vai ao Google tem o token');
+// 3. O aparelho que entra no painel ou na Central
+const google = () => page.evaluate(() => !!document.querySelector('script[src*="googletagmanager"]') || (window.dataLayer || []).length > 0);
+await page.goto(site.base + '/', { waitUntil: 'load' });
+ok(await google(), '(com o aceite e sem entrada guardada, o Google carrega)');
+for (const [onde, chave] of [['localStorage', 'painel_lembranca'], ['localStorage', 'central_lembranca'], ['sessionStorage', 'painel_sessao'], ['sessionStorage', 'central_sessao']]) {
+  await page.evaluate(([o, c]) => window[o].setItem(c, 'ab'.repeat(32)), [onde, chave]);
+  await page.goto(site.base + '/precos/', { waitUntil: 'load' });
+  ok(!(await google()), 'com ' + chave + ' guardada, o Google não carrega');
+  await page.evaluate(([o, c]) => window[o].removeItem(c), [onde, chave]);
+}
 ok(!erros.length, 'sem erro de script' + (erros.length ? ': ' + erros.join(' | ') : ''));
 await browser.close(); site.fechar();
 console.log(falhas() ? `${falhas()} falha(s).` : 'Tudo certo: o token do endereço não vai ao Google Analytics.');
