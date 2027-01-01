@@ -94,8 +94,14 @@
     } catch (e) { return ''; }
   }
 
+  // No aparelho que entra no painel ou na Central, o Google não carrega: o código de fora fica longe da entrada guardada, e
+  // a visita de quem já é cliente não conta como audiência (rxsync-sistema DEC-574).
+  function aparelhoDeEntrada() {
+    try { return !!(localStorage.getItem('painel_lembranca') || localStorage.getItem('central_lembranca') || sessionStorage.getItem('painel_sessao') || sessionStorage.getItem('central_sessao')); } catch (e) { return false; }
+  }
+
   function ligarGA() {
-    if (gaLigado || !temGA) return;
+    if (gaLigado || !temGA || aparelhoDeEntrada()) return;
     gaLigado = true;
     // Consent Mode básico (rxsync-sistema DEC-191): o Google só carrega depois do "Aceitar" (como antes) e recebe o
     // consentimento junto: negado por padrão; o "Aceitar" libera só a medição das visitas (analytics_storage). Sem o

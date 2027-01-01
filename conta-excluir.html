@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6xIrNwkIdqL8JXV95mqRH21Vh0GZiPJN+kFj9g2yP/w='; style-src 'sha256-6FJGqqqHp/5lY9m0Fb+43YOYHULGOtCzVBMqDAStfIc=' 'self'; font-src 'self'; img-src 'self'; connect-src https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Snk/far5piu0j9NxnQ+Hyk/4VxuYNGYuhVwR9wYdMtw='; style-src 'sha256-6FJGqqqHp/5lY9m0Fb+43YOYHULGOtCzVBMqDAStfIc=' 'self'; font-src 'self'; img-src 'self'; connect-src https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#FFFFFF">
@@ -77,6 +77,8 @@
 <script>
 (function () {
   "use strict";
+  // A página não abre dentro de outra, como o painel.
+  if (window.top !== window.self) { document.body.textContent = "Esta página não abre dentro de outra."; return; }
   var ENTRADA = "https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io/webhook/painel-entrada";
   var el = function (id) { return document.getElementById(id); };
   var link = (location.hash || "").slice(1).toLowerCase();
