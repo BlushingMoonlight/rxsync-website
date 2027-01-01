@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dwu4RI2EdsUlg6le0fSROfDEUVm/2JfG/g6hZilDGb8=' 'self'; style-src 'sha256-Rg0zJGqvDHaO8vwY8pYdlwGt7Je7gwdt5ZY4N3hsp+s=' 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io https://brasilapi.com.br; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YZNFTtcOfD7w4iYtTMP1qNu8hJR1jAUtA0O15YwbdiI=' 'self'; style-src 'sha256-Rg0zJGqvDHaO8vwY8pYdlwGt7Je7gwdt5ZY4N3hsp+s=' 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io https://brasilapi.com.br; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -2397,13 +2397,13 @@ function intStatus(){return c12('status').then(r=>{INT.status=r||{};return INT.s
 const rsvConectado=()=>ligado('func_reservio')&&!!(INT.status&&INT.status.conectado);
 const rsvTarefas=()=>rsvConectado()?(INT.status.pendencias||[]):[];
 const RSV_QUEM={paciente:'pelo paciente',equipe:'pela equipe',assistente_gestao:'pelo assistente de gestão',api:'pelo sistema da clínica',sistema:'pela RXSync'};
-const RSV_TIPO={cancelar:'Cancele',cancelar_antiga:'Cancele a reserva antiga (remarcada)',lancar:'Lance',bloquear:'Bloqueie',conferir:'Confira no Reservio (o lembrete não saiu)'};
+const RSV_TIPO={cancelar:'Cancele',cancelar_antiga:'Cancele a reserva antiga (remarcada)',lancar:'Lance',bloquear:'Bloqueie',conferir:'Confira no Reservio (o lembrete não saiu)',confirmar:'Confirme com o paciente'};
 const intFoto=()=>{const b=$('intBox');return(INT.vez||0)+(b?[...b.querySelectorAll('input, select')].map(i=>'|'+(i.type==='checkbox'?i.checked:i.value)).join(''):'');};
 const rsvRedesenhar=()=>{if($('agLista'))agRender();if($('hojeCorpo'))hojeRender();if($('intBox')&&INT.status&&INT.passo!==1&&!(document.activeElement&&$('intBox').contains(document.activeElement)&&/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)))intRender(INT.status);};
 function rsvTarefaLinha(p){
 const quando=p.inicio?fmtQuando(p.inicio):'';
 return el('div',{class:'linha','data-tarefa':p.id},el('div',{class:'tx'},el('div',{class:'t1',text:(RSV_TIPO[p.tipo]||p.tipo)+(p.nome?': '+p.nome:'')}),
-el('div',{class:'t2',text:[quando,p.profissional,p.servico&&p.tipo==='lancar'?p.servico:null,'feito '+(RSV_QUEM[p.quem]||'pela RXSync')].filter(Boolean).join(' · ')})),
+el('div',{class:'t2',text:[quando,p.profissional,p.servico&&p.tipo==='lancar'?p.servico:null,p.tipo==='confirmar'?'o Reservio não respondeu; veja se a reserva está lá':'feito '+(RSV_QUEM[p.quem]||'pela RXSync')].filter(Boolean).join(' · ')})),
 btn('Já fiz',ev=>{
 const b=ev.currentTarget;b.disabled=true;
 c12('pendencia_resolver',{id:String(p.id)}).then(x=>{

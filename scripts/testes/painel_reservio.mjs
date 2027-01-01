@@ -28,7 +28,7 @@ const status = () => ({ ok: true, conectado: !E.interna, plataforma: 'reservio',
   servicos: SERVICOS, recursos: [{ id: 'r1', nome: 'Dra. Ana Lima' }, { id: 'r2', nome: 'Dr. Bruno Melo' }], recurso_id: '',
   servicos_ia: [{ id: 's30', quando_usar: 'consulta online, particular', convenio: false }], importar_horarios: false, status: E.token_recusado ? 'token_recusado' : 'ok',
   token_recusado: E.token_recusado, pedir_confirmacao_teste: E.interna, ultima_sync: new Date().toISOString(),
-  pendencias: E.conferir ? [{ id: 78, tipo: 'conferir', nome: 'Davi Prado', inicio: dia(1, 15), quem: 'sistema', profissional: 'Dra. Ana Lima' }]
+  pendencias: E.conferir ? [{ id: 78, tipo: 'conferir', nome: 'Davi Prado', inicio: dia(1, 15), quem: 'sistema', profissional: 'Dra. Ana Lima' }, { id: 79, tipo: 'confirmar', nome: 'Joana Prado', inicio: dia(1, 16), quem: 'paciente' }]
     : E.resolvida ? [] : [{ id: 77, tipo: 'cancelar', nome: 'Carla Souza', inicio: dia(2, 9), quem: 'equipe', profissional: 'Dra. Ana Lima' }] });
 const CONSULTAS = () => [
   { id: 31, nome_paciente: 'Rita Reservio', telefone_paciente: '41966664444', servico: 'Consulta online', inicio: dia(3, 9), fim: dia(3, 9, 30), status: 'confirmado', criado_por: 'manual', visto: true,
@@ -217,6 +217,10 @@ await page.locator('#hojeReservio').click();
 await page.locator('#agReservio').getByText('Confira no Reservio (o lembrete não saiu): Davi Prado').waitFor();
 ok(await page.locator('#agReservio').getByText('conferir:').count() === 0 && await page.locator('#agReservio').getByText('feito pela RXSync').count() === 1,
   'a tarefa "conferir" aparece com o texto próprio, sem o nome interno do tipo');
+// A tarefa "confirmar" (DEC-568): o Reservio não respondeu quando a assistente foi marcar.
+ok(await page.locator('#agReservio').getByText('Confirme com o paciente: Joana Prado').count() === 1 && await page.locator('#agReservio').getByText('o Reservio não respondeu; veja se a reserva está lá').count() === 1
+  && await page.locator('#agReservio').getByText('confirmar:').count() === 0 && await page.locator('#agReservio').getByText('feito pelo paciente').count() === 0,
+  'a tarefa "confirmar" diz o que fazer, sem o nome interno do tipo');
 
 await conferirErros();
 ok(!erros.length, 'nenhum erro de JavaScript na página' + (erros.length ? ': ' + erros.join(' | ') : ''));

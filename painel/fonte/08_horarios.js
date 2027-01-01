@@ -456,8 +456,8 @@ const rsvConectado = () => ligado('func_reservio') && !!(INT.status && INT.statu
 const rsvTarefas = () => rsvConectado() ? (INT.status.pendencias || []) : [];
 const RSV_QUEM = { paciente: 'pelo paciente', equipe: 'pela equipe', assistente_gestao: 'pelo assistente de gestão', api: 'pelo sistema da clínica', sistema: 'pela RXSync' };
 // conferir (rxsync-sistema DEC-311): o lembrete da consulta não saiu porque o Reservio não respondeu à conferência; sai
-// sozinha quando o Reservio responder.
-const RSV_TIPO = { cancelar: 'Cancele', cancelar_antiga: 'Cancele a reserva antiga (remarcada)', lancar: 'Lance', bloquear: 'Bloqueie', conferir: 'Confira no Reservio (o lembrete não saiu)' };
+// sozinha quando o Reservio responder. confirmar (DEC-568): a assistente foi marcar e o Reservio não respondeu; a equipe vê lá e responde ao paciente.
+const RSV_TIPO = { cancelar: 'Cancele', cancelar_antiga: 'Cancele a reserva antiga (remarcada)', lancar: 'Lance', bloquear: 'Bloqueie', conferir: 'Confira no Reservio (o lembrete não saiu)', confirmar: 'Confirme com o paciente' };
 // A página do Reservio só é redesenhada por uma resposta se nada mudou nela desde o pedido: o token que a pessoa começou a colar, o "Conectar"
 // em andamento e a mensagem dele não somem quando a situação chega depois.
 const intFoto = () => { const b = $('intBox'); return (INT.vez || 0) + (b ? [...b.querySelectorAll('input, select')].map(i => '|' + (i.type === 'checkbox' ? i.checked : i.value)).join('') : ''); };
@@ -466,7 +466,7 @@ const rsvRedesenhar = () => { if ($('agLista')) agRender(); if ($('hojeCorpo')) 
 function rsvTarefaLinha(p) {
   const quando = p.inicio ? fmtQuando(p.inicio) : '';
   return el('div', { class: 'linha', 'data-tarefa': p.id }, el('div', { class: 'tx' }, el('div', { class: 't1', text: (RSV_TIPO[p.tipo] || p.tipo) + (p.nome ? ': ' + p.nome : '') }),
-    el('div', { class: 't2', text: [quando, p.profissional, p.servico && p.tipo === 'lancar' ? p.servico : null, 'feito ' + (RSV_QUEM[p.quem] || 'pela RXSync')].filter(Boolean).join(' · ') })),
+    el('div', { class: 't2', text: [quando, p.profissional, p.servico && p.tipo === 'lancar' ? p.servico : null, p.tipo === 'confirmar' ? 'o Reservio não respondeu; veja se a reserva está lá' : 'feito ' + (RSV_QUEM[p.quem] || 'pela RXSync')].filter(Boolean).join(' · ') })),
     btn('Já fiz', ev => {
       const b = ev.currentTarget; b.disabled = true;
       c12('pendencia_resolver', { id: String(p.id) }).then(x => {
