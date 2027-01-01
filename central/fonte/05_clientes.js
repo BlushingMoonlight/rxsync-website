@@ -69,7 +69,7 @@ function formGrupo(x, grupo, valores, acao, titulo, aberto) {
   const enviar = async e => {
     e.preventDefault();
     const mudou = {}, linhas = [];
-    for (const k of chaves) { const novo = ins[k].value.trim(), velho = valores[k] == null ? '' : String(valores[k]); if (novo !== velho) { mudou[k] = novo; linhas.push([ROTULOS[k] || k, nomeLista(k, velho), nomeLista(k, novo)]); } }
+    for (const k of chaves) { const novo = ins[k].value.trim(), velho = String(valores[k] == null ? '' : valores[k]) || (LISTAS[k] ? LISTAS[k][0][0] : ''); if (novo !== velho) { mudou[k] = novo; linhas.push([ROTULOS[k] || k, nomeLista(k, velho), nomeLista(k, novo)]); } }
     if (!linhas.length) { rapida('Nada mudou.'); return; }
     await fazer(acao, { cliente_id: x.cliente_id, campos: mudou }, { titulo: titulo + ' · ' + x.nome, linhas, ok: 'Salvo.',
       texto: grupo === 'empresa' ? 'Antes da primeira edição, o servidor guarda a cópia fixa do aceite. Esta edição não tem "desfazer".' : 'Fica no registro e em Avisos (só os nomes dos campos).' });
@@ -147,11 +147,15 @@ TELAS.clientes = async (c, [id, aba]) => {
     topo('Clientes', id ? [['Clientes', 'clientes'], ['…']] : [['Clientes']]);
     if (!ligada('tela_clientes')) { if (falhou(c, { desligada: true, chave: 'tela_clientes' }, 'Clientes')) return; }
     const todos = await listaClientes(); if (!c.isConnected) return;
+    // A lista que não carregou diz isso: sozinha, na tela inteira; ao lado da ficha, só no lugar dela.
+    const semLista = est.clientes ? null : est.clientesFalha;
+    if (semLista && !id && falhou(c, semLista, 'Clientes')) return;
     const ativas = todos.filter(x => !x.saiu);
-    const novo = todos.some(x => x.quadro), cab = crmLigado() ? cabecalho('Clientes', novo ? 'dos 7 dias de teste em diante' : 'quem já pagou uma mensalidade', ...(novo && !id ? [qModo('lista', 'clientes')] : [])) : cabecalho('Clientes', `${fmtNum(ativas.length)} ${ativas.length === 1 ? 'clínica' : 'clínicas'} · ${fmtNum(ativas.filter(x => x.ativo && x.modalidade === 'contratado').length)} no ar`);
+    const novo = todos.some(x => x.quadro), cab = semLista ? cabecalho('Clientes') : crmLigado() ? cabecalho('Clientes', novo ? 'dos 7 dias de teste em diante' : 'quem já pagou uma mensalidade', ...(novo && !id ? [qModo('lista', 'clientes')] : [])) : cabecalho('Clientes', `${fmtNum(ativas.length)} ${ativas.length === 1 ? 'clínica' : 'clínicas'} · ${fmtNum(ativas.filter(x => x.ativo && x.modalidade === 'contratado').length)} no ar`);
     if (!id) { trocar(c, cab, largo ? el('div', { class: 'mestre-detalhe' }, listaDeClientes(todos), cartao(null, null, vazio('Escolha uma clínica na lista para ver a ficha.', 'clientes'))) : listaDeClientes(todos)); return; }
     const detalhe = el('div', { class: 'pilha' }, esqueleto());
-    trocar(c, cab, el('div', { class: 'mestre-detalhe' }, listaDeClientes(todos, id), detalhe));
+    const ladoDaFicha = semLista ? el('div', {}, el('div', { class: 'aviso perigo', role: 'alert' }, icone('alerta'), el('div', { text: semLista.mensagem || 'Não consegui carregar.' })), el('div', { class: 'acoes mt' }, btn('Tentar de novo', () => rotear(), 'sec'))) : listaDeClientes(todos, id);
+    trocar(c, cab, el('div', { class: 'mestre-detalhe' }, ladoDaFicha, detalhe));
     await ficha(detalhe, id, aba, true);
     return;
   }
