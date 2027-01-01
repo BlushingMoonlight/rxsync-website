@@ -41,6 +41,7 @@ async function chamada(page, chamadas, acao, desde) {
 {
   const { ctx, page, chamadas } = await sessao({ respostas: { assistente_perguntar: d => /img/.test(d.texto)
     ? { ok: true, texto: 'Veja: <img src=x onerror="window.__xss=1"> e <b>negrito</b>', propostas: [] } : IA_RESPOSTA() } });
+  await page.locator('#btn-assistente').waitFor().catch(() => {});   // o balão volta 50 ms depois de o campo do código perder o foco (a classe "teclado")
   ok(await page.locator('#btn-assistente').isVisible(), 'o balão "Assistente" no canto de baixo (fora do alto) com a chave ligada');
   ok(await page.locator('#topo #btn-assistente').count() === 0 && await page.locator('#btn-assistente.balao-ia').count() === 1, 'o assistente saiu do alto: só o balão (rxsync-sistema DEC-326)');
   await abrirPainel(page);

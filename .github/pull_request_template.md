@@ -7,6 +7,10 @@
 <!-- Passos que o Jean faz no iPad depois do Merge (abrir a página, testar o painel). -->
 1.
 
+## O que o Jean faz à mão
+
+<!-- Só o obrigatório, passo a passo, ou "Nada". -->
+
 ## Fluxo e design
 
 <!-- Só quando o PR muda tela, botão, texto ou função (o método está no docs/front/metodo.md do rxsync-sistema).
@@ -40,6 +44,10 @@
 
 <!-- As Issues ficam no rxsync-sistema (público, sem dado de terceiro): escreva BlushingMoonlight/rxsync-sistema#NN. -->
 BlushingMoonlight/rxsync-sistema#
+
+## Pendências
+
+<!-- Só defeito de verdade, cliente, dinheiro, segurança, dado de terceiro, lei ou decisão do Jean. Sem nada, "Nenhuma". -->
 
 ## Antes do Merge
 
