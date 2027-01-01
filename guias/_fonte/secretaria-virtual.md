@@ -6,7 +6,7 @@ endereco: secretaria-virtual
 tema: atendimento
 pesquisa-alvo: secretária virtual para consultório
 publicado-em: 2026-12-05
-revisado-em: 2026-12-05
+revisado-em: 2026-12-31
 rascunho: não
 relacionados: paciente-sem-resposta-whatsapp, ia-whatsapp-clinica-cfm, whatsapp-pessoal-e-da-clinica
 perguntas:
@@ -85,7 +85,7 @@ Por isso, nos dois casos, o contrato precisa dizer:
 :::
 
 :::na-rxsync
-A RXSync é a opção de IA. A assistente se apresenta como assistente virtual da clínica na primeira mensagem, marca na agenda e passa a conversa para a equipe quando o paciente pede uma pessoa ou fala de urgência; essa passagem não se desliga. Quando alguém da equipe responde o paciente, ela fica quieta naquela conversa, e a clínica pode pausá-la quando quiser. A clínica é a controladora dos dados, e a RXSync, a operadora. A RXSync não oferece pessoa remota.
+A RXSync é a opção de IA. A assistente se apresenta como assistente virtual da clínica na primeira mensagem, marca na agenda e passa a conversa para a equipe quando o paciente pede uma pessoa ou fala de urgência; essa passagem não se desliga. Quando alguém da equipe responde o paciente, ela fica quieta naquela conversa, e a clínica pode pedir à RXSync a pausa da assistente quando quiser. A clínica é a controladora dos dados, e a RXSync, a operadora. A RXSync não oferece pessoa remota.
 :::
 
 :::perguntas
