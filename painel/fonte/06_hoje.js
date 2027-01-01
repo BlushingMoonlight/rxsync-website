@@ -90,7 +90,7 @@ function hojeRender() {
     el('div', { class: 'pilha' }, btn('Ver resultados', () => ir('resultados'), 'sec', 'grafico')));
   const colLado = [numeros, sem('assistente_dono') && !HOJE.semGestaoFechado && ehDono() ? el('div', { class: 'cartao pad bloco' }, el('p', { class: 'tit-bloco' }, el('span', { class: 'selo-plano', text: 'Gestão' }), 'Assistente de gestão no WhatsApp'),
     el('p', { class: 'mudo', text: 'Pergunte sobre a agenda e peça mudanças pelo seu WhatsApp, sem abrir o painel, e receba o resumo do dia. Faz parte do plano Gestão. Pelo painel, o assistente já está no seu plano, no balão do canto.' }),
-    el('div', { class: 'linha-botoes pilha' }, btn('Conhecer o plano', () => ir('conta/assinatura'), 'sec'), btn('Fechar', () => { HOJE.semGestaoFechado = true; hojeRender(); }, 'fant'))) : null,
+    el('div', { class: 'linha-botoes com-vao' }, btn('Conhecer o plano', () => ir('conta/assinatura'), 'sec'), btn('Fechar', () => { HOJE.semGestaoFechado = true; hojeRender(); }, 'fant'))) : null,
     comPassos ? null : el('div', { class: 'bloco', id: 'appBloco', hidden: true }, el('h2', { text: 'Neste aparelho' }), appBox)];
   trocar(box, blocos, el('div', { class: 'ini-colunas' }, el('div', {}, colPrincipal), el('div', {}, colLado)));
   if (window.rxApp) window.rxApp.hoje(appBox);   // instalar e notificações (painel/app.js, DEC-178)
@@ -266,7 +266,7 @@ function resGraficos(r) {
     const css = getComputedStyle(document.documentElement), MARCA = css.getPropertyValue('--primaria').trim(), CINZA = css.getPropertyValue('--toggle-off').trim(),
       TEXTO2 = css.getPropertyValue('--texto-2').trim(), BORDA = css.getPropertyValue('--borda').trim();
     window.Chart.defaults.font.family = 'Inter, -apple-system, sans-serif'; window.Chart.defaults.font.size = 12; window.Chart.defaults.color = TEXTO2;
-    const base = { responsive: true, maintainAspectRatio: false, animation: { duration: 200 }, plugins: { legend: { display: false } } };
+    const base = { responsive: true, maintainAspectRatio: false, animation: matchMedia('(prefers-reduced-motion: reduce)').matches ? false : { duration: 200 }, plugins: { legend: { display: false } } };
     const eixos = { x: { grid: { display: false } }, y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: BORDA } } };
     const rot = r.serie.map(s => { const p = s.dia.split('-'); return p[2] + '/' + p[1]; });
     RES.graficos.push(new window.Chart($('grDias'), { type: 'bar', data: { labels: rot, datasets: [{ label: 'Pela assistente', data: r.serie.map(s => s.ia), backgroundColor: MARCA, stack: 'a' }, { label: 'Pela equipe', data: r.serie.map(s => s.manual), backgroundColor: CINZA, stack: 'a' }] },

@@ -423,3 +423,13 @@ table.ad td.depois { font-weight: 600; color: var(--texto); }
 .abas.quebra button[aria-selected="true"] { background: var(--primaria-suave); }
 @media (max-width: 767px) { .abas.quebra button { flex: 1 1 auto; } }
 @media (max-width: 389px) { .abas.quebra button { padding: 0 6px; font-size: var(--t-peq); } }
+/* ajuste fino de 01/01/2027: as barras de uso com o mesmo comprimento, para comparar uma clínica com a outra (a etiqueta vai para baixo do nome) */
+@media (min-width: 1024px) { .mestre .linha.cli > .direita { flex: 1 1 100%; justify-content: flex-start; padding-left: calc(40px + var(--e-3)); } }
+@media (max-width: 1023px) and (min-width: 768px) { .mestre .linha.cli > .direita { flex: 0 0 11.5em; } }
+.linha.uso-linha { flex-wrap: nowrap; } .linha.uso-linha > .cresce { flex-basis: 0; } .linha.uso-linha > .direita { flex: 0 0 6em; }
+/* no caminho do alto, encolhe o nome da clínica; a aba em que se está aparece inteira */
+.migalhas li:last-child:nth-child(n+3) { flex-shrink: 0; }
+/* ficha: os três números numa fileira, sem sobrar um sozinho */
+@media (min-width: 768px) and (max-width: 1023px), (min-width: 1200px) { .ficha .kpis:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* a busca já tem o "Fechar": sem o segundo X do navegador ao lado */
+.paleta input::-webkit-search-cancel-button { display: none; }

@@ -641,9 +641,9 @@ function filaCarregar() {
     trocar(box, el('div', { class: 'lista' }, rows.map((x, i) => {
       const oferecida = x.status === 'oferecida';
       const info = [x.servico ? 'Consulta: ' + x.servico : null, x.preferencia ? 'Preferência: ' + x.preferencia : null, x.medico_preferido ? 'Médico: ' + x.medico_preferido : MED.modo ? 'Médico: tanto faz' : null,
-        oferecida && x.vaga_inicio ? 'Vaga oferecida: ' + fmt(x.vaga_inicio) + (x.vaga_medico ? ' · ' + x.vaga_medico : '') + (x.vaga_tipo ? ' · ' + x.vaga_tipo : '') : null].filter(Boolean);
-      return el('div', { class: 'linha' }, el('span', { class: 'ic num', text: String(i + 1) }), el('span', { class: 'tx' }, el('span', { class: 't1', text: x.nome || 'Paciente' }),
-        el('span', { class: 't2', text: 'Na lista desde ' + fmt(x.criado_em) }), info.map(t => el('span', { class: 't2', text: t }))), etq(oferecida ? 'Vaga oferecida' : 'Aguardando', oferecida ? 'atencao' : ''));
+        oferecida && x.vaga_inicio ? pecas(['Vaga oferecida: ' + fmt(x.vaga_inicio), x.vaga_medico, x.vaga_tipo]) : null].filter(Boolean);
+      return el('div', { class: 'linha etq-embaixo' }, el('span', { class: 'ic num', text: String(i + 1) }), el('span', { class: 'tx' }, el('span', { class: 't1', text: x.nome || 'Paciente' }),
+        el('span', { class: 't2', text: 'Na lista desde ' + fmt(x.criado_em) }), info.map(t => typeof t === 'string' ? el('span', { class: 't2', text: t }) : t)), etq(oferecida ? 'Vaga oferecida' : 'Aguardando', oferecida ? 'atencao' : ''));
     })));
   }).catch(() => trocar(box, el('div', { class: 'cartao' }, vazio('Não deu para carregar', 'A lista não carregou agora.', btn('Tentar de novo', filaCarregar, 'sec')))));
 }
@@ -662,12 +662,12 @@ function docCarregar() {
   d24('agenda_documentos').then(rows => {
     if (!rows || !rows.length) { trocar(box, el('div', { class: 'cartao' }, vazio('Nenhum documento recebido ainda.', 'Quando um paciente mandar uma foto ou um PDF, ele aparece aqui.'))); return; }
     trocar(box, rows.map(x => el('div', { class: 'cartao pad bloco' },
-      el('div', { class: 'item-cab' }, el('div', { class: 'tx' }, el('p', { class: 'tit-bloco', text: (x.dados && x.dados.nome_paciente) || x.nome_contato || 'Paciente' }),
-        el('p', { class: 'mudo peq', text: fmt(x.recebido_em) + (x.telefone ? ' · ' + pacTel(x.telefone) : '') })), etq(DOC_TIPOS[x.tipo] || 'Documento', 'marca')),
+      el('div', { class: 'item-cab com-etq' }, el('div', { class: 'tx' }, el('p', { class: 'tit-bloco', text: (x.dados && x.dados.nome_paciente) || x.nome_contato || 'Paciente' }),
+        el('p', { class: 'mudo peq' }, pecas([fmt(x.recebido_em), x.telefone ? pacTel(x.telefone) : null]))), etq(DOC_TIPOS[x.tipo] || 'Documento', 'marca')),
       x.resumo ? el('p', { class: 'peq', text: x.resumo }) : null,
       el('dl', { class: 'dados pilha' }, Object.keys(DOC_ROT).filter(k => { const v = x.dados && x.dados[k]; return v && !(Array.isArray(v) && !v.length); })
         .map(k => [el('dt', { text: DOC_ROT[k] }), el('dd', { text: Array.isArray(x.dados[k]) ? x.dados[k].join(', ') : x.dados[k] })])),
-      el('div', { class: 'linha-botoes pilha' }, x.arquivo_url ? el('a', { class: 'btn sec', href: x.arquivo_url, target: '_blank', rel: 'noopener', text: 'Abrir arquivo' }) : null,
+      el('div', { class: 'linha-botoes com-vao' }, x.arquivo_url ? el('a', { class: 'btn sec', href: x.arquivo_url, target: '_blank', rel: 'noopener', text: 'Abrir arquivo' }) : null,
         x.telefone ? el('a', { class: 'btn sec', href: zap(x.telefone), target: '_blank', rel: 'noopener', text: 'WhatsApp' }) : null,
         btn('Excluir', async () => {
           if (!(await confirmar({ titulo: 'Excluir este registro?', texto: 'O arquivo original continua na conversa do WhatsApp.', botao: 'Excluir', perigo: true }))) return;

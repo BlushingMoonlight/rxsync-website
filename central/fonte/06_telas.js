@@ -125,7 +125,7 @@ TELAS.uso = async c => {
     cartao('Mensagens por dia (todas as clínicas, 30 dias)', null, corpo(grafBarras(d.total_30d.map(x => ({ r: diaCurto(x.dia), v: x.mensagens })), 'Mensagens por dia'))),
     cartao('Clínicas', null, d.clinicas.length ? el('ul', { class: 'lista' }, d.clinicas.map(x => {
       const proj = frac ? Math.round(x.mensagens_mes / frac) : 0;
-      return el('li', {}, el('button', { class: 'linha', type: 'button', onclick: () => irCliente(x.cliente_id, 'recursos') }, el('div', { class: 'cresce' },
+      return el('li', {}, el('button', { class: 'linha uso-linha', type: 'button', onclick: () => irCliente(x.cliente_id, 'recursos') }, el('div', { class: 'cresce' },
         el('div', { class: 't1', text: x.nome }), el('div', { class: 't2 num', text: `${fmtNum(x.mensagens_mes)} de ${fmtNum(x.franquia)}${x.franquia_padrao ? ' (padrão)' : ''} · projeção ${fmtNum(proj)}${x.limitar_franquia ? ' · limita na franquia' : ''}` }),
         barraUso(x.mensagens_mes, x.franquia)), el('div', { class: 'direita' }, etq(planoMostrado(x), 'info', true))));
     })) : vazio())));
@@ -323,7 +323,7 @@ async function telaLead(c, id) {
     cht ? ['Dúvida no chat', (cht.detalhe || {}).duvida || ((cht.detalhe || {}).entregue_em ? 'a Maria recebeu (o texto saiu daqui)' : '—')] : null,
     cht ? ['Quem responde', (cht.detalhe || {}).rota === 'maria' ? 'a Maria, no WhatsApp' : 'a equipe (a Maria estava fora)'] : null];
   const conversa = tst && Array.isArray((tst.detalhe || {}).conversa) ? tst.detalhe.conversa : [];
-  trocar(c, cabecalho(leadNome(l), leadTipo(l), ...acoes),
+  trocar(c, cabecalho(leadNome(l).replace(' · ', '\u00a0· '), leadTipo(l), ...acoes),
     el('div', { class: 'pilha' },
       // A caixa marcada (no cadastro, no teste ou num pedido do chat de antes) é "Aceitou o WhatsApp"; o pedido do chat sem a
       // caixa (rxsync-sistema DEC-291, sql/143) é "Pediu resposta": a base é o pedido da pessoa, não uma autorização.

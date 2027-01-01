@@ -128,7 +128,7 @@ body.teclado .acao-fixa { display: none; }
 .abas button[aria-selected="true"] { color: var(--primaria); border-bottom-color: var(--primaria); font-weight: 600; }
 /* as 3 abas da Agenda cabem nos celulares estreitos, sem a última cortada */
 @media (max-width: 411px) { .abas { gap: 0; } .abas button { padding: 0 var(--e-2); } }
-@media (max-width: 374px) { .abas button { font-size: var(--t-2); } .cab-tela .btn.fant { padding: 0 var(--e-1); font-size: var(--t-2); } }
+@media (max-width: 374px) { .abas button { font-size: var(--t-2); } .cab-tela .btn.fant { padding: 0 var(--e-1); font-size: var(--t-2); } .cab-tela .btn.fant:last-child { margin-right: calc(-1 * var(--e-1)); } }
 .seg { display: inline-flex; border: 1px solid var(--borda-campo); border-radius: var(--r-botao); overflow: hidden; flex: none; }
 .seg button { min-height: var(--alvo); padding: 0 var(--e-3); border: 0; border-left: 1px solid var(--borda); background: var(--superficie); color: var(--texto); font-weight: 500; cursor: pointer; }
 .seg button:first-child { border-left: 0; }
@@ -580,7 +580,7 @@ label.campo > .rot { display: block; margin-bottom: 6px; }
 #entrada .entrada:focus-visible { outline: 2px solid var(--foco); outline-offset: -1px; }
 .campos.molde-f { max-width: none; }   /* da largura do botão de baixo */
 /* celular estreito (344 a 379 px): a hora, o nome e o selo com menos vão, para a segunda linha caber em duas */
-@media (max-width: 379px) { .linha { padding-inline: var(--e-3); } .linha:has(> .linha-abrir), .linha .linha-abrir { gap: var(--e-2); } .linha .hora { width: 44px; } .linha > button.etq { padding: 0 var(--e-2); } }
+@media (max-width: 379px) { .linha { padding-inline: var(--e-3); } .linha:has(> .linha-abrir), .linha .linha-abrir { gap: var(--e-2); } .linha .hora { width: 48px; } .linha > button.etq { padding: 0 var(--e-2); } }
 .dica + .campos { margin-top: var(--e-3); }
 /* o filtro abre como uma lista de escolha: a seta aponta para baixo */
 #agFiltroBtn svg { transform: rotate(90deg); }
@@ -605,3 +605,31 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; } legend { padding: 0
   .perigo-zona > .btn.plena { width: auto; }
 }
 @media (min-width: 1024px) { #pacConteudo > .controles { max-width: 760px; } }
+/* ajuste fino de 01/01/2027: os botões de um cartão lado a lado, e não um embaixo do outro de ponta a ponta */
+.linha-botoes.com-vao { margin-top: var(--e-4); }
+@media (min-width: 768px) { #docLista .linha-botoes > .btn { flex: 0 0 auto; } }
+.item-cab .pecas { display: block; overflow: hidden; }
+/* o título que vem depois de um cartão de campos tem o mesmo respiro dos outros */
+.campos:has(+ :is(h2, h3, .bloco, .tit-bloco)) { margin-bottom: var(--e-6); }
+.chave-linha .t1 { row-gap: 0; }
+/* a escolha embaixo da explicação: o mesmo vão do campo; no celular, colunas iguais e o texto sem encostar na borda */
+.campo > .dica + div > .seg, .campo > .rot-linha + div > .seg { margin-top: 6px; }
+@media (max-width: 499px) { .campo > div > .seg { display: flex; } .campo > div > .seg > button { flex: 1 1 auto; padding: 0 var(--e-1); white-space: nowrap; } }
+/* os números vizinhos na mesma altura, com o rótulo em uma ou duas linhas */
+.numeros { row-gap: 0; margin-bottom: calc(-1 * var(--e-3)); }
+.numeros > .indicador { margin-bottom: var(--e-3); display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 0; align-content: start; }
+.indicador .val small { line-height: 1; }
+.pilha > .btn + .dica { margin-top: 0; }
+.dica + .legenda { margin-top: var(--e-3); }
+.perigo-zona > p + p { margin-top: var(--e-2); }
+.cab-chat .legenda { white-space: nowrap; }
+@media (max-width: 767px) {
+  /* a situação embaixo do texto e o botão da pessoa embaixo do e-mail: nada espremido ao lado */
+  .linha.etq-embaixo { flex-wrap: wrap; align-items: flex-start; row-gap: var(--e-1); } .linha.etq-embaixo > .tx { flex-basis: calc(100% - 36px - var(--e-3)); } .linha.etq-embaixo > .etq { margin-left: calc(36px + var(--e-3)); }
+  .item-cab.com-etq { flex-wrap: wrap; gap: var(--e-2); } .item-cab.com-etq > .tx { flex-basis: 100%; }
+}
+@media (max-width: 379px) {
+  .campo > div > .seg > button { font-size: var(--t-2); }
+  .linha.com-botao { flex-wrap: wrap; row-gap: var(--e-2); } .linha.com-botao > .tx { flex-basis: calc(100% - 44px - var(--e-3)); } .linha.com-botao > .btn { margin-left: calc(44px + var(--e-3)); }
+  #pacConteudo > .controles > #pacFiltro { flex: 0 1 40%; } #pacConteudo > .controles > #pacBusca { flex: 1 1 60%; }
+}
