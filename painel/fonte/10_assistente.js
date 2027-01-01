@@ -75,11 +75,12 @@ paginaIa('limites', 'Limites', 'Assuntos e palavras que a assistente evita, e nÃ
 // A retomada da conversa parada saiu (rxsync-sistema DEC-272): a assistente nunca puxa conversa sozinha.
 const lembretesLigados = () => ligado('func_lembretes') && String(VAL.lembrete_horarios || '').trim() !== 'nao';
 paginaIa('automaticas', 'Mensagens automÃ¡ticas', 'O que a assistente envia sozinha aos pacientes.', () => {
+  const mostrarHorarios = () => document.querySelectorAll('[data-lembretes]').forEach(x => x.classList.toggle('oculto', !lembretesLigados()));
   const { hid, sw } = chaveEl('lembretes', 'Lembretes de consulta', { semId: true, valor: lembretesLigados, aoMudar: async lig => {
     if (!(await salvarCampo('func_lembretes', lig ? 'SIM' : ''))) return false;
     if (lig && String(VAL.lembrete_horarios || '').trim() === 'nao') { if (!(await salvarCampo('lembrete_horarios', '24,2'))) return false; sincronizarCampo('lembrete_horarios'); }
-    rapida(lig ? 'Ligado: lembretes de consulta.' : 'Desligado: lembretes de consulta.', { desfazer: () => salvarCampo('func_lembretes', lig ? '' : 'SIM').then(() => sincronizarCampo('lembretes')) });
-    document.querySelectorAll('[data-lembretes]').forEach(x => x.classList.toggle('oculto', !lembretesLigados()));
+    rapida(lig ? 'Ligado: lembretes de consulta.' : 'Desligado: lembretes de consulta.', { desfazer: () => salvarCampo('func_lembretes', lig ? '' : 'SIM').then(() => { sincronizarCampo('lembretes'); mostrarHorarios(); }) });
+    mostrarHorarios();
     return true;
   } });
   hid.setAttribute('data-campo', 'lembretes');

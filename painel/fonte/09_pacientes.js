@@ -55,11 +55,13 @@ function pacListaCarregar(maisUma) {
   const seq = ++PAC.seq, lista = $('pacLista'); if (!lista) return;
   if (!maisUma) { PAC.pagina = 0; PAC.itens = []; trocar(lista, el('div', { class: 'cartao' }, esqueleto())); $('pacTotal').textContent = ''; }
   $('pacMais').hidden = true;
+  // "Mostrar mais 50" que falhou: a lista fica, e o toque seguinte pede a mesma página.
+  const falhou = t => { if (maisUma) { PAC.pagina -= 1; $('pacMais').hidden = false; rapida(t); } else trocar(lista, aviso('perigo', t)); };
   p24('paciente_listar', { busca: PAC.busca, filtro: PAC.filtro, pagina: PAC.pagina }).then(d => {
     if (seq !== PAC.seq) return;   // chegou a resposta de uma busca antiga
-    if (!d.ok) { trocar(lista, aviso('perigo', pacErro(d))); return; }
+    if (!d.ok) { falhou(pacErro(d)); return; }
     PAC.sujo = false; PAC.total = d.total || 0; PAC.itens = PAC.itens.concat(d.pacientes || []); pacListaRender();
-  }).catch(() => { if (seq === PAC.seq) trocar(lista, aviso('perigo', PAC_ERROS.interno)); });
+  }).catch(() => { if (seq === PAC.seq) falhou(PAC_ERROS.interno); });
 }
 function pacLinha(p, atual) {
   const tags = [];
