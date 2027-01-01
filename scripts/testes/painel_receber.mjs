@@ -15,7 +15,7 @@
 import { abrirNavegador, servirSite } from './apoio/central_simulado.mjs';
 let falhas = 0; const ok = (c, m) => { if (!c) { console.log('✗ ' + m); falhas++; } else console.log('✓ ' + m); return c; };
 const N8N = 'https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io/webhook/';
-const E = { asaas: false, interna: false, conectar: null, segurar: null };
+const E = { papel: 'dono', asaas: false, interna: false, conectar: null, segurar: null };
 const chamadas = [];
 const MEDICOS = () => ({ modo_medicos: true, funcoes_padrao: { paga_consultorio: false }, medicos: [{ id: 1, nome: 'Dra. Ana Teste', ativo: true, funcoes: {}, grade: [{ dia: 1, inicio: '08:00', fim: '12:00' }],
   tipos: [{ id: 5, nome: 'Primeira consulta', duracao_min: 40, ativo: true, link_pagamento: '', valor: null },
@@ -25,7 +25,7 @@ const status = () => ({ ok: true, conectado: false, plataformas: { reservio: 'Re
 function responder(caminho, b) {
   chamadas.push({ caminho, acao: b.acao, dados: b.dados || {} });
   if (caminho === 'autoedicao') {
-    if (b.acao === 'abrir') return { ok: true, papel: 'dono', editaveis: { nome_exibicao: 'Clínica Ana Teste', fuso_horario: 'America/Sao_Paulo', func_pagamento_link: 'SIM', func_medicos: 'SIM', pagamento_link: 'https://pag.exemplo.com/geral', pagamento_valor_padrao: '300,00' },
+    if (b.acao === 'abrir') return { ok: true, papel: E.papel, editaveis: { nome_exibicao: 'Clínica Ana Teste', fuso_horario: 'America/Sao_Paulo', func_pagamento_link: 'SIM', func_medicos: 'SIM', pagamento_link: 'https://pag.exemplo.com/geral', pagamento_valor_padrao: '300,00' },
       recursos: { medicos: true, pacientes: true } };
     if (b.acao === 'agenda_medicos_listar') return { ok: true, data: MEDICOS() };
     if (b.acao === 'agenda_tipo_salvar') return { ok: true, data: { ok: true } };
@@ -82,6 +82,20 @@ ok(salvo && salvo.dados.id === 5 && salvo.dados.link_pagamento === 'https://pag.
 await page.locator('#pagModo button[data-v="asaas"]').click();
 ok(await visivel(page.locator('#asaasChave')), '2. tocar em "Asaas da clínica" abre o "Conectar o Asaas"');
 await ctx.close();
+
+// 2: a equipe vê o link de pagamento, mas só o dono muda (rxsync-sistema DEC-577); o resto ela edita
+E.papel = 'equipe';
+({ ctx, page } = await abrir(390));
+await page.goto(site.base + '/painel/#agenda/horarios/pagamento'); await page.locator('#pagMedResumo .linha').first().waitFor();
+ok(await visivel(page.getByText('Só o dono da conta muda o link de pagamento.')), '2. equipe: diz que só o dono muda o link');
+ok(await page.locator('#campo_pagamento_link').isDisabled() && !(await page.locator('#campo_pagamento_texto').isDisabled()), '2. equipe: o link geral travado, a frase não');
+await page.locator('#pagMedResumo .linha', { hasText: 'Retorno' }).click();
+await page.locator('#tpLink').waitFor();
+ok(await page.locator('#tpLink').isDisabled() && await page.locator('#tpLink').inputValue() === 'https://pag.exemplo.com/retorno', '2. equipe: o link do tipo aparece travado');
+await page.fill('#tpDur', '25'); await page.getByRole('button', { name: 'Salvar', exact: true }).click(); await page.waitForTimeout(400);
+const daEquipe = chamadas.filter(c => c.acao === 'agenda_tipo_salvar').pop();
+ok(daEquipe.dados.id === 6 && daEquipe.dados.duracao_min === 25 && daEquipe.dados.link_pagamento === 'https://pag.exemplo.com/retorno', '2. equipe: salva a duração com o mesmo link');
+await ctx.close(); E.papel = 'dono';
 
 // 2: com o Asaas conectado (iPad)
 E.asaas = true;
