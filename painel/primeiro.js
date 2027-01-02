@@ -19,6 +19,10 @@
   const DIAS = [['seg', 'Seg', 'segunda'], ['ter', 'Ter', 'terça'], ['qua', 'Qua', 'quarta'], ['qui', 'Qui', 'quinta'], ['sex', 'Sex', 'sexta'], ['sab', 'Sáb', 'sábado'], ['dom', 'Dom', 'domingo']];
   const HORAS = []; for (let m = 6 * 60; m <= 22 * 60; m += 30) HORAS.push(String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'));
   // rxsync-sistema DEC-580: a ajuda é o chat do site, que responde na hora (o mesmo link da página de teste), em outra aba.
+  // rxsync-sistema DEC-582: dois momentos do começo, um de cada vez e só no primeiro acesso, para a RXSync saber onde a
+  // conta parou. Vai pelo tour_marcar, sem dado da clínica; se falhar, nada muda na tela.
+  const PASSEI = {};
+  const passei = m => { if (PASSEI[m]) return; PASSEI[m] = true; try { c29('tour_marcar', { tela: 'primeiro/' + m, estado: 'visto' }).catch(() => {}); } catch (e) {} };
   const ajuda = () => el('a', { class: 'link', href: '/?suporte=1', target: '_blank', rel: 'noopener', id: 'primAjuda', text: 'Preciso de ajuda' });
   let DADOS = Q.ler();
   // O que o servidor diz além do passo (termos_estado, sql/151): voltar (o D4 mostra "‹ Sobre a clínica" só quando o D3
@@ -328,12 +332,12 @@
       // rxsync-sistema DEC-315: conectado ainda não é no ar (o 23 põe no ar no ciclo dele); no_ar ausente = resposta antiga.
       if (r && r.ok && r.status === 'conectado') { if (r.no_ar === false) ligando(); else noAr(); return; }
       if (r && r.ok && r.codigo_numeros && Z.modo === 'numeros') {
-        viu = true; Z.final = r.final_numero || ''; const c = Q.zapCodigoBonito(r.codigo_numeros); if (c !== Z.codigo) { Z.codigo = c; codigoNovo(); } return;
+        viu = true; Z.final = r.final_numero || ''; passei('codigo'); const c = Q.zapCodigoBonito(r.codigo_numeros); if (c !== Z.codigo) { Z.codigo = c; codigoNovo(); } return;
       }
       // No modo de números, um QR sem o código de números (o guardado de antes) não serve no próprio celular: continua esperando.
       if (r && r.ok && r.qr && Z.modo === 'numeros' && !r.sem_numero) return;
       if (r && r.ok && r.qr) {
-        viu = true; Z.semNumero = !!r.sem_numero; if (Z.semNumero) Z.modo = 'qr';
+        viu = true; passei('codigo'); Z.semNumero = !!r.sem_numero; if (Z.semNumero) Z.modo = 'qr';
         const q = r.qr.indexOf('data:image') === 0 ? r.qr : 'data:image/png;base64,' + r.qr; if (q !== Z.qr) { Z.qr = q; codigoNovo(); } return;
       }
       if (r && r.ok && r.status === 'gerando') return;   // a Evolution leva alguns segundos para gerar
@@ -447,6 +451,7 @@
   const linha = (id, ic, t1, t2, at) => el('a', Object.assign({ class: 'linha', id }, at), el('span', { class: 'ic' }, icone(ic)),
     el('span', { class: 'tx' }, el('span', { class: 't1', text: t1 }), el('span', { class: 't2', text: t2 })), el('span', { class: 'seta' }, icone('seta')));
   function agenda() {
+    passei('agenda');
     pararZap();
     estado('alerta', teste() ? 'Teste grátis' : 'Falta configurar');
     const topo = () => [Q.passosF('primPassos', NOMES, 3), EXTRA.voltar ? voltar('Sobre a clínica', clinica) : null, cab('As consultas já marcadas')];

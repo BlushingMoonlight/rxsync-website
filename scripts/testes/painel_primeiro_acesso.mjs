@@ -161,6 +161,7 @@ for (const largura of [390, 820, 1024]) {
   if (largura === 390) {
     await page.locator('#primCodigo').waitFor();
     ok(await page.locator('#primCodigo').textContent() === 'K7QD-2M9X' && op.c23[0].acao === 'qr' && op.c23[0].numeros === true, 'no celular: o código de 8 letras e números' + L);
+    ok(op.c29.some(x => x.acao === 'tour_marcar' && (x.tela || (x.dados || {}).tela) === 'primeiro/codigo'), 'o código apareceu: a RXSync fica sabendo que a clínica o viu' + L);
     ok(await page.locator('#primCopiar').textContent() === 'Copiar o código' && await page.locator('#primTela .btn.pri').count() === 1, 'uma ação principal: "Copiar o código"' + L);
     ok(await page.locator('#primModo').textContent() === 'Mostrar o código QR' && await page.locator('#primAjuda').textContent() === 'Preciso de ajuda', 'embaixo: "Mostrar o código QR" e "Preciso de ajuda"' + L);
     ok(await semRolarDoLado(page), '"Conectar o WhatsApp": nada passa da largura' + L);
@@ -394,6 +395,7 @@ for (const largura of [390, 820, 1024]) {
   await page.click('#primPedir');
   await page.locator('#primNoAr').waitFor();
   ok((await page.locator('#primTela').textContent()).includes('Ela ainda não marca consultas'), 'no ar: a tela diz que ela ainda não marca consultas' + L);
+  ok(op.c29.filter(x => x.acao === 'tour_marcar').map(x => x.tela || (x.dados || {}).tela).join() === 'primeiro/agenda', 'a passagem pela agenda é marcada uma vez só; sem código à vista, o código não' + L);
   op.passo = '';
   await page.click('#primPainel');
   await page.locator('#btnLigarMarcacao').waitFor();
