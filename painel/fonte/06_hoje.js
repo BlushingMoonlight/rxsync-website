@@ -131,8 +131,12 @@ function proximoAssunto() {
 // Os motivos que o servidor grava sozinho, inteiros, sem o paciente ter pedido ninguém (rxsync-sistema sql/128 e sql/245: o
 // arquivo que a assistente não lê; sql/283, DEC-493: ela não conseguiu responder). O "Também:" junta os motivos: se algum não
 // for daqui, houve pedido. Texto mudado no servidor volta ao título de pedido.
+// O limite do dia (sql/342) e o aviso que não saiu (sql/372, DEC-617) também.
+const LIMITE_DIA = 'Mandou mais de 150 mensagens em 24 horas. A assistente parou de responder nesta conversa até a contagem baixar.';
 const SEM_PEDIDO = ['Mandou foto, PDF, áudio ou arquivo (um exame, talvez) para a equipe ver', 'Mandou foto, PDF ou arquivo (um exame, talvez) para a equipe ver',
-  'A assistente não conseguiu responder. Responda por aqui.'];
+  'A assistente não conseguiu responder. Responda por aqui.',
+  'Não deu para confirmar quem mandou esta mensagem. Antes de mudar a agenda, ligue para a pessoa.', LIMITE_DIA,
+  'Não deu para avisar o paciente de que a consulta foi cancelada. Fale com ele.', 'Não deu para avisar o paciente do novo horário da consulta. Fale com ele.'];
 const semPedido = motivo => String(motivo || '').split(' Também: ').every(m => SEM_PEDIDO.includes(m));
 // Um chamado de "Precisa de você" (S3): urgência, pediu uma pessoa ou espera a equipe, o motivo, há quanto tempo, quando a assistente volta, "Abrir no WhatsApp" e "Resolvido".
 function chamadoLinha(ch) {
@@ -143,7 +147,7 @@ function chamadoLinha(ch) {
   // P4 (sql/074): a hora em que a assistente volta a responder a conversa (vazio = ela não parou). Quando a equipe responde
   // o paciente, o chamado sai sozinho.
   let volta = '';
-  if ('volta_em' in ch) {
+  if ('volta_em' in ch && !String(ch.motivo || '').includes(LIMITE_DIA)) {   // no limite do dia ela parou: o motivo já diz
     const v = ch.volta_em ? new Date(ch.volta_em).getTime() : null, dia = ch.volta_em ? chaveIso(ch.volta_em) : '';
     volta = v == null ? 'a assistente continua respondendo' : v <= Date.now() ? 'a assistente já voltou a responder'
       : 'a assistente volta a responder ' + (dia === chave(hojeLocal()) ? '' : dia === chave(somaDias(hojeLocal(), 1)) ? 'amanhã ' : 'em ' + dia.slice(8, 10) + '/' + dia.slice(5, 7) + ' ') + 'às ' + hhmm(minDia(ch.volta_em));
