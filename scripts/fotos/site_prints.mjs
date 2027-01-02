@@ -36,7 +36,7 @@ const COMPUTADOR = [1280, 860], INICIAL = [1280, 800], CELULAR = [390, 740];   /
 // Cada foto: a tela, o tamanho da janela, a hora, o que fazer antes e os arquivos que saem dela ([nome, largura] ou, no
 // recorte, [nome, largura, [x, y, largura, altura]], em pontos da foto, que tem o dobro da janela).
 const FOTOS = [
-  { nome: 'hoje', cabe: { hoje: 3 }, rota: 'hoje', tela: [1180, 738],   // nesta largura, os três números de 30 dias ficam um embaixo do outro, sem espaço vazio
+  { nome: 'hoje', cabe: { hoje: 2 }, rota: 'hoje', tela: [1180, 738],   // nesta largura, os três números de 30 dias ficam um embaixo do outro, sem espaço vazio
     sai: [['hoje-pc', 1840]] },
   { nome: 'agenda', rota: 'agenda', tela: INICIAL, sai: [['agenda-pc', 1840]] },
   { nome: 'pacientes', cabe: { pacientes: 8 }, rota: 'pacientes', tela: INICIAL, sai: [['pacientes-pc', 1840]] },

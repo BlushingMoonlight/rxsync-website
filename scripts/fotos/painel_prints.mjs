@@ -30,7 +30,7 @@ for (const dia of [2, 3, 4, 5, 6]) for (const [h, m, i] of [[8, 0, 0], [9, 0, 1]
   AGENDA.push({ id: id++, nome_paciente: NOMES[k], telefone_paciente: tel(k), servico: i % 3 === 0 ? 'Retorno' : 'Consulta', inicio: em(dia, h, m), fim: em(dia, h, m + (med.id === 1 ? 50 : 40)),
     status: 'agendado', visto: !(dia === 4 && i < 2), criado_por: i % 2 ? 'ia' : 'manual', presenca: dia === 4 && i < 4 ? 'confirmada' : null, medico_id: med.id, pago_em: i % 3 === 1 ? em(dia - 1, 18) : null });
 }
-const SERIE = Array.from({ length: 30 }, (_, i) => { const d = new Date(Date.UTC(2026, 9, 6 + i)); const sem = d.getUTCDay(); return { dia: d.toISOString().slice(0, 10), ia: [0, 4, 5, 3, 4, 3, 1][sem], manual: [0, 2, 1, 2, 1, 2, 0][sem] }; });
+const SERIE = Array.from({ length: 30 }, (_, i) => { const d = new Date(Date.UTC(2026, 9, 6 + i)); const sem = d.getUTCDay(); return { dia: d.toISOString().slice(0, 10), ia: [0, 4, 3, 3, 3, 3, 1][sem], manual: [0, 2, 3, 2, 1, 1, 0][sem] }; });   // somam 74 e 41, os mesmos números do IND
 const IND = { atual: { conversas: 312, agendadas_ia: 74, agendadas_manual: 41, taxa_agendamento: 24, tempo_resposta_seg: 8, com_lembrete: 96, presenca_confirmada: 84, canceladas: 9, chegaram: 88, faltaram: 6, taxa_faltas: 6, fila_entradas: 12, vagas_repostas: 5 },
   anterior: { conversas: 281, agendadas_ia: 63, agendadas_manual: 44, taxa_agendamento: 22, tempo_resposta_seg: 11, com_lembrete: 90, presenca_confirmada: 73, canceladas: 12, taxa_faltas: 8, fila_entradas: 9, vagas_repostas: 3 },
   serie: SERIE, semana: [1, 22, 26, 24, 21, 19, 3], hora: [0, 0, 0, 0, 0, 0, 0, 2, 9, 14, 12, 8, 4, 6, 11, 13, 10, 7, 5, 6, 8, 4, 2, 1],
@@ -125,7 +125,7 @@ const PRINTS = [
   { nome: 'precisa-de-voce', rota: 'hoje', largura: 390, altura: 670, alt: 'Bloco Precisa de você em Hoje: um paciente que pediu para falar com uma pessoa, com os botões Abrir no WhatsApp e Resolvido' },
   { nome: 'agenda-celular', rota: 'agenda', largura: 390, altura: 730, antes: async p => { const v = p.locator('#calVisao'); if (await v.count()) await v.selectOption('dia'); }, alt: 'Agenda do painel no celular: as consultas do dia, de quem a assistente marcou e de quem a equipe marcou' },
   { nome: 'assistente-valores', rota: 'assistente/valores', largura: 390, altura: 700, alt: 'Tela Assistente, Valores, convênios e regras: os preços, as formas de pagamento e os convênios que a assistente usa nas respostas' },
-  { nome: 'resultados', rota: 'resultados', largura: 390, altura: 730, alt: 'Tela Resultados do painel: conversas, consultas marcadas pela assistente e pela equipe e a comparação com o período anterior' },
+  { nome: 'resultados', rota: 'resultados', largura: 390, altura: 740, alt: 'Tela Resultados do painel no celular: as consultas marcadas pela assistente, as vagas repostas, a taxa de faltas e as confirmações de presença, comparadas com o período anterior' },
   { nome: 'pacientes', cabe: { pacientes: 4 }, rota: 'pacientes', largura: 390, altura: 740, alt: 'Tela Pacientes: a busca e a lista de pacientes com a próxima consulta, com os telefones escondidos' },
   { nome: 'equipe', rota: 'conta/equipe', largura: 390, altura: 690, alt: 'Tela Equipe: o dono e duas pessoas da equipe, cada uma com o próprio e-mail' },
   { nome: 'receber', rota: 'agenda/horarios/pagamento', largura: 390, altura: 760, rolar: '#pagEscolhaTit', alt: 'Tela Receber dos pacientes: a escolha entre Meus links de pagamento e Asaas da clínica, o link da clínica e o link de cada tipo de consulta' }
