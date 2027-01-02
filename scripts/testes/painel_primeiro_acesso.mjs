@@ -43,10 +43,10 @@ function responder(caminho, b, op) {
     return { ok: true };
   }
   if (caminho === 'autoedicao') {
-    if (b.acao === 'abrir') return { ok: true, papel: op.papel || 'dono', editaveis: { nome_exibicao: 'Clínica Inventada', servicos: '', endereco_atendimento: '', fuso_horario: 'America/Sao_Paulo' },
+    if (b.acao === 'abrir') return { ok: true, papel: op.papel || 'dono', editaveis: { nome_exibicao: 'Clínica Inventada', servicos: '', endereco_atendimento: '', fuso_horario: 'America/Sao_Paulo', func_agendamento: op.marca === false ? '' : 'SIM' },
       somenteLeitura: { plano: '', numero_whatsapp: '41999990101' }, recursos: {}, limite_catalogo: 2000,
       conta: { situacao: 'em_teste', dias_restantes: 7, no_ar: op.conectado === true, trial_fim_br: op.conectado ? 'dom. 13/12' : '' } };
-    if (b.acao === 'salvar') { (op.salvar = op.salvar || []).push(b.dados); return { ok: true }; }
+    if (b.acao === 'salvar') { (op.salvar = op.salvar || []).push(b.dados); if (op.naoSalva) return { ok: false, mensagem: 'Não salvou agora.' }; if ('func_agendamento' in b.dados) op.marca = b.dados.func_agendamento === 'SIM'; return { ok: true }; }
     if (b.acao === 'agenda_listar') return { ok: true, data: op.agenda || [] };
     if (b.acao === 'agenda_grade_listar') { op.grades = (op.grades || 0) + 1; return { ok: true, data: op.grade || [] }; }
     return { ok: true, data: [] };
@@ -299,16 +299,24 @@ for (const largura of [390, 1024]) {
   await page.locator('#primAgendaContinuar').waitFor();
   await page.check('input[name="primAgenda"][value="lancar"]'); await page.click('#primAgendaContinuar');
   await page.locator('#primTela h1', { hasText: 'Lance as consultas já marcadas' }).waitFor();
-  ok((await page.locator('#primTela .subtitulo').textContent()).includes('Agenda › Nova consulta') && await page.locator('#primTela .btn.pri').count() === 1
+  ok(await page.locator('#primTela .lista .linha').count() === 3 && /\?lancar#agenda\/horarios\/integracao\/importar$/.test(await page.locator('#primImportar').getAttribute('href'))
+    && (await page.locator('#primLancar').textContent()).includes('Agenda › Nova consulta')
     && (await page.locator('#primFotos').getAttribute('href')).startsWith('mailto:contato@rxsync.com.br?subject=') && op.c23.length === 0,
-    '"Lance as consultas já marcadas": o caminho, "Lançar as consultas", as fotos por e-mail e nada pedido ao 23' + L);
+    '"Lance as consultas já marcadas": importar por arquivo, uma por uma e as fotos por e-mail, e nada pedido ao 23 (DEC-579)' + L);
   await foto(page, 'd35-lancar', largura);
   await page.click('#primLancar');
   await page.locator('#app').waitFor({ state: 'visible' });
   ok(await page.locator('#primeiro').isHidden() && /#agenda$/.test(page.url()) && op.c23.length === 0, 'o painel de sempre abre na Agenda, sem conectar' + L);
+  // DEC-579: o "Conectar o WhatsApp" fica à mão em toda tela, não só em Hoje.
+  for (const h of ['agenda', 'assistente', 'agenda/horarios/integracao/importar']) {
+    await page.evaluate(x => { location.hash = '#' + x; }, h);
+    await page.waitForTimeout(150);
+    ok(await page.locator('#btnFaixaConectar').isVisible() && await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'a faixa com "Conectar o WhatsApp" em ' + h + L);
+    if (h === 'agenda') await foto(page, 'd35-faixa', largura);
+  }
   await page.evaluate(() => { location.hash = '#hoje'; });
   await page.locator('#btnZapConectar').waitFor();
-  ok((await page.locator('#hojeZap').textContent()).includes('Lance antes as consultas já marcadas, em Agenda › Nova consulta'), 'Hoje: o bloco do WhatsApp diz para lançar antes de conectar' + L);
+  ok((await page.locator('#hojeZap').textContent()).includes('Terminou de lançar as consultas já marcadas?') && await page.locator('#btnFaixaConectar').isHidden(), 'Hoje: o bloco do WhatsApp já diz, sem a faixa repetida' + L);
   await foto(page, 'd35-hoje', largura);
   op.agenda = [{ id: 1, inicio: new Date(Date.now() + 86400000).toISOString(), fim: new Date(Date.now() + 86400000 + 1800000).toISOString(), status: 'confirmado', servico: 'Consulta', nome_paciente: 'Paciente Inventado' },
     { id: 2, inicio: new Date(Date.now() + 2 * 86400000).toISOString(), fim: new Date(Date.now() + 2 * 86400000 + 1800000).toISOString(), status: 'cancelado', servico: 'Consulta', nome_paciente: 'Outro Inventado' }];
@@ -320,6 +328,47 @@ for (const largura of [390, 1024]) {
   await passarAgenda(page, 'lancadas');
   await page.locator('#primPedir').waitFor();
   ok(true, '"Já lancei todas" segue para o número' + L);
+  ok(!erros.length, 'sem erro de script' + L + (erros.length ? ': ' + erros.join(' | ') : ''));
+  await ctx.close();
+}
+
+// 2c. "Conectar agora" (DEC-579): desliga o agendamento pela assistente antes do código; no ar, a tela avisa; Hoje mostra
+// "A assistente ainda não marca consultas" até "Ligar a marcação". Mudou de ideia antes de conectar: volta a ligar.
+for (const largura of [390, 820, 1024]) {
+  const L = ` (${largura} px)`;
+  const op = { passo: 'whatsapp', largura };
+  const { ctx, page, erros } = await abrir(op);
+  op.salvar = []; op.naoSalva = true;
+  await page.locator('#primAgendaContinuar').waitFor();
+  await foto(page, 'd35-pergunta', largura);
+  await page.check('input[name="primAgenda"][value="agora"]'); await page.click('#primAgendaContinuar');
+  await page.locator('#primAgendaMsg .aviso').waitFor();
+  ok(await page.locator('#primPedir').count() === 0 && op.c23.length === 0, 'sem gravar a chave, não segue para o código' + L);
+  op.naoSalva = false;
+  await page.click('#primAgendaContinuar');
+  await page.locator('#primPedir').waitFor();
+  ok(op.salvar.length === 2 && op.salvar[1].func_agendamento === '' && op.marca === false, '"Sim, mas quero conectar agora" desliga o agendamento pela assistente antes do código' + L);
+  await page.locator('#primTela .voltar').click();
+  await passarAgenda(page, 'vazia');
+  await page.locator('#primPedir').waitFor();
+  ok(op.marca === true, 'mudou para "a agenda está vazia": o agendamento volta a ligar' + L);
+  await page.locator('#primTela .voltar').click();
+  await passarAgenda(page, 'agora');
+  await page.locator('#primPedir').waitFor();
+  op.conectado = true;
+  await page.click('#primPedir');
+  await page.locator('#primNoAr').waitFor();
+  ok((await page.locator('#primTela').textContent()).includes('Ela ainda não marca consultas'), 'no ar: a tela diz que ela ainda não marca consultas' + L);
+  op.passo = '';
+  await page.click('#primPainel');
+  await page.locator('#btnLigarMarcacao').waitFor();
+  ok(await page.locator('#hojeEstado').count() === 0 && (await page.locator('#hojeSemMarcar').textContent()).includes('Teste grátis: faltam 7 dias'), 'Hoje: um cartão só, com a marcação desligada e os dias do teste' + L);
+  ok(await page.locator('#hojeSemMarcar [data-ir="conta/assinatura"]').count() === 1, 'Hoje, marcação desligada: o dono continua com o caminho para pagar, como link' + L);
+  await foto(page, 'd6-sem-marcar', largura);
+  await page.click('#btnLigarMarcacao');
+  await page.locator('dialog .btn.pri, .janela .btn.pri').last().click();
+  await page.locator('#hojeSemMarcar').waitFor({ state: 'detached' });
+  ok(op.marca === true && await page.locator('#hojeEstado').count() === 1, '"Ligar a marcação", confirmada: a chave liga e o cartão sai' + L);
   ok(!erros.length, 'sem erro de script' + L + (erros.length ? ': ' + erros.join(' | ') : ''));
   await ctx.close();
 }

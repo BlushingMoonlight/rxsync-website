@@ -18,7 +18,7 @@ const CHAMADOS = [
 function responder(url, h, b) {
   const caminho = url.slice(N8N.length);
   chamadas.push({ caminho, acao: b.acao, sessao: h['x-rxsync-painel'] || '', dados: b.dados || {} });
-  if (caminho === 'autoedicao' && b.acao === 'abrir') return { ok: true, editaveis: { nome_exibicao: 'Clínica Painel A', fuso_horario: 'America/Sao_Paulo' }, papel: 'equipe',
+  if (caminho === 'autoedicao' && b.acao === 'abrir') return { ok: true, editaveis: { func_agendamento: 'SIM', nome_exibicao: 'Clínica Painel A', fuso_horario: 'America/Sao_Paulo' }, papel: 'equipe',
     recursos: { pacientes: true, fila: true, documentos: true, teste_gestao: estado.teste_gestao }, conta: { no_ar: true, situacao: estado.situacao, dias_restantes: 4, atendendo_teste: estado.teste } };
   if (caminho === 'autoedicao' && b.acao === 'agenda_chamados') return { ok: true, data: CHAMADOS };
   if (caminho === 'autoedicao' && b.acao === 'agenda_chamado_resolver') return { ok: true, data: { ok: true } };

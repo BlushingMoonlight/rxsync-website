@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FGey0Oq9Kfy6gNf+LASN0YYvahJ0Ep3MwnguJ6nCxEo=' 'self'; style-src 'sha256-WPtq9wFZ1a2ptGPjWcH+9Rfz6FQdyQv3tsOhdTaGQ5Y=' 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io https://brasilapi.com.br; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6ughmVUb+tI7mr+/KSOwC2Xg0+Ebp5an3sD5L+81byw=' 'self'; style-src 'sha256-WPtq9wFZ1a2ptGPjWcH+9Rfz6FQdyQv3tsOhdTaGQ5Y=' 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io https://brasilapi.com.br; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -609,11 +609,12 @@ faixaConexao:()=>CONEXAO.caiu,
 faixaWhatsapp:()=>desconectada()&&!semWhats()&&!hojeAberta(),
 faixaConta:()=>(CONTA||{}).situacao==='suspenso',
 faixaPausa:()=>pausada()&&!pausaNaTela(),
+faixaLancar:()=>PRIM_LANCAR&&!hojeAberta(),
 faixaTermos:()=>!!(TERMOS&&TERMOS.mostrar)
 };
 let mostrou=false;
 for(const[id,cond]of Object.entries(fx)){
-const f=faixaEl(id,id==='faixaConexao'||id==='faixaWhatsapp'||id==='faixaConta'?'erro':'');
+const f=faixaEl(id,id==='faixaConexao'||id==='faixaWhatsapp'||id==='faixaConta'?'erro':id==='faixaLancar'?'info':'');
 const vale=!mostrou&&cond();
 if(vale){mostrou=true;faixaMontar(id,f);}
 f.hidden=!vale;
@@ -626,6 +627,8 @@ if(id==='faixaWhatsapp')trocar(f,icone('alerta'),el('div',{class:'txt'},el('stro
 el('div',{class:'acoes'},btn('Reconectar',()=>zapIniciar(),'sec')));
 if(id==='faixaConta')trocar(f,icone('alerta'),el('div',{class:'txt'},el('strong',{text:'Assistente suspensa. '}),'As mensagens chegam para a equipe. Para ela voltar, pague a mensalidade em aberto ou fale com a RXSync respondendo um e-mail nosso.'),
 ehDono()?el('div',{class:'acoes'},btn('Pagar',()=>ir('conta/assinatura'),'sec')):null);
+if(id==='faixaLancar')trocar(f,icone('zap'),el('div',{class:'txt',text:'Terminou de lançar as consultas?'}),
+el('div',{class:'acoes'},btn('Conectar o WhatsApp',()=>zapIniciar(),'sec',null,{id:'btnFaixaConectar'})));
 if(id==='faixaPausa'){
 const desde=pausaQuando(PAUSA&&PAUSA.pausada_em);
 trocar(f,icone('pausa'),el('div',{class:'txt',id:'faixaPausaTxt'},el('strong',{text:'Assistente pausada. '}),
@@ -973,7 +976,12 @@ const nAmanha=ativos.filter(a=>a.servico!=='BLOQUEIO'&&chaveIso(a.inicio)===aman
 const e=estadoAssistente();
 const blocos=[];
 blocos.push(zapBloco());
-if(e.cartao&&!e.zap)blocos.push(el('div',{class:'cartao pad bloco',id:pausada()?'hojePausa':'hojeEstado'},el('p',{class:'tit-bloco'},el('span',{class:'ponto '+e.ponto}),e.t1),el('p',{class:'mudo',text:e.t2}),
+if(CONTA.situacao==='em_teste'&&!ligado('func_agendamento')&&!pausada()&&!desconectada())blocos.push(el('div',{class:'cartao pad bloco',id:'hojeSemMarcar'},
+el('p',{class:'tit-bloco'},el('span',{class:'ponto alerta'}),'A assistente ainda não marca consultas'),
+el('p',{class:'mudo',text:'Ela responde as dúvidas e passa os pedidos de consulta para a equipe. Lance as consultas já marcadas e ligue a marcação. '+e.t1+'.'}),
+el('div',{class:'linha-botoes com-vao'},btn('Ligar a marcação',marcacaoLigar,'pri',null,{id:'btnLigarMarcacao'}),btn('Abrir a agenda',()=>ir('agenda'),'sec')),
+e.acao&&e.acao[1]==='conta/assinatura'&&ehDono()?el('button',{class:'link',type:'button','data-ir':'conta/assinatura',text:e.acao[0]}):null));
+else if(e.cartao&&!e.zap)blocos.push(el('div',{class:'cartao pad bloco',id:pausada()?'hojePausa':'hojeEstado'},el('p',{class:'tit-bloco'},el('span',{class:'ponto '+e.ponto}),e.t1),el('p',{class:'mudo',text:e.t2}),
 e.acao&&(ehDono()||e.acao[1]!=='conta/assinatura')?el('div',{class:'pilha'},btn(e.acao[0],()=>ir(e.acao[1]),'pri'),
 null):null));
 if(CONTA.cancelar_em)blocos.push(aviso('atencao','Cancelamento agendado para '+CONTA.cancelar_em+'. Até lá tudo funciona normalmente. ',ehDono()?el('button',{class:'link',type:'button','data-ir':'conta/assinatura',text:'Desistir do cancelamento'}):null));
@@ -1027,6 +1035,11 @@ comPassos?null:el('div',{class:'bloco',id:'appBloco',hidden:true},el('h2',{text:
 trocar(box,blocos,el('div',{class:'ini-colunas'},el('div',{},colPrincipal),el('div',{},colLado)));
 if(window.rxApp)window.rxApp.hoje(appBox);
 faixasAtualizar();
+}
+async function marcacaoLigar(){
+if(!(await confirmar({titulo:'Ligar a marcação de consultas?',texto:'A assistente passa a oferecer aos pacientes todos os horários livres na agenda do painel. Confira antes se as consultas já marcadas estão lá.',botao:'Ligar a marcação'})))return;
+if(await salvarCampo('func_agendamento','SIM')){sincronizarCampo('func_agendamento');rapida('Pronto: a assistente já marca consultas.');hojeRender();}
+else rapida('Não deu para ligar agora. Tente de novo.');
 }
 const ASSUNTOS=[
 ['Atendimentos e valores',()=>VAL.politica_precos,'assistente/valores','para a assistente responder quanto custa'],
@@ -3228,7 +3241,7 @@ return;
 if(fase==='nunca'){
 trocar(ZAP_EL,h,el('div',{class:'cartao pad'},
 el('p',{class:'tit-bloco'},el('span',{class:'ponto'}),'Falta conectar o WhatsApp ',el('span',{class:'etq',text:'Não conectado'})),
-el('p',{class:'mudo',text:PRIM_LANCAR?'Lance antes as consultas já marcadas, em Agenda › Nova consulta: a assistente oferece só os horários livres no painel. Quando terminar, conecte o WhatsApp e ela começa a responder os pacientes.'
+el('p',{class:'mudo',text:PRIM_LANCAR?'Terminou de lançar as consultas já marcadas? Conecte o WhatsApp, e a assistente começa a responder os pacientes.'
 :'A assistente começa a responder os pacientes assim que o WhatsApp da clínica conectar. Enquanto isso, dá para conversar com ela no teste.'}),
 el('div',{class:'zap-acoes'},dono?btn('Conectar o WhatsApp',()=>zapIniciar(),'pri',null,{id:'btnZapConectar'}):null,
 btn('Testar a assistente',()=>testar(),'sec')),
