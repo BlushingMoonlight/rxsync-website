@@ -1,10 +1,10 @@
 # RXSync
 
-> Assistente virtual com IA que atende pacientes no WhatsApp 24h, marca consultas e manda lembretes. 7 dias grátis, sem cartão.
+> Assistente com IA que atende pacientes no WhatsApp 24h, marca consultas e manda lembretes. 7 dias grátis, sem cartão.
 
 ## Páginas principais
 
-- [Secretária virtual com IA no WhatsApp para clínicas](https://rxsync.com.br/): Assistente virtual com IA que atende pacientes no WhatsApp 24h, marca consultas e manda lembretes. 7 dias grátis, sem cartão.
+- [Secretária virtual com IA no WhatsApp para clínicas](https://rxsync.com.br/): Assistente com IA que atende pacientes no WhatsApp 24h, marca consultas e manda lembretes. 7 dias grátis, sem cartão.
 - [Painel da clínica](https://rxsync.com.br/painel-da-clinica/): Veja o painel da RXSync por dentro: a agenda de consultas, os pacientes, o que precisa de você hoje e os resultados da assistente. Teste 7 dias grátis.
 - [Preços](https://rxsync.com.br/precos/): Sem cobrança por mensagem. Veja o que cada plano inclui e teste 7 dias grátis, sem cartão.
 

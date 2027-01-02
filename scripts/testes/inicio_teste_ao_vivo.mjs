@@ -92,7 +92,7 @@ for (const [largura, altura] of [[390, 844], [820, 1180], [1280, 800]]) {
   await contato(page, 'Maria Teste', '+55 (41) 99123-0000', true);
   await page.getByText(FALAS[0]).waitFor();
   const [ini, msg] = doTeste(chamadas);
-  ok(ini.corpo.nome === 'Maria Teste' && ini.corpo.telefone === '41991230000' && ini.corpo.aceite_whatsapp === true && ini.corpo.versao_politica === VERSAO_POLITICA && !('clinica' in ini.corpo) && ini.corpo.pagina.startsWith('http'), 'o teste começa com o nome, o WhatsApp, o aceite, a versão da Política e a origem' + L);
+  ok(ini.corpo.nome === 'Maria Teste' && ini.corpo.telefone === '41991230000' && ini.corpo.aceite_whatsapp === true && ini.corpo.aceite_whatsapp_versao === '2027-01-v2' && ini.corpo.versao_politica === VERSAO_POLITICA && !('clinica' in ini.corpo) && ini.corpo.pagina.startsWith('http'), 'o teste começa com o nome, o WhatsApp, o aceite, a versão da Política e a origem' + L);
   ok(msg.corpo.mensagem === 'Preciso de pediatra' && msg.corpo.sessao === SESSAO, 'a primeira mensagem segue sozinha depois do contato' + L);
   ok(await page.locator('#mtSug').isHidden() && await page.locator('#mtCont').innerText() === '4 mensagens', 'o contador mostra as que faltam' + L);
   await foto('4-resposta');

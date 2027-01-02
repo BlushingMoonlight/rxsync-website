@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kZryue0+xt23Msi+w2XAdXYzcVvpfhPbEsBuu9dxw5A=' 'self'; style-src 'sha256-wBn/NxoI/yjkjaJ2JlvztyL/SgfLiO0YTXz4+Fsjjno=' 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io https://brasilapi.com.br; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-odwpYIIe71UUqg8GE0Z9QsNTekuUf0SmVyFN0UKQsmA=' 'self'; style-src 'sha256-wBn/NxoI/yjkjaJ2JlvztyL/SgfLiO0YTXz4+Fsjjno=' 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io https://brasilapi.com.br; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -715,7 +715,7 @@ const CAMPOS=[
 {"key":"profissionais","grupo":"clinica","tipo":"textarea","label":"Profissionais","hint":"Nome, especialidade e registro de quem atende.","ph":"Dra. Ana Souza, dermatologista (CRM-SC 12345)"},
 {"key":"endereco_atendimento","grupo":"clinica","tipo":"textarea","label":"Endereço","hint":"","ph":"Rua Felipe Schmidt, 120, sala 304, Centro, Florianópolis/SC"},
 {"key":"como_chegar","grupo":"clinica","tipo":"textarea","label":"Como chegar","hint":"Estacionamento, ônibus, acessibilidade, ponto de referência.","ph":"Estacionamento conveniado no subsolo. Prédio com elevador e rampa."},
-{"key":"saudacao","grupo":"conversa","tipo":"textarea","label":"Primeira mensagem","hint":"Como ela começa a conversa. Ela sempre avisa que é uma assistente virtual.","ph":"Olá! Aqui é a assistente virtual da Clínica Vida."},
+{"key":"saudacao","grupo":"conversa","tipo":"textarea","label":"Primeira mensagem","hint":"Como ela começa a conversa. Na primeira resposta, ela sempre avisa que o atendimento é automático.","ph":"Olá! Aqui é o atendimento automático da Clínica Vida."},
 {"key":"tom_de_voz","grupo":"conversa","tipo":"textarea","label":"Tom de voz","hint":"Descreva em poucas palavras como ela deve falar.","ph":"Acolhedor e direto, sem gírias. Trata o paciente por você."},
 {"key":"horario_funcionamento","grupo":"conversa","tipo":"text","label":"Horário de funcionamento","hint":"O que ela responde quando perguntam o horário. Os horários em que ela marca consultas ficam em Agenda › Ajustes da agenda.","ph":"Segunda a sexta, das 8h às 18h"},
 {"key":"horario_humano","grupo":"conversa","tipo":"text","label":"Horário da equipe","hint":"Quando há alguém da equipe para responder no WhatsApp.","ph":"Segunda a sexta, das 8h às 17h"},
@@ -3433,7 +3433,7 @@ return el('div',{class:'como-chamar',id:'comoChamar'},el('strong',{text:'Como ch
 el('p',{text:'Pelo WhatsApp da clínica, ele só responde à mensagem que começa com '+(n?'“'+n+'” ou “assistente”':'“assistente”')+', por texto ou áudio. Exemplo: “'+ex+', como está a agenda de amanhã?”'}),
 el('p',{text:'Se ele perguntar algo, responda logo em seguida, em até 10 minutos, sem repetir o nome. Para encerrar, escreva “pare”.'}),
 maisSobre('Mensagens sem o nome',['O resto ele ignora: esses números podem conversar com a clínica sem receber resposta dele e sem gastar as perguntas do dia. O áudio é transcrito para saber se ele foi chamado.']),
-el('p',{class:'dica',text:n?'O nome é o da “Primeira mensagem” da clínica.':'Para chamar por um nome, escreva na “Primeira mensagem” algo como “Aqui é a Rúbia, assistente virtual da clínica”.'}),
+el('p',{class:'dica',text:n?'O nome é o da “Primeira mensagem” da clínica.':'Para chamar por um nome, escreva na “Primeira mensagem” algo como “Aqui é a Rúbia, do atendimento automático da clínica”.'}),
 el('button',{class:'link',type:'button','data-ir':'assistente/conversa',text:'Assistente › Jeito de conversar'}));
 }
 function comoChamarPor(){

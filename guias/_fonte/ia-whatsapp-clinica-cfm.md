@@ -81,7 +81,7 @@ Baixo risco não quer dizer sem regra: a avaliação do risco, o aviso ao pacien
 :::
 
 :::na-rxsync
-Na RXSync, a assistente se apresenta na primeira resposta como a assistente virtual da clínica, a partir da primeira mensagem que a clínica escreve no painel. Se o paciente perguntar se fala com uma pessoa ou com um robô, ela não finge ser uma pessoa. Ela não diagnostica nem indica tratamento, e passa a conversa para a equipe quando o paciente pede uma pessoa ou fala de urgência. A avaliação de risco é da clínica.
+Na RXSync, a assistente avisa na primeira resposta que é o atendimento automático da clínica, a partir da primeira mensagem que a clínica escreve no painel. Se o paciente perguntar se fala com uma pessoa ou com um robô, ela não finge ser uma pessoa. Ela não diagnostica nem indica tratamento, e passa a conversa para a equipe quando o paciente pede uma pessoa ou fala de urgência. A avaliação de risco é da clínica.
 :::
 
 ## E a LGPD

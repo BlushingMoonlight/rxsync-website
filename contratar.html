@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ap/mgTdOcRZLn2hC8UM4LIyII0HO/yVdMGym6l6G+8g=' 'self' https://*.googletagmanager.com; style-src 'sha256-QS4PfqDcW0jMYPQ4jKJBMxibV8H978ioLt37hI37hPo=' 'self'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TAsbRS6C4Hwxc6qCiqOhxZ4vKvOi7+RsiYWMQ09ff/0=' 'self' https://*.googletagmanager.com; style-src 'sha256-QS4PfqDcW0jMYPQ4jKJBMxibV8H978ioLt37hI37hPo=' 'self'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icones/rxsync-32.png">
@@ -107,7 +107,7 @@
           <p class="erro-txt" id="whatsappErro" hidden></p><p class="dica" id="whatsappDica">O número em que os pacientes falam com a clínica. É nele que a assistente vai atender.</p></div>
         <label class="marcar"><input type="checkbox" id="aceite"><span>Li e aceito os <a href="/termos/" target="_blank" rel="noopener">Termos de Uso</a> (com o Acordo de Tratamento de Dados) e a <a href="/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
         <p class="erro-txt" id="aceiteErro" hidden></p>
-        <label class="marcar"><input type="checkbox" id="aceiteWhatsapp"><span>Aceito que a RXSync fale comigo pelo WhatsApp, inclusive pela assistente virtual dela. <span class="mudo">(opcional)</span></span></label>
+        <label class="marcar"><input type="checkbox" id="aceiteWhatsapp" data-versao="2027-01-v2"><span>Aceito que a RXSync fale comigo pelo WhatsApp, inclusive pelo atendimento automático dela. <span class="mudo">(opcional)</span></span></label>
         <div class="isca" aria-hidden="true"><label for="empresa_site">Não preencher</label><input id="empresa_site" tabindex="-1" autocomplete="off"></div>
         <div id="msgConta" role="alert"></div>
         <button class="btn pri plena" type="submit" id="btnCriar">Criar a conta</button>
@@ -161,7 +161,7 @@
 const WEBHOOK = 'https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io/webhook/cadastro';
 const ORIGEM_CHAVE = 'rxsync-site-2026';
 const VERSAO_TERMOS = '2026-12-v20';
-const VERSAO_POLITICA = '2026-12-v48';
+const VERSAO_POLITICA = '2027-01-v49';
 const $ = id => document.getElementById(id);
 // rxsync-sistema DEC-299: o código de indicação do link (6 letras e números, sem 0, O, 1 e I); o servidor confere.
 const INDICACAO = (s => /^[A-HJ-NP-Z2-9]{6}$/.test(s) ? s : '')(String(new URLSearchParams(location.search).get('indicacao') || '').toUpperCase().replace(/[^A-Z0-9]/g, ''));
@@ -212,7 +212,7 @@ const juntar = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' e 
 async function pedirCodigo(reenvio) {
   const nome = $('nome').value.trim(), email = $('email').value.trim(), tel = dig($('whatsapp').value);
   const dados = { nome, email, whatsapp: tel, aceite: $('aceite').checked, versao_termos: VERSAO_TERMOS, versao_politica: VERSAO_POLITICA,
-    aceite_whatsapp: $('aceiteWhatsapp').checked, origem: location.origin + location.pathname, ...(window.rxOrigem ? window.rxOrigem() : {}),
+    aceite_whatsapp: $('aceiteWhatsapp').checked, aceite_whatsapp_versao: $('aceiteWhatsapp').dataset.versao, origem: location.origin + location.pathname, ...(window.rxOrigem ? window.rxOrigem() : {}),
     ...(INDICACAO ? { indicacao: INDICACAO } : {}) };
   return chamar('conta_pedir', dados);
 }
