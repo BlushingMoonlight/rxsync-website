@@ -6,7 +6,7 @@ endereco: confirmacao-de-consulta
 tema: agenda
 pesquisa-alvo: mensagem de confirmação de consulta
 publicado-em: 2026-12-05
-revisado-em: 2026-12-23
+revisado-em: 2027-01-02
 rascunho: não
 relacionados: lembrete-de-consulta, mensagens-prontas-recepcao, reduzir-faltas-consultorio, lista-de-espera-e-encaixe
 perguntas:
@@ -115,7 +115,7 @@ Para consultas marcadas com muita antecedência, uma mensagem a mais alguns dias
 ## Como a RXSync faz
 
 :::na-rxsync
-Na RXSync, quando o paciente marca pela conversa, a assistente confirma a consulta na hora. No lembrete da véspera, ela pede para o paciente responder "confirmo", e ele também pode remarcar a mesma consulta ou desmarcar a própria consulta na conversa. A consulta aparece como "Confirmou presença" na Agenda, e quem confirmou não recebe os lembretes seguintes. Em Hoje, "Ver resultados" mostra quantos confirmaram entre os que receberam lembrete. No plano Gestão, a vaga desmarcada é oferecida para a lista de espera, uma pessoa de cada vez. A RXSync não desmarca sozinha quem não respondeu.
+Na RXSync, quando o paciente marca pela conversa, a assistente confirma a consulta na hora. No lembrete da véspera, ela pede para o paciente responder "confirmo", e ele também pode remarcar a mesma consulta ou desmarcar a própria consulta na conversa. A consulta aparece como "Confirmou presença" na Agenda, e quem confirmou não recebe os lembretes seguintes. Em Hoje, "Ver resultados" mostra quantos confirmaram entre os que receberam lembrete. No plano Gestão, a vaga desmarcada é oferecida para a lista de espera, uma pessoa de cada vez. Em Hoje, a equipe vê quantas consultas de amanhã estão sem confirmar e, quando confirma por conta própria, toca em "Confirmou". A RXSync não desmarca sozinha quem não respondeu.
 :::
 
 :::perguntas

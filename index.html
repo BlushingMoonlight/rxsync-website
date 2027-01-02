@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-o2ZfLY8jvW0Q/WebMDzdJiR+9SgU24tv1waMsuksDvo=' 'self' https://*.googletagmanager.com; style-src 'sha256-NvrJCninYtMELYSjDSCV2XqEAzHa9jgcM13gnbEzx4M=' 'self'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aCNtzm4cl5THdpcDtAZO4KzijVoeGVzzJVuTBDhKwsM=' 'self' https://*.googletagmanager.com; style-src 'sha256-NvrJCninYtMELYSjDSCV2XqEAzHa9jgcM13gnbEzx4M=' 'self'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="only light">
     <meta name="theme-color" content="#FFFFFF">
@@ -706,7 +706,7 @@ input[type=range] { display: block; width: 100%; height: 32px; margin: 2px 0 0; 
           "name": "Como funciona?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Você cria a conta em https://rxsync.com.br/contratar.html com o seu nome, o e-mail e o WhatsApp da clínica, confirmados por um código no e-mail, sem senha, sem cartão e sem plano para escolher agora. No painel, conta como a clínica funciona em \"Sobre a clínica\" e conecta o WhatsApp da clínica pelo código que o painel mostra (ou por um QR Code). A partir daí, a assistente responde os pacientes com o que você cadastrou, marca na agenda da RXSync e avisa a equipe quando o paciente precisa de uma pessoa. Pelo painel, você acompanha tudo e muda o que ela responde. O plano é escolhido depois, no painel."
+            "text": "Você cria a conta em https://rxsync.com.br/contratar.html com o seu nome, o e-mail e o WhatsApp da clínica, confirmados por um código no e-mail, sem senha, sem cartão e sem plano para escolher agora. No painel, conta como a clínica funciona em \"Sobre a clínica\", pode testar uma conversa com a assistente, diz se já tem consultas marcadas e conecta o WhatsApp da clínica pelo código que o painel mostra (ou por um QR Code). A partir daí, a assistente responde os pacientes com o que você cadastrou, marca na agenda da RXSync e avisa a equipe quando o paciente precisa de uma pessoa. Pelo painel, você acompanha tudo e muda o que ela responde. O plano é escolhido depois, no painel."
           }
         },
         {
@@ -1356,7 +1356,7 @@ input[type=range] { display: block; width: 100%; height: 32px; margin: 2px 0 0; 
         </div>
         <div class="faq-item">
           <button type="button" data-faq aria-expanded="false" aria-controls="faq-r-0-3">Como funciona?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-          <div class="faq-content" id="faq-r-0-3"><div><p>Você cria a conta em https://rxsync.com.br/contratar.html com o seu nome, o e-mail e o WhatsApp da clínica, confirmados por um código no e-mail, sem senha, sem cartão e sem plano para escolher agora. No painel, conta como a clínica funciona em "Sobre a clínica" e conecta o WhatsApp da clínica pelo código que o painel mostra (ou por um QR Code). A partir daí, a assistente responde os pacientes com o que você cadastrou, marca na agenda da RXSync e avisa a equipe quando o paciente precisa de uma pessoa. Pelo painel, você acompanha tudo e muda o que ela responde. O plano é escolhido depois, no painel.</p></div></div>
+          <div class="faq-content" id="faq-r-0-3"><div><p>Você cria a conta em https://rxsync.com.br/contratar.html com o seu nome, o e-mail e o WhatsApp da clínica, confirmados por um código no e-mail, sem senha, sem cartão e sem plano para escolher agora. No painel, conta como a clínica funciona em "Sobre a clínica", pode testar uma conversa com a assistente, diz se já tem consultas marcadas e conecta o WhatsApp da clínica pelo código que o painel mostra (ou por um QR Code). A partir daí, a assistente responde os pacientes com o que você cadastrou, marca na agenda da RXSync e avisa a equipe quando o paciente precisa de uma pessoa. Pelo painel, você acompanha tudo e muda o que ela responde. O plano é escolhido depois, no painel.</p></div></div>
         </div>
       </div>
       <div class="faq-panel hidden" id="faq-panel-1" role="tabpanel" aria-labelledby="faq-tab-1">
@@ -2030,7 +2030,7 @@ input[type=range] { display: block; width: 100%; height: 32px; margin: 2px 0 0; 
             var btn = el('mtBtn'), d;
             enviando = true; btn.disabled = true; btn.textContent = 'Só um instante…';
             try {
-                d = await postar('mini-teste-iniciar', { nome: nome, telefone: fone, aceite_whatsapp: true, aceite_whatsapp_versao: el('mt_aceite_whatsapp').dataset.versao, versao_politica: '2027-01-v50', empresa_site: '',
+                d = await postar('mini-teste-iniciar', { nome: nome, telefone: fone, aceite_whatsapp: true, aceite_whatsapp_versao: el('mt_aceite_whatsapp').dataset.versao, versao_politica: '2027-01-v51', empresa_site: '',
                     pagina: (window.rxPagina ? window.rxPagina() : location.origin + location.pathname) });
             } catch (e) { d = { mensagem: 'Sem conexão agora. Confira a internet e tente de novo.' }; }
             enviando = false; btn.disabled = false; btn.textContent = 'Continuar o teste';

@@ -34,8 +34,8 @@
       "nome": "resultados",
       "tela": "resultados",
       "largura": 390,
-      "altura": 730,
-      "alt": "Tela Resultados do painel: conversas, consultas marcadas pela assistente e pela equipe e a comparação com o período anterior"
+      "altura": 740,
+      "alt": "Tela Resultados do painel no celular: as consultas marcadas pela assistente, as vagas repostas, a taxa de faltas e as confirmações de presença, comparadas com o período anterior"
     },
     {
       "nome": "pacientes",

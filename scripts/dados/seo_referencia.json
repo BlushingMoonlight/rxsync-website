@@ -126,7 +126,7 @@
      "/assets/icones/rxsync-192.png 40x40 alt=\"\""
     ]
    },
-   "pesoKB": 448.3
+   "pesoKB": 448.6
   },
   "conectar.html": {
    "seo": {
@@ -234,7 +234,7 @@
     ],
     "imagens": []
    },
-   "pesoKB": 94.5
+   "pesoKB": 95.2
   },
   "guias/agenda-de-pacientes/index.html": {
    "seo": {
@@ -267,7 +267,7 @@
         "headline": "Agenda de pacientes: como organizar a agenda da clínica",
         "description": "Como organizar a agenda de pacientes da clínica, com quem atende, tipos de consulta, intervalos, feriados, retorno, lista de espera e a revisão da semana.",
         "datePublished": "2026-12-05",
-        "dateModified": "2026-12-10",
+        "dateModified": "2027-01-02",
         "inLanguage": "pt-BR",
         "image": "https://rxsync.com.br/assets/og-rxsync.png",
         "mainEntityOfPage": "https://rxsync.com.br/guias/agenda-de-pacientes/",
@@ -384,7 +384,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 107.4
+   "pesoKB": 107.6
   },
   "guias/agendamento-pelo-whatsapp/index.html": {
    "seo": {
@@ -981,7 +981,7 @@
         "headline": "Mensagem de confirmação de consulta: modelos e o que fazer com a resposta",
         "description": "Mensagem de confirmação de consulta: 5 modelos para copiar no WhatsApp, após marcar e na véspera, e o que fazer se o paciente diz não ou não responde.",
         "datePublished": "2026-12-05",
-        "dateModified": "2026-12-23",
+        "dateModified": "2027-01-02",
         "inLanguage": "pt-BR",
         "image": "https://rxsync.com.br/assets/og-rxsync.png",
         "mainEntityOfPage": "https://rxsync.com.br/guias/confirmacao-de-consulta/",
@@ -1089,7 +1089,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 105
+   "pesoKB": 105.2
   },
   "guias/escolher-sistema-whatsapp/index.html": {
    "seo": {
@@ -1476,7 +1476,7 @@
         "headline": "Lembrete de consulta: quando enviar, quantos mandar e modelos para copiar",
         "description": "Lembrete de consulta: quando enviar, quantos mandar e 3 modelos para copiar no WhatsApp da clínica, e o que fazer com quem não responde ou desmarca.",
         "datePublished": "2026-12-05",
-        "dateModified": "2026-12-23",
+        "dateModified": "2027-01-02",
         "inLanguage": "pt-BR",
         "image": "https://rxsync.com.br/assets/og-rxsync.png",
         "mainEntityOfPage": "https://rxsync.com.br/guias/lembrete-de-consulta/",
@@ -1590,7 +1590,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 106.1
+   "pesoKB": 106.2
   },
   "guias/lgpd-whatsapp-recepcao/index.html": {
    "seo": {
@@ -1768,7 +1768,7 @@
         "headline": "Encaixe de consulta e lista de espera: como organizar",
         "description": "Encaixe de consulta e lista de espera no consultório: quando encaixar, como oferecer a vaga que abriu pelo WhatsApp e um modelo de mensagem.",
         "datePublished": "2026-12-05",
-        "dateModified": "2026-12-23",
+        "dateModified": "2027-01-02",
         "inLanguage": "pt-BR",
         "image": "https://rxsync.com.br/assets/og-rxsync.png",
         "mainEntityOfPage": "https://rxsync.com.br/guias/lista-de-espera-e-encaixe/",
@@ -1879,7 +1879,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 100.4
+   "pesoKB": 100.5
   },
   "guias/mensagens-prontas-recepcao/index.html": {
    "seo": {
@@ -2325,7 +2325,7 @@
         "headline": "Como reduzir faltas no consultório: o que tem prova e o que não funciona",
         "description": "Lembrete na véspera, jeito fácil de desmarcar e lista de espera: o que as pesquisas mostram para reduzir as faltas dos pacientes, e como medir a sua.",
         "datePublished": "2026-10-28",
-        "dateModified": "2026-12-21",
+        "dateModified": "2027-01-02",
         "inLanguage": "pt-BR",
         "image": "https://rxsync.com.br/assets/og-rxsync.png",
         "mainEntityOfPage": "https://rxsync.com.br/guias/reduzir-faltas-consultorio/",
@@ -2437,7 +2437,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 102.6
+   "pesoKB": 102.8
   },
   "guias/secretaria-virtual/index.html": {
    "seo": {
@@ -2909,7 +2909,7 @@
           "name": "Como funciona?",
           "acceptedAnswer": {
            "@type": "Answer",
-           "text": "Você cria a conta em https://rxsync.com.br/contratar.html com o seu nome, o e-mail e o WhatsApp da clínica, confirmados por um código no e-mail, sem senha, sem cartão e sem plano para escolher agora. No painel, conta como a clínica funciona em \"Sobre a clínica\" e conecta o WhatsApp da clínica pelo código que o painel mostra (ou por um QR Code). A partir daí, a assistente responde os pacientes com o que você cadastrou, marca na agenda da RXSync e avisa a equipe quando o paciente precisa de uma pessoa. Pelo painel, você acompanha tudo e muda o que ela responde. O plano é escolhido depois, no painel."
+           "text": "Você cria a conta em https://rxsync.com.br/contratar.html com o seu nome, o e-mail e o WhatsApp da clínica, confirmados por um código no e-mail, sem senha, sem cartão e sem plano para escolher agora. No painel, conta como a clínica funciona em \"Sobre a clínica\", pode testar uma conversa com a assistente, diz se já tem consultas marcadas e conecta o WhatsApp da clínica pelo código que o painel mostra (ou por um QR Code). A partir daí, a assistente responde os pacientes com o que você cadastrou, marca na agenda da RXSync e avisa a equipe quando o paciente precisa de uma pessoa. Pelo painel, você acompanha tudo e muda o que ela responde. O plano é escolhido depois, no painel."
           }
          },
          {
@@ -3127,7 +3127,7 @@
      "/assets/painel-da-clinica/resultados-pc.webp 1280x800 alt=\"Tela Resultados do painel: as consultas marcadas pela assistente, as vagas repostas, as faltas e as confirmações, comparadas com o período anterior, e o gráfico por dia\""
     ]
    },
-   "pesoKB": 567
+   "pesoKB": 565.5
   },
   "material/clinica/index.html": {
    "seo": {
@@ -3369,7 +3369,7 @@
      "/assets/painel-da-clinica/receber-grande.webp 1840x1236 alt=\"Tela Receber dos pacientes: a escolha entre Meus links de pagamento e Asaas da clínica, o link da clínica e o link de cada tipo de consulta\""
     ]
    },
-   "pesoKB": 1148.9
+   "pesoKB": 1171.8
   },
   "painel/fonte/pagina.html": {
    "seo": {
@@ -3411,7 +3411,7 @@
      "/assets/icones/rxsync-192.png 40x40 alt=\"\""
     ]
    },
-   "pesoKB": 409
+   "pesoKB": 409.2
   },
   "precos/index.html": {
    "seo": {
@@ -3656,7 +3656,7 @@
      "h3: 4.2. Para que a RXSync os usa",
      "h3: 4.3. O que a RXSync não faz",
      "h3: 4.4. Se você é paciente",
-     "h2: 5. Assistente virtual e inteligência artificial",
+     "h2: 5. Atendimento automático e inteligência artificial",
      "h2: 6. Com quem compartilhamos",
      "h2: 7. Transferência internacional de dados",
      "h2: 8. Por quanto tempo guardamos",
@@ -3671,7 +3671,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 175.9
+   "pesoKB": 177
   },
   "termos/2026-10-v1.html": {
    "seo": {
