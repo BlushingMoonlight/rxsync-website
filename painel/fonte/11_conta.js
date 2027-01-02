@@ -253,7 +253,7 @@ function zapBlocoRender() {
   if (fase === 'nunca') {
     trocar(ZAP_EL, h, el('div', { class: 'cartao pad' },
       el('p', { class: 'tit-bloco' }, el('span', { class: 'ponto' }), 'Falta conectar o WhatsApp ', el('span', { class: 'etq', text: 'Não conectado' })),
-      el('p', { class: 'mudo', text: PRIM_LANCAR ? 'Lance antes as consultas já marcadas, em Agenda › Nova consulta: a assistente oferece só os horários livres no painel. Quando terminar, conecte o WhatsApp e ela começa a responder os pacientes.'
+      el('p', { class: 'mudo', text: PRIM_LANCAR ? 'Terminou de lançar as consultas já marcadas? Conecte o WhatsApp, e a assistente começa a responder os pacientes.'
         : 'A assistente começa a responder os pacientes assim que o WhatsApp da clínica conectar. Enquanto isso, dá para conversar com ela no teste.' }),
       el('div', { class: 'zap-acoes' }, dono ? btn('Conectar o WhatsApp', () => zapIniciar(), 'pri', null, { id: 'btnZapConectar' }) : null,
         btn('Testar a assistente', () => testar(), 'sec')),

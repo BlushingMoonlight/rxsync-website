@@ -32,7 +32,13 @@ function hojeRender() {
   // rxsync-sistema DEC-352: o WhatsApp da clínica, sempre, no alto (o mesmo elemento entre as voltas: o código não se perde)
   blocos.push(zapBloco());
   // estado da conta (teste grátis, teste encerrado, suspensa, pausada) e o cancelamento agendado; o do WhatsApp é o bloco acima
-  if (e.cartao && !e.zap) blocos.push(el('div', { class: 'cartao pad bloco', id: pausada() ? 'hojePausa' : 'hojeEstado' }, el('p', { class: 'tit-bloco' }, el('span', { class: 'ponto ' + e.ponto }), e.t1), el('p', { class: 'mudo', text: e.t2 }),
+  // rxsync-sistema DEC-579: quem conectou antes de lançar a agenda, com o agendamento pela assistente desligado. Só no teste
+  // grátis: depois dele, a chave desligada é escolha da clínica. No lugar do cartão do teste (uma ação principal por vez).
+  if (CONTA.situacao === 'em_teste' && !ligado('func_agendamento') && !pausada() && !desconectada()) blocos.push(el('div', { class: 'cartao pad bloco', id: 'hojeSemMarcar' },
+    el('p', { class: 'tit-bloco' }, el('span', { class: 'ponto alerta' }), 'A assistente ainda não marca consultas'),
+    el('p', { class: 'mudo', text: 'Ela responde as dúvidas e passa os pedidos de consulta para a equipe. Lance as consultas já marcadas e ligue a marcação. ' + e.t1 + '.' }),
+    el('div', { class: 'linha-botoes com-vao' }, btn('Ligar a marcação', marcacaoLigar, 'pri', null, { id: 'btnLigarMarcacao' }), btn('Abrir a agenda', () => ir('agenda'), 'sec'))));
+  else if (e.cartao && !e.zap) blocos.push(el('div', { class: 'cartao pad bloco', id: pausada() ? 'hojePausa' : 'hojeEstado' }, el('p', { class: 'tit-bloco' }, el('span', { class: 'ponto ' + e.ponto }), e.t1), el('p', { class: 'mudo', text: e.t2 }),
     e.acao && (ehDono() || e.acao[1] !== 'conta/assinatura') ? el('div', { class: 'pilha' }, btn(e.acao[0], () => ir(e.acao[1]), 'pri'),
       null) : null));
   if (CONTA.cancelar_em) blocos.push(aviso('atencao', 'Cancelamento agendado para ' + CONTA.cancelar_em + '. Até lá tudo funciona normalmente. ', ehDono() ? el('button', { class: 'link', type: 'button', 'data-ir': 'conta/assinatura', text: 'Desistir do cancelamento' }) : null));
@@ -95,6 +101,11 @@ function hojeRender() {
   trocar(box, blocos, el('div', { class: 'ini-colunas' }, el('div', {}, colPrincipal), el('div', {}, colLado)));
   if (window.rxApp) window.rxApp.hoje(appBox);   // instalar e notificações (painel/app.js, DEC-178)
   faixasAtualizar();   // rxsync-sistema DEC-317: com a pausa no cartão de Hoje, a faixa da pausa some
+}
+async function marcacaoLigar() {
+  if (!(await confirmar({ titulo: 'Ligar a marcação de consultas?', texto: 'A assistente passa a oferecer aos pacientes todos os horários livres na agenda do painel. Confira antes se as consultas já marcadas estão lá.', botao: 'Ligar a marcação' }))) return;
+  if (await salvarCampo('func_agendamento', 'SIM')) { sincronizarCampo('func_agendamento'); rapida('Pronto: a assistente já marca consultas.'); hojeRender(); }
+  else rapida('Não deu para ligar agora. Tente de novo.');
 }
 // O resto em contexto (rxsync-sistema DEC-301; a ordem da seção 3 do plano do cadastro progressivo): o que a assistente
 // precisa depois de "Sobre a clínica", um assunto por vez, onde ele já mora no painel. Feito = o campo preenchido (as
