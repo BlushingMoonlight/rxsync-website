@@ -9,7 +9,8 @@
 //      na aba e abre o painel;
 //   5. o WhatsApp que já fez o teste mostra "Este número já tem uma conta", com "Entrar na conta" e "‹ Usar outro número";
 //   6. o link de indicação: o código vai no pedido e a linha dos 15% fica escondida enquanto o programa está desligado;
-//   7. em 390, 820 e 1024 px, nada passa da largura.
+//   7. em 390, 820 e 1024 px, nada passa da largura;
+//   8. sem a escolha dos cookies, no celular e no iPad em pé, o aviso fica no fim da página, sem cobrir o formulário.
 // Com FOTOS=<pasta>, grava as fotos de cada tela nas três larguras.
 // Uso (precisa do Playwright): node scripts/testes/contratar_criar_a_conta.mjs
 import fs from 'node:fs'; import path from 'node:path';
@@ -32,6 +33,22 @@ const responder = (caminho, b) => {
 };
 const foto = async (p, nome, largura) => { if (FOTOS) await p.screenshot({ path: path.join(FOTOS, `contratar-${nome}-${largura}.png`), fullPage: true }); };
 const semRolarDoLado = p => p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
+
+// 8. Sem a escolha dos cookies, no celular e no iPad em pé, o aviso fica no fim da página e não cobre nada (rxsync-sistema DEC-621).
+for (const largura of [344, 390, 820]) {
+  const { ctx, page } = await contextoCsp(browser, { responder, viewport: { width: largura, height: 844 } });
+  await page.goto(site.base + '/contratar.html');
+  await page.locator('.rxc-aviso').waitFor({ state: 'attached' });
+  await page.waitForFunction(() => getComputedStyle(document.querySelector('.rxc-aviso')).position === 'static');
+  const r = await page.evaluate(() => { const c = s => document.querySelector(s).getBoundingClientRect(); return { aviso: c('.rxc-aviso').top, botao: c('#btnCriar').bottom, rodape: c('[data-cookies]').bottom, lado: document.documentElement.scrollWidth <= innerWidth + 1 }; });
+  ok(r.aviso > r.botao && r.aviso >= r.rodape && r.lado, `sem a escolha, o aviso de cookies fica depois do formulário e do rodapé (${largura} px)`);
+  await foto(page, 'aviso-no-fim', largura);
+  await page.locator('.rxc-nao').click();
+  ok(await page.locator('.rxc-aviso').count() === 0 && await page.evaluate(() => localStorage.getItem('rx_cookies')) === 'nao', `a escolha funciona dali (${largura} px)`);
+  await page.locator('[data-cookies]').click();
+  ok(await page.locator('.rxc-aviso').isVisible(), `"Preferências de cookies" mostra o aviso de novo (${largura} px)`);
+  await ctx.close();
+}
 
 for (const largura of [390, 820, 1024]) {
   modo = 'ok';
