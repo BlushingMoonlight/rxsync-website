@@ -86,7 +86,7 @@ Pergunte em que agenda a assistente marca: na que a clínica usa hoje ou numa pr
 ## Quando a RXSync não é a escolha certa
 
 - **A clínica precisa da conexão oficial do WhatsApp.** A RXSync conecta por QR Code ou código.
-- **A clínica vai continuar marcando no Google Agenda ou em outro sistema.** A RXSync só se liga direto ao Reservio. Nos outros casos, usa a agenda do painel dela ou manda ao paciente o link de agendamento da clínica.
+- **A clínica vai continuar marcando no Google Agenda ou em outro sistema e quer que a assistente marque nele.** A RXSync só se liga direto ao Reservio. Nos outros casos, a assistente marca na agenda do painel dela, manda ao paciente o link de agendamento da clínica ou responde as dúvidas e passa o pedido para a recepção, que marca. Nos dois últimos, ela não marca sozinha nem manda lembrete.
 - **O menor preço decide.** Nesta página há planos de entrada mais baratos.
 - **A clínica quer um teste mais longo.** Nesta página há testes mais longos.
 - **A clínica precisa de prontuário ou controle de estoque.** A RXSync cuida do atendimento e da agenda.

@@ -16,7 +16,8 @@
 //      entrar_email e depois o entrar_codigo com o desafio; o /painel/#codigo (o e-mail do 21 e as páginas antigas) abre
 //      direto nela;
 //   1b. "Quem atende" e a "Duração da consulta" no mínimo, salvos pelo "salvar" do 24 (rxsync-sistema DEC-395);
-//   2b. antes do número, "As consultas já marcadas" (DEC-395): sem resposta não segue; "a agenda está vazia" segue para o
+//   2d. "No sistema que já usamos" (DEC-619): desliga a marcação, grava a resposta e segue; Hoje não cobra a agenda da RXSync;
+//   2b. antes do número, "A agenda da clínica" (DEC-395, DEC-619): sem resposta não segue; "a agenda está vazia" segue para o
 //      número; "preciso lançar" abre o painel de sempre na Agenda, sem conectar, e o "Conectar o WhatsApp" de Hoje volta
 //      à pergunta, que mostra quantas consultas já estão no painel e oferece "Já lancei todas";
 //   7. o cadastro antigo (rxsync-sistema DEC-301, o CP-5): "Sobre a clínica" pede o responsável técnico (o nome, o
@@ -47,6 +48,7 @@ function responder(caminho, b, op) {
       somenteLeitura: { plano: '', numero_whatsapp: '41999990101' }, recursos: {}, limite_catalogo: 2000,
       conta: { situacao: 'em_teste', dias_restantes: 7, no_ar: op.conectado === true, trial_fim_br: op.conectado ? 'dom. 13/12' : '' } };
     if (b.acao === 'salvar') { (op.salvar = op.salvar || []).push(b.dados); if (op.naoSalva) return { ok: false, mensagem: 'Não salvou agora.' }; if (op.lembra) op.rascunho = Object.assign(op.rascunho || {}, b.dados); if ('func_agendamento' in b.dados) op.marca = b.dados.func_agendamento === 'SIM'; return { ok: true }; }
+    if (b.acao === 'agenda_chamados') return { ok: true, data: op.chamados || [] };
     if (b.acao === 'agenda_listar') return { ok: true, data: op.agenda || [] };
     if (b.acao === 'agenda_grade_listar') { op.grades = (op.grades || 0) + 1; return { ok: true, data: op.grade || [] }; }
     return { ok: true, data: [] };
@@ -89,6 +91,7 @@ const h1 = p => p.locator('#primTela h1').textContent();
 async function pularTeste(page) { await page.click('#primTestePular'); }
 async function passarAgenda(page, resp = 'vazia') {
   await page.locator('#primAgendaContinuar').waitFor();
+  await page.check('input[name="primOnde"][value="aqui"]');
   await page.check(`input[name="primAgenda"][value="${resp}"]`); await page.click('#primAgendaContinuar');
 }
 
@@ -139,11 +142,15 @@ for (const largura of [390, 820, 1024]) {
   await page.locator('#primAgendaContinuar').waitFor();
   ok(op.salvar && op.salvar.some(d => d.profissionais === 'Dra. Inventada, pediatra' && d.duracao_padrao_min === '45'), 'quem atende e a duração vão ao "salvar" do 24 (DEC-395)' + L);
   ok(await page.locator('#primPassos li.agora').textContent() === 'Agenda' && await page.locator('#primTela .btn.pri').count() === 1
-    && await page.locator('input[name="primAgenda"][value="lancadas"]').count() === 0, '"As consultas já marcadas": no passo Agenda, uma ação principal, sem "Já lancei" quando o painel não tem consulta' + L);
-  ok(await semRolarDoLado(page), '"As consultas já marcadas": nada passa da largura' + L);
+    && await page.locator('input[name="primAgenda"][value="lancadas"]').count() === 0, '"A agenda da clínica": no passo Agenda, uma ação principal, sem "Já lancei" quando o painel não tem consulta' + L);
+  ok(await semRolarDoLado(page), '"A agenda da clínica": nada passa da largura' + L);
   await foto(page, 'd35-agenda', largura);
   await page.click('#primAgendaContinuar');
-  ok((await page.locator('#primAgendaMsg').textContent()).includes('Escolha uma das respostas.') && await page.locator('#primPedir').count() === 0, 'sem resposta, não segue para o número' + L);
+  ok((await page.locator('#primAgendaMsg').textContent()).includes('Escolha onde as consultas vão ser marcadas.') && await page.locator('#primAgenda').isHidden() && await page.locator('input[name="primOnde"]:checked').count() === 0
+    && await page.locator('#primPedir').count() === 0, 'sem dizer onde marca, não segue para o número; nada vem escolhido na primeira vez (DEC-619)' + L);
+  await page.check('input[name="primOnde"][value="aqui"]'); await page.click('#primAgendaContinuar');
+  ok((await page.locator('#primAgendaMsg').textContent()).includes('Diga se a clínica já tem consultas marcadas.') && await page.locator('#primPedir').count() === 0, 'na agenda da RXSync, sem dizer das consultas marcadas, não segue' + L);
+  await foto(page, 'd35-agenda-aqui', largura);
   await passarAgenda(page);
   await page.locator('#primTela h1', { hasText: 'Conectar o WhatsApp' }).waitFor();
   const min = op.c29.find(x => x.acao === 'conta_minimo');
@@ -238,7 +245,7 @@ for (const largura of [390, 820, 1024]) {
   await page.locator('#primQr').waitFor();
   ok(op.c23.length > antes && op.c23[antes].acao === 'qr', '"Pedir um código novo" pede o código de novo');
   await page.locator('#primTela .voltar').click();
-  ok(await h1(page) === 'As consultas já marcadas', '"‹ As consultas já marcadas" volta à pergunta da agenda');
+  ok(await h1(page) === 'A agenda da clínica', '"‹ A agenda da clínica" volta à pergunta da agenda');
   await page.locator('#primTela .voltar').click();
   ok(await h1(page) === 'Sobre a clínica', '"‹ Sobre a clínica" volta ao mínimo');
   await page.locator('#primDas').waitFor();
@@ -333,6 +340,7 @@ for (const largura of [390, 1024]) {
   const op = { passo: 'whatsapp', largura };
   const { ctx, page, erros } = await abrir(op);
   await page.locator('#primAgendaContinuar').waitFor();
+  await page.check('input[name="primOnde"][value="aqui"]');
   await page.check('input[name="primAgenda"][value="lancar"]'); await page.click('#primAgendaContinuar');
   await page.locator('#primTela h1', { hasText: 'Lance as consultas já marcadas' }).waitFor();
   ok(await page.locator('#primTela .lista .linha').count() === 3 && /\?lancar#agenda\/horarios\/integracao\/importar$/.test(await page.locator('#primImportar').getAttribute('href'))
@@ -377,6 +385,7 @@ for (const largura of [390, 820, 1024]) {
   op.salvar = []; op.naoSalva = true;
   await page.locator('#primAgendaContinuar').waitFor();
   await foto(page, 'd35-pergunta', largura);
+  await page.check('input[name="primOnde"][value="aqui"]');
   await page.check('input[name="primAgenda"][value="agora"]'); await page.click('#primAgendaContinuar');
   await page.locator('#primAgendaMsg .aviso').waitFor();
   ok(await page.locator('#primPedir').count() === 0 && op.c23.length === 0, 'sem gravar a chave, não segue para o código' + L);
@@ -407,6 +416,50 @@ for (const largura of [390, 820, 1024]) {
   await page.locator('#hojeSemMarcar').waitFor({ state: 'detached' });
   ok(op.marca === true && await page.locator('#hojeEstado').count() === 1, '"Ligar a marcação", confirmada: a chave liga e o cartão sai' + L);
   ok(!erros.length, 'sem erro de script' + L + (erros.length ? ': ' + erros.join(' | ') : ''));
+  await ctx.close();
+}
+
+// 2d. "No sistema que já usamos" (DEC-619): diz o limite, desliga a marcação e grava a resposta antes do código; no ar e em
+// Hoje, nada cobra a agenda da RXSync. Na volta, a escolha vem marcada; mudou de ideia, volta a ligar. Quem só adiou tem o mesmo caminho em Hoje.
+for (const largura of [390, 820, 1024]) {
+  const L = ` (${largura} px)`;
+  const op = { passo: 'whatsapp', largura, lembra: true, salvar: [] };
+  const { ctx, page, erros } = await abrir(op);
+  await page.locator('#primAgendaContinuar').waitFor();
+  await page.check('input[name="primOnde"][value="fora"]');
+  ok((await page.locator('#primOnde').textContent()).includes('ela não marca sozinha nem manda lembrete') && await page.locator('#primForaNota').isVisible() && await page.locator('#primAgenda').isHidden() && await semRolarDoLado(page),
+    'no sistema dela: o limite dito, o caminho do link e nenhuma pergunta de consultas marcadas' + L);
+  await foto(page, 'd35-fora', largura);
+  op.naoSalva = true; await page.click('#primAgendaContinuar'); await page.locator('#primAgendaMsg .aviso').waitFor();
+  ok(await page.locator('#primPedir').count() === 0, 'sem gravar, não segue' + L);
+  op.naoSalva = false; await page.click('#primAgendaContinuar'); await page.locator('#primPedir').waitFor();
+  const g = op.salvar.at(-1);
+  ok(g.func_agendamento === '' && g.func_agenda_fora === 'SIM' && Object.keys(g).length === 2, 'desliga a marcação e grava que marca fora, numa vez só' + L);
+  await page.locator('#primTela .voltar').click(); await page.locator('#primAgendaContinuar').waitFor();
+  ok(await page.isChecked('input[name="primOnde"][value="fora"]') && await page.locator('#primForaNota').isVisible(), 'na volta, a escolha vem marcada' + L);
+  await passarAgenda(page, 'vazia'); await page.locator('#primPedir').waitFor();
+  ok(op.salvar.at(-1).func_agendamento === 'SIM' && op.salvar.at(-1).func_agenda_fora === '', 'mudou para a agenda da RXSync: a marcação volta a ligar e a resposta sai' + L);
+  await page.locator('#primTela .voltar').click(); await page.locator('#primAgendaContinuar').waitFor();
+  ok(await page.isChecked('input[name="primOnde"][value="aqui"]'), 'na volta, "Na agenda da RXSync" marcada' + L);
+  await page.check('input[name="primOnde"][value="fora"]'); await page.click('#primAgendaContinuar'); await page.locator('#primPedir').waitFor();
+  op.conectado = true; op.passo = ''; await page.click('#primPedir'); await page.locator('#primNoAr').waitFor();
+  const t = await page.locator('#primTela').textContent();
+  ok(t.includes('passa cada pedido de consulta para a recepção') && !t.includes('ainda não marca'), 'no ar: diz para onde vão os pedidos, sem mandar ligar a marcação' + L);
+  await foto(page, 'd4-ok-fora', largura);
+  op.chamados = [{ id: 1, urgente: false, consulta: true, nome_paciente: 'Paciente Inventado', telefone: '5541999990003', motivo: 'Quer limpeza na terça de manhã', aviso_enviado: true, criado_em: new Date(Date.now() - 600000).toISOString(), volta_em: null }];
+  await page.click('#primPainel'); await page.locator('#hojeEstado').waitFor(); await page.locator('#hojeAtencao .chamado').waitFor();
+  const h = await page.locator('#hojeCorpo').textContent();
+  ok(await page.locator('#hojeSemMarcar').count() === 0 && !h.includes('Horários de atendimento conferidos') && !h.includes('Lembretes de consulta ligados') && h.includes('As consultas ficam no sistema de vocês'), 'Hoje: não cobra horários, lembretes nem consultas' + L);
+  ok(h.includes('Pedido de consulta: Paciente Inventado') && h.includes('a assistente continua respondendo') && await semRolarDoLado(page), 'Hoje: o pedido de consulta com o nome dele, e a assistente seguindo' + L);
+  await foto(page, 'd6-fora', largura);
+  ok(!erros.length, 'sem erro de script' + L + (erros.length ? ': ' + erros.join(' | ') : ''));
+  await ctx.close();
+}
+{
+  const op = { passo: '', largura: 390, marca: false, conectado: true, lembra: true, salvar: [] };
+  const { ctx, page } = await abrir(op);
+  await page.click('#btnAgendaFora'); await page.locator('#hojeSemMarcar').waitFor({ state: 'detached' });
+  ok(op.salvar.length === 1 && op.salvar[0].func_agenda_fora === 'SIM' && !('func_agendamento' in op.salvar[0]), 'quem só adiou: "Vamos marcar no nosso sistema", em Hoje, tira o cartão');
   await ctx.close();
 }
 
@@ -474,10 +527,10 @@ for (const largura of [390, 1024]) {
   await page.locator('#primTela h1', { hasText: 'Conectar o WhatsApp' }).waitFor();
   // a pergunta do número (rxsync-sistema DEC-310) vem antes do código; o voltar leva só à pergunta da agenda (DEC-395)
   await page.locator('#primPedir').waitFor();
-  ok(await page.locator('#primTela .voltar').textContent() === 'As consultas já marcadas', `quem mandou o formulário do onboarding: a pergunta do número volta só à agenda (${largura} px)`);
+  ok(await page.locator('#primTela .voltar').textContent() === 'A agenda da clínica', `quem mandou o formulário do onboarding: a pergunta do número volta só à agenda (${largura} px)`);
   await page.click('#primPedir');
   await page.locator(largura < 700 ? '#primCodigo' : '#primQr').waitFor();
-  ok(await page.locator('#primTela .voltar').textContent() === 'As consultas já marcadas', `quem mandou o formulário do onboarding: "Conectar o WhatsApp" sem "‹ Sobre a clínica" (${largura} px)`);
+  ok(await page.locator('#primTela .voltar').textContent() === 'A agenda da clínica', `quem mandou o formulário do onboarding: "Conectar o WhatsApp" sem "‹ Sobre a clínica" (${largura} px)`);
   await ctx.close();
 }
 await browser.close(); site.fechar();
