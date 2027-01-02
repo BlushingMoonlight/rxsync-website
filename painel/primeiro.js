@@ -18,7 +18,8 @@
   const ONLINE = 'Atendimento só online';
   const DIAS = [['seg', 'Seg', 'segunda'], ['ter', 'Ter', 'terça'], ['qua', 'Qua', 'quarta'], ['qui', 'Qui', 'quinta'], ['sex', 'Sex', 'sexta'], ['sab', 'Sáb', 'sábado'], ['dom', 'Dom', 'domingo']];
   const HORAS = []; for (let m = 6 * 60; m <= 22 * 60; m += 30) HORAS.push(String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'));
-  const AJUDA = 'mailto:contato@rxsync.com.br?subject=' + encodeURIComponent('Ajuda para conectar o WhatsApp');
+  // rxsync-sistema DEC-580: a ajuda é o chat do site, que responde na hora (o mesmo link da página de teste), em outra aba.
+  const ajuda = () => el('a', { class: 'link', href: '/?suporte=1', target: '_blank', rel: 'noopener', id: 'primAjuda', text: 'Preciso de ajuda' });
   let DADOS = Q.ler();
   // O que o servidor diz além do passo (termos_estado, sql/151): voltar (o D4 mostra "‹ Sobre a clínica" só quando o D3
   // pode gravar de novo) e numero (o D3 pede o WhatsApp da clínica).
@@ -90,6 +91,7 @@
       onclick: e => { esc[k] = !esc[k]; e.currentTarget.setAttribute('aria-pressed', String(esc[k])); } })));
     const sel = (id, rotulo, valor) => el('select', { class: 'entrada', id, 'aria-label': rotulo }, horas.map(h => el('option', { value: h, text: h, selected: h === valor })));
     const das = sel('primDas', 'Das', ini), ate = sel('primAte', 'Até', fim);
+    let rtDobra;
     const msg = el('div', { id: 'primMsg' });
     const continuar = btn('Continuar', enviar, 'pri plena', null, { id: 'primContinuar' });
     function marcar(campo, texto) {
@@ -98,6 +100,20 @@
       if (texto) { campo.setAttribute('aria-invalid', 'true'); campo.setAttribute('aria-describedby', campo.id + 'Erro'); }
       else { campo.removeAttribute('aria-invalid'); campo.removeAttribute('aria-describedby'); }
     }
+    // rxsync-sistema DEC-580: o que a pessoa escreve vai sendo guardado na conta ao sair de cada campo, pelo mesmo "salvar" dos
+    // ajustes: recarregou, fechou ou trocou de aparelho, está lá. Em silêncio: quem confere e avisa é o "Continuar".
+    let guardando = Promise.resolve();
+    const ultimo = {};   // o último valor mandado de cada campo (o anterior pode ainda estar indo)
+    const guardar = (chave, valor) => {
+      const t = String(valor || '').trim();
+      // apagar também vale, só nos dois opcionais (o responsável técnico)
+      if ((t.length < 2 && !(t === '' && /^resp_tecnico_/.test(chave))) || t === (chave in ultimo ? ultimo[chave] : String((DADOS.val || {})[chave] || ''))) return;
+      ultimo[chave] = t;
+      guardando = guardando.then(() => c24('salvar', { [chave]: t })).then(r => { if (r && r.ok) DADOS.val = Object.assign({}, DADOS.val, { [chave]: t }); }).catch(() => {});
+    };
+    [[nome, 'nome_exibicao'], [oque, 'servicos'], [quem, 'profissionais'], [dur, 'duracao_padrao_min'], [end, 'endereco_atendimento'], [rt, 'resp_tecnico_nome'], [rtc, 'resp_tecnico_conselho']]
+      .forEach(([campo, chave]) => campo.addEventListener('change', () => guardar(chave, campo.value)));
+    soOnline.addEventListener('change', () => guardar('endereco_atendimento', soOnline.checked ? ONLINE : end.value));
     function avisar(texto) { trocar(msg, texto ? aviso('perigo', texto) : null); }
     function enviar() {
       const falta = [];
@@ -116,13 +132,14 @@
       if (decl.checked && rtc.value.trim().length < 3) { falta.push('o registro no conselho'); marcar(rtc, 'Para registrar a aprovação, escreva o registro no conselho (o conselho, a UF e o número).'); } else marcar(rtc, '');
       $('primDeclErro').hidden = true;
       if (falta.length) {
+        if (decl.checked) rtDobra.open = true;
         avisar((falta.length === 1 ? 'Falta 1 resposta: ' : 'Faltam ' + falta.length + ' respostas: ') + juntar(falta) + '.');
         const prim = document.querySelector('#primTela .com-erro'); if (prim) try { prim.focus(); } catch (e) {}
         return;
       }
       avisar(''); continuar.disabled = true; continuar.textContent = 'Salvando…';
-      c29('conta_minimo', { nome: nome.value.trim(), o_que_atende: oque.value.trim(), endereco: soOnline.checked ? ONLINE : end.value.trim(), horarios: hor,
-        resp_tecnico_nome: rt.value.trim(), resp_tecnico_conselho: rtc.value.trim(), declaracao_rt: decl.checked, whatsapp: zap ? zap.value.trim() : undefined }).then(r => {
+      guardando.then(() => c29('conta_minimo', { nome: nome.value.trim(), o_que_atende: oque.value.trim(), endereco: soOnline.checked ? ONLINE : end.value.trim(), horarios: hor,
+        resp_tecnico_nome: rt.value.trim(), resp_tecnico_conselho: rtc.value.trim(), declaracao_rt: decl.checked, whatsapp: zap ? zap.value.trim() : undefined })).then(r => {
         if (sair(r)) return;
         continuar.disabled = false; continuar.textContent = 'Continuar';
         if (!r || !r.ok) {
@@ -137,7 +154,7 @@
           if (sair(s)) return;
           if (!s || !s.ok) { avisar((s && s.mensagem) || 'Não deu para salvar quem atende e a duração. Toque em Continuar de novo.'); return; }
           GRADE = []; DIAS.forEach(([k]) => { if (hor[k]) GRADE.push({ dia: DIA_NUM[k], inicio: hor[k][0].abre, fim: hor[k][0].fecha }); });
-          return c24('abrir').then(a => { if (a && a.ok) DADOS = { val: a.editaveis || {}, ro: a.somenteLeitura || {}, conta: a.conta || {} }; }).catch(() => {}).then(() => whatsapp());
+          return c24('abrir').then(a => { if (a && a.ok) DADOS = { val: a.editaveis || {}, ro: a.somenteLeitura || {}, conta: a.conta || {} }; }).catch(() => {}).then(() => conversar());
         });
       }).catch(() => { continuar.disabled = false; continuar.textContent = 'Continuar'; avisar('Sem conexão. Confira a internet e toque em Continuar de novo.'); });
     }
@@ -153,12 +170,15 @@
         el('div', { class: 'campo' }, el('span', { class: 'rot', id: 'primDiasRot', text: 'Horários de atendimento' }), dias,
           el('div', { class: 'horas' }, das, el('span', { class: 'mudo', text: 'às' }), ate), erroDe('primDias'),
           el('p', { class: 'dica', text: 'Horário diferente em algum dia? Ajuste depois em Agenda › Ajustes da agenda.' })),
-        el('div', { class: 'campo' }, el('label', { for: 'primRt', text: 'Responsável técnico (opcional)' }), rt, erroDe('primRt'), el('p', { class: 'dica', text: 'O profissional de saúde que aprova o que a assistente diz.' })),
-        el('div', { class: 'campo' }, el('label', { for: 'primRtc', text: 'Registro no conselho (opcional)' }), rtc, erroDe('primRtc'), el('p', { class: 'dica', text: 'O conselho, a UF e o número de inscrição.' })),
+        // rxsync-sistema DEC-580: o opcional numa dobra, fechada; aberta quando já há resposta ou quando algo nela falta.
+        rtDobra = el('details', { class: 'mais-sobre', id: 'primRtDobra', open: !!(rt.value || rtc.value) }, el('summary', { text: 'Responsável técnico (opcional)' }),
+        el('div', { class: 'campo' }, el('label', { for: 'primRt', text: 'Nome do responsável técnico' }), rt, erroDe('primRt'), el('p', { class: 'dica', text: 'O profissional de saúde que aprova o que a assistente diz.' })),
+        el('div', { class: 'campo' }, el('label', { for: 'primRtc', text: 'Registro no conselho' }), rtc, erroDe('primRtc'), el('p', { class: 'dica', text: 'O conselho, a UF e o número de inscrição.' })),
         el('div', { class: 'campo' }, el('label', { class: 'marcar' }, decl, el('span', { text: 'Declaro, como responsável técnico (ou em nome dele, com a autorização dele), que revisei e aprovo o conteúdo acima para uso pela assistente virtual, conforme a cláusula 9 dos Termos de Uso. A aprovação fica registrada com o nome, o registro no conselho, a data e a hora. Opcional: a assistente começa sem ela.' })),
-          el('p', { class: 'erro-txt', id: 'primDeclErro', hidden: true })),
+          el('p', { class: 'erro-txt', id: 'primDeclErro', hidden: true }))),
         msg, continuar,
-        el('p', { class: 'legenda', text: 'Já vem ligado: a assistente não dá orientação de saúde, indica o atendimento de emergência em urgência e diz que é uma assistente virtual quando perguntam.' })));
+        el('p', { class: 'dica', text: 'O que você escreve fica guardado: dá para parar e continuar depois.' }),
+        el('p', { class: 'legenda', text: 'Já vem ligado: a assistente não dá orientação de saúde, indica o atendimento de emergência em urgência e diz que é uma IA quando perguntam.' })));
   }
 
   // ---------------------------------------------------------------- D4. Conectar o WhatsApp (a mesma conversa com o 23 de Conta › WhatsApp da clínica)
@@ -174,7 +194,7 @@
     const link = (texto, fn, id) => el('button', { class: 'link', type: 'button', id: id || 'primModo', onclick: fn, text: texto });
     const trocaModo = Z.modo === 'numeros' ? link('Mostrar o código QR', () => { Z.modo = 'qr'; conectar(); })
       : Z.semNumero ? null : link('Conectar com o código de números', () => { Z.modo = 'numeros'; conectar(); });
-    return el('div', { class: 'pe-f' }, trocaModo, link('Trocar o número', () => escolher(), 'primTrocarNum'), el('a', { class: 'link', href: AJUDA, id: 'primAjuda', text: 'Preciso de ajuda' }));
+    return el('div', { class: 'pe-f' }, trocaModo, link('Trocar o número', () => escolher(), 'primTrocarNum'), ajuda());
   }
   function topoZap() {
     const n = numeroTxt();
@@ -240,7 +260,7 @@
         el('ul', { class: 'passos-lista' }, el('li', { text: n ? 'Use o WhatsApp do número ' + n + ', não outro.' : 'Use o WhatsApp do número da clínica, não outro.' }),
           el('li', { text: 'Atualize o WhatsApp do celular, se ele pedir.' }), el('li', { text: 'Veja se o celular tem internet.' }))),
       btn('Pedir um código novo', conectar, 'pri plena', null, { id: 'primDeNovo' }), pe(),
-      el('p', { class: 'legenda', text: 'Preciso de ajuda abre um e-mail para a RXSync. Alguém responde no horário comercial e conecta junto com você.' }));
+      el('p', { class: 'legenda', text: 'Preciso de ajuda abre o chat da RXSync em outra aba. Se preferir, escreva para contato@rxsync.com.br.' }));
   }
   function semCodigo() {
     pararZap();
@@ -387,7 +407,7 @@
     if (erro) { if (usarOutro()) marcar(erro); else trocar(msg, aviso('perigo', erro)); }
   }
   // O pé da pergunta: só a ajuda (a troca de modo e a do número são do código).
-  const pe0 = () => el('div', { class: 'pe-f' }, el('a', { class: 'link', href: AJUDA, id: 'primAjuda', text: 'Preciso de ajuda' }));
+  const pe0 = () => el('div', { class: 'pe-f' }, ajuda());
   // ---------------------------------------------------------------- A agenda, antes de conectar (rxsync-sistema DEC-395)
   // A assistente oferece só o que está livre no painel. Antes do número, a pergunta das consultas já marcadas: quem tem
   // consultas para lançar vai à Agenda (o painel de sempre, sem conectar; o "Conectar o WhatsApp" de lá volta aqui);
@@ -398,6 +418,31 @@
   let AGENDA_OK = false, MARCADAS;
   const futuras = rows => (Array.isArray(rows) ? rows : []).filter(a => a && a.servico !== 'BLOQUEIO'
     && !/cancel/i.test(String(a.status || '')) && new Date(a.inicio).getTime() > Date.now()).length;
+  // rxsync-sistema DEC-580: logo depois de "Sobre a clínica", a conversa de teste com o que ela acabou de contar (o mesmo
+  // teste de Assistente, sem WhatsApp). Só nessa hora e sem prender: "Agora não" segue. O teste só é criado quando pedem.
+  function conversar() {
+    estado('alerta', teste() ? 'Teste grátis' : 'Falta configurar');
+    const msg = el('div', { id: 'primTesteMsg' }), acao = el('div', { class: 'pilha' });
+    const seguir = el('button', { class: 'link', type: 'button', id: 'primTestePular', text: 'Agora não', onclick: whatsapp });
+    const pedir = btn('Testar a assistente', () => {
+      trocar(msg, null); pedir.disabled = true; pedir.textContent = 'Preparando…';
+      const falhou = t => { pedir.disabled = false; pedir.textContent = 'Testar a assistente'; trocar(msg, aviso('perigo', t)); };
+      Q.c23('testar').then(r => {
+        if (!(r && r.ok && r.link)) { falhou((r && r.mensagem) || 'O teste não abriu agora. Tente de novo ou siga sem ele.'); return; }
+        trocar(acao, el('a', { class: 'btn pri plena', id: 'primTesteLink', href: r.link, target: '_blank', rel: 'noopener', text: 'Abrir a conversa', onclick: () => {
+          trocar(acao, btn('Continuar', whatsapp, 'pri plena', null, { id: 'primTesteSeguir' }), el('a', { class: 'btn sec plena', href: r.link, target: '_blank', rel: 'noopener', text: 'Abrir de novo' }));
+          seguir.hidden = true;
+        } }));
+        try { $('primTesteLink').focus(); } catch (e) {}
+      }).catch(() => falhou('Sem conexão. Confira a internet e tente de novo.'));
+    }, 'pri plena', null, { id: 'primTestar' });
+    acao.append(pedir);
+    mostrar(Q.passosF('primPassos', NOMES, 2), EXTRA.voltar ? voltar('Sobre a clínica', clinica) : null, cab('Veja a assistente responder'),
+      el('p', { class: 'subtitulo', text: 'Ela já sabe o que você contou. Converse como se fosse um paciente: nada sai para o WhatsApp, e nenhuma consulta é marcada de verdade.' }),
+      el('div', { class: 'cartao pad bloco' }, el('p', { class: 'mudo', text: 'Experimente perguntar:' }),
+        el('ul', { class: 'passos-lista' }, ['Vocês atendem aos sábados?', 'Com quem é a consulta?', 'Onde fica a clínica?'].map(t => el('li', { text: t })))),
+      msg, acao, el('div', { class: 'pe-f' }, seguir));
+  }
   const marcando = () => String((DADOS.val || {}).func_agendamento || '').trim().toUpperCase() === 'SIM';
   const linha = (id, ic, t1, t2, at) => el('a', Object.assign({ class: 'linha', id }, at), el('span', { class: 'ic' }, icone(ic)),
     el('span', { class: 'tx' }, el('span', { class: 't1', text: t1 }), el('span', { class: 't2', text: t2 })), el('span', { class: 'seta' }, icone('seta')));
