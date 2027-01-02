@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TAsbRS6C4Hwxc6qCiqOhxZ4vKvOi7+RsiYWMQ09ff/0=' 'self' https://*.googletagmanager.com; style-src 'sha256-QS4PfqDcW0jMYPQ4jKJBMxibV8H978ioLt37hI37hPo=' 'self'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1wbPMG8IQefOkLC1LwI2Sc3wSYcTzYl7auEnRBXVoR0=' 'self' https://*.googletagmanager.com; style-src 'sha256-QS4PfqDcW0jMYPQ4jKJBMxibV8H978ioLt37hI37hPo=' 'self'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icones/rxsync-32.png">
@@ -90,12 +90,12 @@
 
 <main class="fundo-f">
   <div class="cartao-f">
-    <ol class="passos-f" aria-label="Passos"><li class="agora" aria-current="step">Conta</li><li>Clínica</li><li>WhatsApp</li></ol>
+    <ol class="passos-f" aria-label="Passos"><li class="agora" aria-current="step">Conta</li><li>Clínica</li><li>Agenda</li><li>WhatsApp</li></ol>
 
     <!-- D1. Criar a conta: o nome, o e-mail, o WhatsApp da clínica e o aceite único; sem plano, sem CPF ou CNPJ, sem senha. -->
     <section id="d1">
       <h1>Comece os 7 dias grátis</h1>
-      <p class="sub">Sem cartão e sem plano para escolher agora. São&nbsp;3&nbsp;passos: a conta, a clínica e o WhatsApp.</p>
+      <p class="sub">Sem cartão e sem plano para escolher agora. São&nbsp;4&nbsp;passos: a conta, a clínica, a agenda e o WhatsApp.</p>
       <!-- rxsync-sistema DEC-299: o link de indicação (?indicacao=) só mostra esta linha e repassa o código; a página não consulta o código nem diz quem indicou (Q-IND-8). -->
       <p class="sub" id="indicacaoLinha" hidden>Você chegou pela indicação de uma clínica cliente: 15% de desconto na primeira mensalidade, se continuar depois do teste.</p>
       <form id="formConta" novalidate>
@@ -130,6 +130,8 @@
       <p class="sub">Mandamos um código de 6&nbsp;dígitos para <strong class="quebra" id="emailMostrado"></strong>. Ele vale por 15&nbsp;minutos.</p>
       <form id="formCodigo" novalidate>
         <div class="cf-campo"><label for="codigo">Código do e-mail</label><input class="entrada codigo" id="codigo" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7"></div>
+        <!-- rxsync-sistema DEC-581: a mesma caixa da entrada do painel, desmarcada; sem ela, a sessão fica só nesta aba. -->
+        <label class="marcar"><input type="checkbox" id="lembrar"><span>Lembrar este aparelho (até 90 dias). Não marque num aparelho de outra pessoa.</span></label>
         <div id="msgCodigo" role="alert"></div>
         <button class="btn pri plena" type="submit" id="btnConfirmar">Confirmar</button>
         <div class="pe-f"><span class="legenda-f" id="reenviarEspera" aria-live="polite"></span><button class="link" type="button" id="btnReenviar" hidden>Mandar outro código</button><button class="link" type="button" id="btnCorrigir">Corrigir o e-mail</button></div>
@@ -282,7 +284,7 @@ $('formCodigo').addEventListener('submit', async e => {
   if (cod.length !== 6) { campo.classList.add('com-erro'); avisar($('msgCodigo'), 'O código tem 6 dígitos. Confira o e-mail e digite de novo.'); return; }
   const b = $('btnConfirmar'); b.disabled = true; b.textContent = 'Conferindo…';
   try {
-    const r = await chamar('conta_confirmar', { email: ESTADO.email, codigo: cod, lembrar: false });
+    const r = await chamar('conta_confirmar', { email: ESTADO.email, codigo: cod, lembrar: $('lembrar').checked });
     if (r.ok && /^[0-9a-f]{64}$/.test(r.sessao || '')) {
       // A sessão do painel (a mesma origem): só nesta aba, como na entrada do painel.
       try { sessionStorage.setItem('painel_sessao', r.sessao); } catch (_) {}
@@ -297,7 +299,10 @@ $('formCodigo').addEventListener('submit', async e => {
     if (r.whatsapp_repetido) { mostrar('dJa'); return; }
     campo.classList.toggle('com-erro', r.campo === 'codigo');
     if (r.recomecar) { $('btnReenviar').hidden = false; clearInterval(ESTADO.timer); $('reenviarEspera').textContent = ''; }
-    avisar($('msgCodigo'), r.mensagem || 'Este código não confere. Use o do último e-mail ou peça outro.');
+    // rxsync-sistema DEC-581: vencido, o campo esvazia e a página diz onde pedir outro.
+    if (r.recomecar) $('codigo').value = '';
+    avisar($('msgCodigo'), (r.mensagem || 'Este código não confere. Use o do último e-mail ou peça outro.') + (r.recomecar ? ' Ele vale por 15 minutos: toque em "Mandar outro código" e use o do e-mail mais novo.' : ''));
+    if (r.recomecar) try { $('btnReenviar').focus(); } catch (_) {}
   } catch (_) {
     avisar($('msgCodigo'), 'Sem conexão agora. Confira a internet e toque em Confirmar de novo.');
   } finally { b.disabled = false; b.textContent = 'Confirmar'; }
