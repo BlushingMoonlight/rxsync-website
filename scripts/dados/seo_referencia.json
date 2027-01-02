@@ -11,6 +11,7 @@
   "https://rxsync.com.br/guias/agendamento-pelo-whatsapp/",
   "https://rxsync.com.br/guias/calculadora-faltas/",
   "https://rxsync.com.br/guias/cfm-whatsapp/",
+  "https://rxsync.com.br/guias/comparar-secretarias-ia/",
   "https://rxsync.com.br/guias/confirmacao-de-consulta/",
   "https://rxsync.com.br/guias/escolher-sistema-whatsapp/",
   "https://rxsync.com.br/guias/ia-whatsapp-clinica-cfm/",
@@ -125,7 +126,7 @@
      "/assets/icones/rxsync-192.png 40x40 alt=\"\""
     ]
    },
-   "pesoKB": 443.2
+   "pesoKB": 446.9
   },
   "conectar.html": {
    "seo": {
@@ -191,7 +192,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 56.1
+   "pesoKB": 56.3
   },
   "contratar.html": {
    "seo": {
@@ -233,7 +234,7 @@
     ],
     "imagens": []
    },
-   "pesoKB": 93.8
+   "pesoKB": 94.4
   },
   "guias/agenda-de-pacientes/index.html": {
    "seo": {
@@ -383,7 +384,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 107
+   "pesoKB": 107.4
   },
   "guias/agendamento-pelo-whatsapp/index.html": {
    "seo": {
@@ -518,7 +519,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 99.9
+   "pesoKB": 100.3
   },
   "guias/calculadora-faltas/index.html": {
    "seo": {
@@ -662,7 +663,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 99.9
+   "pesoKB": 100.3
   },
   "guias/cfm-whatsapp/index.html": {
    "seo": {
@@ -810,7 +811,144 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 111.5
+   "pesoKB": 111.9
+  },
+  "guias/comparar-secretarias-ia/index.html": {
+   "seo": {
+    "titulo": "Secretária virtual com IA: preços de 10 empresas | RXSync",
+    "descricao": "Secretária virtual com IA para clínicas: preço, implantação, teste, WhatsApp oficial ou QR Code, Google Agenda e fidelidade de 10 empresas, com fonte.",
+    "canonical": "https://rxsync.com.br/guias/comparar-secretarias-ia/",
+    "robots": "index, follow",
+    "og": {
+     "og:type": "article",
+     "og:site_name": "RXSync",
+     "og:url": "https://rxsync.com.br/guias/comparar-secretarias-ia/",
+     "og:title": "Secretária virtual com IA para clínicas: preços e diferenças de 10 empresas",
+     "og:description": "Secretária virtual com IA para clínicas: preço, implantação, teste, WhatsApp oficial ou QR Code, Google Agenda e fidelidade de 10 empresas, com fonte.",
+     "og:image": "https://rxsync.com.br/assets/og-rxsync.png",
+     "og:image:width": "1200",
+     "og:image:height": "630",
+     "og:image:alt": "RXSync: a assistente da clínica que responde e marca consultas no WhatsApp, 24 horas",
+     "og:locale": "pt_BR",
+     "twitter:card": "summary_large_image",
+     "twitter:title": "Secretária virtual com IA para clínicas: preços e diferenças de 10 empresas",
+     "twitter:description": "Secretária virtual com IA para clínicas: preço, implantação, teste, WhatsApp oficial ou QR Code, Google Agenda e fidelidade de 10 empresas, com fonte.",
+     "twitter:image": "https://rxsync.com.br/assets/og-rxsync.png"
+    },
+    "dados": [
+     {
+      "@context": "https://schema.org",
+      "@graph": [
+       {
+        "@type": "Article",
+        "headline": "Secretária virtual com IA para clínicas: preços e diferenças de 10 empresas",
+        "description": "Secretária virtual com IA para clínicas: preço, implantação, teste, WhatsApp oficial ou QR Code, Google Agenda e fidelidade de 10 empresas, com fonte.",
+        "datePublished": "2027-01-01",
+        "dateModified": "2027-01-01",
+        "inLanguage": "pt-BR",
+        "image": "https://rxsync.com.br/assets/og-rxsync.png",
+        "mainEntityOfPage": "https://rxsync.com.br/guias/comparar-secretarias-ia/",
+        "author": {
+         "@type": "Organization",
+         "name": "RXSync",
+         "url": "https://rxsync.com.br/"
+        },
+        "publisher": {
+         "@type": "Organization",
+         "name": "RXSync",
+         "url": "https://rxsync.com.br/",
+         "logo": {
+          "@type": "ImageObject",
+          "url": "https://rxsync.com.br/assets/icones/rxsync-512.png"
+         }
+        }
+       },
+       {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+         {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Guias",
+          "item": "https://rxsync.com.br/guias/"
+         },
+         {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Secretária virtual com IA para clínicas: preços e diferenças de 10 empresas",
+          "item": "https://rxsync.com.br/guias/comparar-secretarias-ia/"
+         }
+        ]
+       },
+       {
+        "@type": "FAQPage",
+        "mainEntity": [
+         {
+          "@type": "Question",
+          "name": "Quanto custa uma secretária virtual com IA para clínica?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Nas dez empresas desta página, o plano de entrada vai de R$ 149,90 a R$ 1.350 por mês (fonte: os sites das empresas, lidos em 01/01/2027). Algumas cobram também a implantação e as mensagens do WhatsApp."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "O que muda entre a conexão oficial do WhatsApp e o QR Code?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Na oficial, a empresa usa a plataforma da Meta, e parte das mensagens pode ser cobrada. No QR Code, o celular da clínica é ligado como no WhatsApp Web; não é a conexão oficial, e o WhatsApp pode restringir ou bloquear o número."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Quais empresas dizem que se ligam ao Google Agenda?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Nesta página, Sara, Singulare, SyntiaMed, Aplia, Secretária IA, GeraCare, Clinia e Avie. A RXSync não se liga ao Google Agenda; ela tem agenda própria e traz as consultas de lá por arquivo."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Por que esta comparação é feita pela RXSync?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "A RXSync é uma das dez empresas da página. Por isso cada dado dos concorrentes leva o link do site deles e a data da leitura, e há uma parte que diz quando a RXSync não é a escolha certa."
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "titulos": [
+     "h1: Secretária virtual com IA para clínicas: preços e diferenças de 10 empresas",
+     "h2: Como as empresas foram escolhidas",
+     "h2: Preço, implantação e teste",
+     "h2: WhatsApp, agenda e contrato",
+     "h2: Conexão oficial ou QR Code",
+     "h2: A agenda que a clínica já usa",
+     "h2: Quando a RXSync não é a escolha certa",
+     "h2: Quando vale testar a RXSync",
+     "h2: Perguntas frequentes",
+     "h3: Quanto custa uma secretária virtual com IA para clínica?",
+     "h3: O que muda entre a conexão oficial do WhatsApp e o QR Code?",
+     "h3: Quais empresas dizem que se ligam ao Google Agenda?",
+     "h3: Por que esta comparação é feita pela RXSync?",
+     "h2: Fontes",
+     "h2: Leia também",
+     "h2: Navegação",
+     "h2: Contato e legal"
+    ],
+    "marcas": [
+     "origem=topo",
+     "origem=guia-comparar-secretarias-ia",
+     "origem=guia-comparar-secretarias-ia"
+    ],
+    "eventos": [],
+    "ids": [],
+    "imagens": []
+   },
+   "pesoKB": 104.4
   },
   "guias/confirmacao-de-consulta/index.html": {
    "seo": {
@@ -951,7 +1089,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 104.6
+   "pesoKB": 105
   },
   "guias/escolher-sistema-whatsapp/index.html": {
    "seo": {
@@ -1096,7 +1234,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 100.8
+   "pesoKB": 101.3
   },
   "guias/ia-whatsapp-clinica-cfm/index.html": {
    "seo": {
@@ -1240,7 +1378,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 102.1
+   "pesoKB": 102.5
   },
   "guias/index.html": {
    "seo": {
@@ -1305,7 +1443,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 93.5
+   "pesoKB": 94.3
   },
   "guias/lembrete-de-consulta/index.html": {
    "seo": {
@@ -1452,7 +1590,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 105.7
+   "pesoKB": 106.1
   },
   "guias/lgpd-whatsapp-recepcao/index.html": {
    "seo": {
@@ -1597,7 +1735,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 103.9
+   "pesoKB": 104.3
   },
   "guias/lista-de-espera-e-encaixe/index.html": {
    "seo": {
@@ -1741,7 +1879,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 99.9
+   "pesoKB": 100.4
   },
   "guias/mensagens-prontas-recepcao/index.html": {
    "seo": {
@@ -1876,7 +2014,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 101
+   "pesoKB": 101.4
   },
   "guias/paciente-manda-audio/index.html": {
    "seo": {
@@ -2019,7 +2157,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 99.7
+   "pesoKB": 100.1
   },
   "guias/paciente-sem-resposta-whatsapp/index.html": {
    "seo": {
@@ -2154,7 +2292,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 101.8
+   "pesoKB": 102.2
   },
   "guias/reduzir-faltas-consultorio/index.html": {
    "seo": {
@@ -2299,7 +2437,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 102.2
+   "pesoKB": 102.7
   },
   "guias/secretaria-virtual/index.html": {
    "seo": {
@@ -2444,7 +2582,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 101.3
+   "pesoKB": 101.7
   },
   "guias/whatsapp-pessoal-e-da-clinica/index.html": {
    "seo": {
@@ -2578,7 +2716,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 99.8
+   "pesoKB": 100.2
   },
   "index.html": {
    "seo": {
@@ -2989,7 +3127,7 @@
      "/assets/painel-da-clinica/resultados-pc.webp 1280x800 alt=\"Tela Resultados do painel: conversas, consultas marcadas pela assistente e pela equipe e a comparação com o período anterior\""
     ]
    },
-   "pesoKB": 578.7
+   "pesoKB": 579.3
   },
   "material/clinica/index.html": {
    "seo": {
@@ -3080,7 +3218,7 @@
      "resultados.webp 1464x1012 alt=\"Tela Resultados do painel, com os indicadores de conversas, consultas marcadas, taxa de agendamento, tempo da primeira resposta, confirmações, cancelamentos, faltas e lista de espera\""
     ]
    },
-   "pesoKB": 287.6
+   "pesoKB": 289.4
   },
   "onboarding.html": {
    "seo": {
@@ -3231,7 +3369,7 @@
      "/assets/painel-da-clinica/receber-grande.webp 1840x1236 alt=\"Tela Receber dos pacientes: a escolha entre Meus links de pagamento e Asaas da clínica, o link da clínica e o link de cada tipo de consulta\""
     ]
    },
-   "pesoKB": 1182.4
+   "pesoKB": 1184.1
   },
   "painel/fonte/pagina.html": {
    "seo": {
@@ -3273,7 +3411,7 @@
      "/assets/icones/rxsync-192.png 40x40 alt=\"\""
     ]
    },
-   "pesoKB": 395.3
+   "pesoKB": 398.3
   },
   "precos/index.html": {
    "seo": {
@@ -3483,7 +3621,7 @@
     ],
     "imagens": []
    },
-   "pesoKB": 133.8
+   "pesoKB": 134.9
   },
   "privacidade.html": {
    "seo": {
@@ -3533,7 +3671,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 175.4
+   "pesoKB": 175.5
   },
   "termos/2026-10-v1.html": {
    "seo": {
@@ -4760,7 +4898,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 523.8
+   "pesoKB": 523.9
   },
   "teste.html": {
    "seo": {
