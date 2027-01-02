@@ -10,7 +10,7 @@ const CAMPO_RECURSO = { pesquisa_ativa: 'pesquisa', pesquisa_horas: 'pesquisa', 
   func_retorno: 'relacionamento', retorno_prazo_dias: 'relacionamento', func_reativacao: 'relacionamento', reativacao_dias: 'relacionamento', relac_limite_dia: 'relacionamento' };
 const GESTAO = ['documentos', 'fila', 'pesquisa', 'reconhecer', 'tipo_visita', 'empilhamento', 'preconsulta', 'medicos', 'relacionamento', 'assistente_dono', 'pacientes'];
 // Só o dono muda (DEC-115): a equipe vê travado. Quem recusa de verdade é o banco.
-const SO_DONO = ['email', 'telefone', 'numero_reserva', 'resp_tecnico_nome', 'resp_tecnico_conselho', 'assistente_dono_ativa', 'dono_whatsapp', 'dono_pode_editar', 'briefing_horario', 'briefing_dias'];
+const SO_DONO = ['email', 'telefone', 'numero_reserva', 'resp_tecnico_nome', 'resp_tecnico_conselho', 'assistente_dono_ativa', 'dono_whatsapp', 'dono_pode_editar', 'briefing_horario', 'briefing_dias', 'pagamento_link'];
 const campoDef = k => CAMPOS.find(c => c.key === k);
 const travadoPlano = k => { const c = campoDef(k), rk = CAMPO_RECURSO[k]; return !!(c && c.gestao) && (rk ? sem(rk) : GESTAO.some(sem)); };
 const travadoPapel = k => PAPEL === 'equipe' && SO_DONO.includes(k);

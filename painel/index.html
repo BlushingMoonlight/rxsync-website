@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gfX9EHS0wrZHrfhWiCEbLySj5cQiVdyAcufFWbrr550=' 'self'; style-src 'sha256-WPtq9wFZ1a2ptGPjWcH+9Rfz6FQdyQv3tsOhdTaGQ5Y=' 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io https://brasilapi.com.br; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FGey0Oq9Kfy6gNf+LASN0YYvahJ0Ep3MwnguJ6nCxEo=' 'self'; style-src 'sha256-WPtq9wFZ1a2ptGPjWcH+9Rfz6FQdyQv3tsOhdTaGQ5Y=' 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io https://brasilapi.com.br; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -790,7 +790,7 @@ assistente_dono_ativa:'assistente_painel',dono_whatsapp:'assistente_dono',dono_p
 func_documentos:'documentos',func_fila:'fila',func_reconhecer:'reconhecer',func_tipo_visita:'tipo_visita',func_preconsulta:'preconsulta',func_preconsulta_reservio:'preconsulta',func_medicos:'medicos',
 func_retorno:'relacionamento',retorno_prazo_dias:'relacionamento',func_reativacao:'relacionamento',reativacao_dias:'relacionamento',relac_limite_dia:'relacionamento'};
 const GESTAO=['documentos','fila','pesquisa','reconhecer','tipo_visita','empilhamento','preconsulta','medicos','relacionamento','assistente_dono','pacientes'];
-const SO_DONO=['email','telefone','numero_reserva','resp_tecnico_nome','resp_tecnico_conselho','assistente_dono_ativa','dono_whatsapp','dono_pode_editar','briefing_horario','briefing_dias'];
+const SO_DONO=['email','telefone','numero_reserva','resp_tecnico_nome','resp_tecnico_conselho','assistente_dono_ativa','dono_whatsapp','dono_pode_editar','briefing_horario','briefing_dias','pagamento_link'];
 const campoDef=k=>CAMPOS.find(c=>c.key===k);
 const travadoPlano=k=>{const c=campoDef(k),rk=CAMPO_RECURSO[k];return!!(c&&c.gestao)&&(rk?sem(rk):GESTAO.some(sem));};
 const travadoPapel=k=>PAPEL==='equipe'&&SO_DONO.includes(k);
@@ -2168,12 +2168,12 @@ const campo=(rot,i)=>el('div',{class:'campo'},el('label',{for:i.id,text:rot}),i)
 const nome=el('input',{class:'entrada',id:'tpNome',type:'text',maxlength:'80',value:t?t.nome:''});
 const dur=el('input',{class:'entrada',id:'tpDur',type:'number',min:'5',max:'480',inputmode:'numeric',value:String(t?t.duracao_min:duracaoPadrao())});
 const pr=el('input',{class:'entrada',id:'tpRet',type:'number',min:'1',max:'730',inputmode:'numeric',value:t&&t.prazo_retorno_dias?String(t.prazo_retorno_dias):''});
-const lk=el('input',{class:'entrada',id:'tpLink',type:'url',maxlength:'500',inputmode:'url',placeholder:'https://...',value:t&&t.link_pagamento?t.link_pagamento:''});
+const lk=el('input',{class:'entrada',id:'tpLink',type:'url',maxlength:'500',inputmode:'url',placeholder:'https://...',value:t&&t.link_pagamento?t.link_pagamento:'',disabled:!ehDono()||null});
 const vl=el('input',{class:'entrada',id:'tpValor',type:'text',maxlength:'12',inputmode:'decimal',placeholder:'350,00',value:t&&t.valor?String(t.valor).replace('.',','):''});
 const erro=el('div',{'aria-live':'polite'});
 const salvar=el('button',{class:'btn pri',type:'button',text:'Salvar'});
 const f=folha(t?'Editar tipo de consulta':'Novo tipo de consulta',el('div',{class:'form'},campo('Nome (ex.: Primeira consulta, Retorno)',nome),campo('Duração (minutos, de 5 a 480)',dur),
-campo('Prazo de retorno (dias; vazio se não tiver retorno)',pr),campo('Link de pagamento deste tipo (opcional; vazio = o link geral da clínica)',lk),asaasLigado()?campo('Valor deste tipo, para o Asaas (opcional; vazio = o valor padrão da clínica)',vl):null,erro,
+campo('Prazo de retorno (dias; vazio se não tiver retorno)',pr),campo(ehDono()?'Link de pagamento deste tipo (opcional; vazio = o link geral da clínica)':'Link de pagamento deste tipo (só o dono da conta muda)',lk),asaasLigado()?campo('Valor deste tipo, para o Asaas (opcional; vazio = o valor padrão da clínica)',vl):null,erro,
 t?el('div',{class:'perigo-zona'},btn('Remover este tipo',()=>medAcao('agenda_tipo_ativo',{id:t.id,ativo:false},()=>{f.limpar();f.fechar();rapida('Tipo removido.',{desfazer:()=>medAcao('agenda_tipo_ativo',{id:t.id,ativo:true})});if(MED.redesenhar)MED.redesenhar();}),'perigo-sec plena')):null),
 {pe:[btn('Cancelar',()=>f.fechar(),'sec'),salvar]});
 salvar.addEventListener('click',()=>{
@@ -2322,7 +2322,7 @@ montar:()=>[cabTela('Receber dos pacientes',{voltar:VOLTA_HOR,sub:'Depois de mar
 blocoCampos(['func_pagamento_link']),
 el('h2',{class:'tit-bloco pilha',id:'pagEscolhaTit',text:'Como a clínica recebe'}),el('div',{id:'pagEscolha'},el('div',{class:'cartao'},esqueleto())),
 el('div',{id:'pagAsaas',hidden:true},el('div',{id:'asaasBox'}),el('div',{class:'pilha'},blocoCampos(['pagamento_valor_padrao']))),
-el('div',{class:'pilha'},blocoCampos(['pagamento_link','pagamento_texto','pagamento_no_lembrete'])),
+el('div',{class:'pilha'},blocoCampos(['pagamento_link','pagamento_texto','pagamento_no_lembrete'],{oQue:'o link de pagamento'})),
 el('div',{id:'pagMedResumo'})],
 entrar:()=>{dependenciasAplicar();asaasCarregar();pagResumo();if(!sem('medicos'))medCarregar().then(pagResumo);}
 });
