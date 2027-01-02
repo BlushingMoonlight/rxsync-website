@@ -288,8 +288,12 @@ async function agCancelar(a) {
   if (sel) sel.addEventListener('change', () => { caixaOutro.hidden = sel.value !== 'outro'; });
   const textos = bloq ? ['O horário volta a ficar livre na agenda.'] : ['A consulta de ' + a.nome_paciente + ' é cancelada e o horário vira vaga: se a lista de espera estiver ligada, a assistente oferece a vaga ao próximo da fila.'];
   if (a.no_externo && a.externo_plataforma !== 'importacao') textos.push('Essa consulta também está no ' + (a.externo_plataforma === 'reservio' ? 'Reservio' : a.externo_plataforma) + ': cancele lá também.');
+  // Cancelar daqui não manda nada ao paciente (rxsync-sistema DEC-596): a janela diz, com o WhatsApp dele a um toque.
+  const avisar = !bloq && new Date(a.inicio).getTime() > Date.now();
+  if (avisar) textos.push('O paciente não é avisado por aqui: avise pelo WhatsApp ou por telefone.');
   if (!(await confirmar({ titulo: bloq ? 'Desbloquear o horário?' : 'Cancelar a consulta?', texto: textos, botao: bloq ? 'Desbloquear' : 'Cancelar consulta', perigo: true,
-    extra: bloq ? null : [el('label', { class: 'campo', for: 'cancMotivo' }, el('span', { class: 'rot', text: 'Motivo (opcional)' }), sel), caixaOutro] }))) return;
+    extra: bloq ? null : [el('label', { class: 'campo', for: 'cancMotivo' }, el('span', { class: 'rot', text: 'Motivo (opcional)' }), sel), caixaOutro,
+      avisar && pacTel(a.telefone_paciente) ? el('a', { class: 'btn sec plena', id: 'cancZap', href: zap(a.telefone_paciente), target: '_blank', rel: 'noopener' }, icone('zap', 'p'), 'Abrir no WhatsApp') : null] }))) return;
   const motivo = sel && sel.value ? { motivo: sel.value, ...(sel.value === 'outro' ? { motivo_outro: outro.value.trim().slice(0, 100) } : {}) } : {};
   d24('agenda_cancelar', { id: a.id, ...motivo }).then(r => { rsvAviso(r, bloq ? 'Horário desbloqueado.' : 'Consulta cancelada.'); consultaFechar(a); agCarregar(); }).catch(() => rapida('Não consegui cancelar.'));
 }
