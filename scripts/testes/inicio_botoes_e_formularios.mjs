@@ -93,7 +93,7 @@ await page.locator('#btnFormDemo').click();
 await page.getByText('Pedido recebido!').waitFor();
 ok(chamadas.some(c => c.caminho === 'formulario-site' && c.corpo.email === 'maria@exemplo.test'), 'o formulário de demonstração envia (n8n simulado)');
 ok(chamadas.some(c => c.caminho === 'mini-teste-iniciar' && c.corpo.aceite_whatsapp === true), 'o teste ao vivo manda a caixa do WhatsApp marcada (DEC-259)');
-ok(chamadas.some(c => c.caminho === 'formulario-site' && c.corpo.aceite_whatsapp === false && typeof c.corpo.origem === 'string' && c.corpo.origem.startsWith('http') && !c.corpo.origem.includes('#')), 'o pedido de demonstração manda a caixa (desmarcada) e a página de origem (DEC-259)');
+ok(chamadas.some(c => c.caminho === 'formulario-site' && c.corpo.aceite_whatsapp === false && c.corpo.aceite_whatsapp_versao === '2027-01-v2' && typeof c.corpo.origem === 'string' && c.corpo.origem.startsWith('http') && !c.corpo.origem.includes('#')), 'o pedido de demonstração manda a caixa (desmarcada) e a página de origem (DEC-259)');
 await semBloqueio(page, 'o formulário de demonstração');
 
 // 5. O chat: "Pergunte no chat" abre a janela (rxsync-sistema DEC-266). O n8n simulado não diz que o atendimento está no

@@ -72,6 +72,7 @@ for (const [w, h] of [[390, 844], [820, 1180], [1180, 820], [1440, 900]]) {
   await pegar('LEAD-000056', -20, 5); await soltar('.q-col[data-col=proposta]'); ok(await espera(page, 'LEAD-000056', 'conta') && n('crm_mover') === antes, 'não sai de "Criou a conta" à mão, e o servidor nem é chamado');
   // rxsync-sistema DEC-504: quem saiu do teste sem pagar é lead, à vista, com o que houve e até onde chegou; ninguém é posto ali à mão.
   await pegar('LEAD-000053', -20, 5); await soltar('.q-col[data-col=saiu_teste]'); ok(await espera(page, 'LEAD-000053', 'proposta') && n('crm_mover') === antes, 'não entra em "Saiu do teste" à mão, e o servidor nem é chamado');
+  for (const [id, onde] of [['LEAD-000056', 'Viu o código'], ['LEAD-000058', 'Parou na agenda']]) ok((await page.locator(`.quadro [data-id="${id}"]`).innerText()).includes(onde), 'a conta que ainda não conectou diz em que passo está: ' + onde);   // DEC-582
   const saiu = await page.locator('.quadro [data-id="LEAD-000921"]').innerText(); ok(/Apagou a conta em \d\d\/\d\d/.test(saiu) && /Só criou a conta/.test(saiu) && /Perguntar o motivo/.test(saiu), 'o cartão de quem saiu: ' + saiu.replace(/\n/g, ' | '));
   ok(/Esperar a resposta/.test(await page.locator('.quadro [data-id="LEAD-000923"]').innerText()), 'depois da pergunta, o cartão espera a resposta');
   ok(/Falar com a clínica/.test(await page.locator('.quadro [data-id="LEAD-000922"]').innerText()) && /Teste acabou \d\d\/\d\d/.test(await page.locator('.quadro [data-id="LEAD-000922"]').innerText()), 'o teste que acabou tem passo, com o Jean');

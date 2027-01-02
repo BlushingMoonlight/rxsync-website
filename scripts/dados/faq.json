@@ -4,7 +4,7 @@
     {
       "id": "R-001",
       "pergunta": "O que é a RXSync?",
-      "resposta": "A RXSync é uma assistente virtual com inteligência artificial que atende os pacientes da clínica pelo WhatsApp, a qualquer hora. Ela responde valores, convênios e horários, marca e remarca consultas na agenda inclusa, manda lembretes com confirmação de presença e passa para a equipe quem pede uma pessoa."
+      "resposta": "A RXSync é uma assistente com inteligência artificial que atende os pacientes da clínica pelo WhatsApp, a qualquer hora. Ela responde valores, convênios e horários, marca e remarca consultas na agenda inclusa, manda lembretes com confirmação de presença e passa para a equipe quem pede uma pessoa."
     },
     {
       "id": "R-002",
@@ -23,8 +23,8 @@
     },
     {
       "id": "R-005",
-      "pergunta": "O paciente percebe que fala com uma assistente virtual?",
-      "resposta": "Sim, de propósito: ela se apresenta como assistente virtual na primeira mensagem. O que o paciente nota, na prática, é a resposta rápida, a qualquer hora."
+      "pergunta": "O paciente percebe que fala com uma inteligência artificial?",
+      "resposta": "Sim, de propósito: ela avisa, na primeira mensagem, que o atendimento é automático. O que o paciente nota, na prática, é a resposta rápida, a qualquer hora."
     },
     {
       "id": "R-006",
@@ -94,7 +94,7 @@
     {
       "id": "R-019",
       "pergunta": "A assistente segue as regras do CFM?",
-      "resposta": "Ela foi feita para elas: se apresenta na primeira resposta como a assistente virtual da clínica e, se perguntarem, diz que não é uma pessoa; cuida só do administrativo e passa para a equipe tudo o que exige o profissional. A Resolução CFM nº 2.454/2026 cita a IA de agendamento de consultas como exemplo de baixo risco (Anexo II). O que a clínica divulga continua sendo responsabilidade do médico."
+      "resposta": "Ela foi feita para elas: avisa na primeira resposta que é o atendimento automático da clínica e, se perguntarem, diz que não é uma pessoa; cuida só do administrativo e passa para a equipe tudo o que exige o profissional. A Resolução CFM nº 2.454/2026 cita a IA de agendamento de consultas como exemplo de baixo risco (Anexo II). O que a clínica divulga continua sendo responsabilidade do médico."
     },
     {
       "id": "R-044",

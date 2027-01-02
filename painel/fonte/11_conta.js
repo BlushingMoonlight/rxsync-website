@@ -414,7 +414,7 @@ function comoChamar() {
     el('p', { text: 'Pelo WhatsApp da clínica, ele só responde à mensagem que começa com ' + (n ? '“' + n + '” ou “assistente”' : '“assistente”') + ', por texto ou áudio. Exemplo: “' + ex + ', como está a agenda de amanhã?”' }),
     el('p', { text: 'Se ele perguntar algo, responda logo em seguida, em até 10 minutos, sem repetir o nome. Para encerrar, escreva “pare”.' }),
     maisSobre('Mensagens sem o nome', ['O resto ele ignora: esses números podem conversar com a clínica sem receber resposta dele e sem gastar as perguntas do dia. O áudio é transcrito para saber se ele foi chamado.']),
-    el('p', { class: 'dica', text: n ? 'O nome é o da “Primeira mensagem” da clínica.' : 'Para chamar por um nome, escreva na “Primeira mensagem” algo como “Aqui é a Rúbia, assistente virtual da clínica”.' }),
+    el('p', { class: 'dica', text: n ? 'O nome é o da “Primeira mensagem” da clínica.' : 'Para chamar por um nome, escreva na “Primeira mensagem” algo como “Aqui é a Rúbia, do atendimento automático da clínica”.' }),
     el('button', { class: 'link', type: 'button', 'data-ir': 'assistente/conversa', text: 'Assistente › Jeito de conversar' }));
 }
 function comoChamarPor() {

@@ -87,7 +87,7 @@ Uma assistente automática ajuda a clínica a não deixar ninguém sem resposta 
 Para funcionar bem, três cuidados: ela diz que é um atendimento automático, passa a conversa para a equipe quando o paciente pede uma pessoa ou fala de urgência, e não responde nada clínico. As regras do CFM para inteligência artificial pedem que o uso seja comunicado ao paciente e proíbem deixar a IA comunicar diagnóstico ou decisão de tratamento ([fonte: Resolução CFM nº 2.454/2026](https://sistemas.cfm.org.br/normas/arquivos/resolucoes/BR/2026/2454_2026.pdf)).
 
 :::na-rxsync
-Na RXSync, a assistente responde no WhatsApp da clínica a qualquer hora, entende áudio e se apresenta como assistente virtual na primeira mensagem. Quando o paciente pede uma pessoa ou fala de urgência, ela avisa a equipe, e a conversa aparece em Hoje, em "Precisa de você", no painel. Quando alguém da equipe responde o paciente, ela fica quieta.
+Na RXSync, a assistente responde no WhatsApp da clínica a qualquer hora, entende áudio e avisa na primeira mensagem que é o atendimento automático da clínica. Quando o paciente pede uma pessoa ou fala de urgência, ela avisa a equipe, e a conversa aparece em Hoje, em "Precisa de você", no painel. Quando alguém da equipe responde o paciente, ela fica quieta.
 :::
 
 :::perguntas

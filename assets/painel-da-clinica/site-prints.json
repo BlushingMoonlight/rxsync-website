@@ -1,6 +1,6 @@
 {
   "_sobre": "Gerado por node scripts/fotos/site_prints.mjs. painel_sha256 é o painel/index.html do dia das fotos: o verificar_site.mjs avisa quando o painel mudar.",
-  "painel_sha256": "ea0ee8f859974489fcb3b80fa9da7288315f828e35621b5ea505b23c43eaa6fa",
+  "painel_sha256": "70557299af449c243b015fa08613044170718f9b3f96d6b6c5ed33d25854ede4",
   "prints": {
     "hoje-pc": "1840x1151",
     "agenda-pc": "1840x1150",
