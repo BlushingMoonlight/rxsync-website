@@ -78,7 +78,12 @@ SEM_LEMB = []; LEMBRETES = 0;
   ok(!(await page.locator('#hojeSemLemb').count()), 'sem consulta sem lembrete, Hoje não mostra a linha');
   ok(!/Confirmaram presença/.test(await page.locator('#hojeNumeros').textContent()), 'sem lembrete no período, Hoje não mostra "Confirmaram presença"');
   await page.evaluate(() => { location.hash = 'resultados'; });
-  await page.locator('#grOrigem').waitFor();
+  await page.locator('#grDias').waitFor();
+  // os gráficos nascem com a dobra fechada (sem tamanho): ao abrir, cada um ocupa o seu espaço e tem barra desenhada.
+  await page.locator('details.dobra summary', { hasText: 'Mais gráficos' }).click(); await page.waitForTimeout(600);
+  const telas = await page.locator('details.dobra[open] canvas').evaluateAll(l => l.map(c => { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) n++;
+    const r = c.getBoundingClientRect(); return { id: c.id, larg: Math.round(r.width), alt: Math.round(r.height), cheio: n > 200, pai: Math.round(c.parentElement.getBoundingClientRect().width) }; }));
+  ok(telas.length >= 2 && telas.every(g => g.larg >= g.pai * .9 && g.alt >= 100 && g.cheio), 'Resultados: os gráficos da dobra aparecem no tamanho certo ao abrir: ' + JSON.stringify(telas));
   ok(!/Confirmaram presença|Presença nas consultas com lembrete/.test(await page.locator('#resCorpo').textContent()), 'nem Resultados mostra o número e o gráfico vazios');
   await page.evaluate(() => { location.hash = 'agenda'; });
   await page.waitForTimeout(500);

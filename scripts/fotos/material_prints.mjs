@@ -22,7 +22,7 @@ const DIA = [[10, 'Ana R.', 'Retorno', 'manual', 1, true], [11, 'Bruno C.', 'Con
 const TELAS = [
   { nome: 'hoje', janela: 843, altura: 1446, rota: 'hoje', de: 'Hoje', ate: 'Carla M.', dados: { agenda_chamados: CHAMADO, agenda_listar: DIA } },
   { nome: 'agenda', janela: 818, altura: 1486, rota: 'agenda', de: 'Consultas', ate: '16:00', dados: {} },
-  { nome: 'resultados', janela: 900, altura: 1012, rota: 'resultados', de: 'Resultados', ate: 'Taxa de faltas', dados: { indicadores: r => ({ ...r.data, anterior: null }) } },
+  { nome: 'resultados', janela: 843, altura: 801, rota: 'resultados', de: 'Resultados', ate: 'Confirmaram presença', dados: { indicadores: r => ({ ...r.data, anterior: null }) } },
 ];
 
 const site = await servirSite(), navegador = await abrirNavegador();

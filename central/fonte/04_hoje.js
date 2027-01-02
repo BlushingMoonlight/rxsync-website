@@ -53,6 +53,7 @@ function listaAvisos(avisos, comClinica) {
     el('div', { class: 'cresce' }, el('div', { class: 't1', text: rotuloTipo(a.tipo) }), el('div', { class: 't2', text: fmtHora(a.recebido_em) + (comClinica && a.cliente_id ? ' · ' + (a.nome || a.cliente_id) : '') })),
     el('div', { class: 'direita' }, etq(a.categoria || '—', '', true))))));
 }
+const semEntrar = x => x.entrou_em ? `Ninguém entra no painel há ${fmtNum(x.dias_sem_entrar)} dias` : 'Ninguém entrou no painel ainda';
 const nomeCli = x => x.nome || x.cliente_id || '—';
 
 TELAS.hoje = async c => {
@@ -70,6 +71,9 @@ TELAS.hoje = async c => {
   for (const x of p.cancelamentos_agendados || []) add('atencao', 'Cancelamento em ' + fmtData(x.em), nomeCli(x), 'clientes/' + encodeURIComponent(x.cliente_id));
   for (const x of p.onboarding_vencido || []) add('atencao', 'Onboarding vencido', nomeCli(x), 'clientes/' + encodeURIComponent(x.cliente_id) + '/cadastro');
   for (const x of p.franquia_80 || []) add('atencao', `${fmtNum(x.usadas)} de ${fmtNum(x.franquia)} mensagens`, nomeCli(x), 'clientes/' + encodeURIComponent(x.cliente_id) + '/recursos');
+  // rxsync-sistema DEC-604: a clínica que está parando de usar. A queda nas consultas pede atenção; só não entrar no painel é informação.
+  for (const x of p.clinicas_parando || []) add(x.consultas_cairam ? 'atencao' : 'info', x.consultas_cairam ? `Consultas marcadas: de ${fmtNum(x.consultas_antes)} para ${fmtNum(x.consultas)}` : semEntrar(x),
+    nomeCli(x) + (x.consultas_cairam ? ' · em 14 dias' + (x.sem_entrar ? ' · ' + semEntrar(x).toLowerCase() : '') : ''), 'clientes/' + encodeURIComponent(x.cliente_id));
   if (p.integracoes_com_erro) add('atencao', `${pl(p.integracoes_com_erro, 'integração', 'integrações')} de agenda com erro`, 'Ver em Saúde do sistema', 'sistema');
   if (p.avisos_eventos_desistidos_7d) add('atencao', `${pl(p.avisos_eventos_desistidos_7d, 'aviso de eventos não entregue', 'avisos de eventos não entregues')}`, 'Últimos 7 dias', 'sistema');
   // As indicações para conferir (sql/147, DEC-297): atenção; a linha leva à mais antiga (ou à lista, quando há mais de uma).

@@ -2,12 +2,13 @@
 // Ligar o que manda mensagem a quem não pediu é nível 2; desligar é sempre um toque (regra 1).
 const LIGAR_NIVEL2 = { pesquisa_ativa: 'A assistente passa a mandar a pesquisa de satisfação depois das consultas, e o convite para avaliar a clínica no Google.',
   func_retorno: 'A assistente passa a escrever, sem o paciente pedir, para quem passou do prazo de retorno.',
-  func_reativacao: 'A assistente passa a escrever, sem o paciente pedir, para quem não volta há um tempo.' };
+  func_reativacao: 'A assistente passa a escrever, sem o paciente pedir, para quem não volta há um tempo.',
+  func_falta: 'A assistente passa a escrever, sem o paciente pedir, para quem faltou no dia anterior.' };
 // Qual recurso destrava cada campo do Gestão (o mesmo que o servidor confere ao salvar).
 const CAMPO_RECURSO = { pesquisa_ativa: 'pesquisa', pesquisa_horas: 'pesquisa', link_avaliacao_google: 'pesquisa', func_empilhamento: 'empilhamento',
   assistente_dono_ativa: 'assistente_painel', dono_whatsapp: 'assistente_dono', dono_pode_editar: 'assistente_painel', briefing_horario: 'assistente_dono', briefing_dias: 'assistente_dono',
   func_documentos: 'documentos', func_fila: 'fila', func_reconhecer: 'reconhecer', func_tipo_visita: 'tipo_visita', func_preconsulta: 'preconsulta', func_preconsulta_reservio: 'preconsulta', func_medicos: 'medicos',
-  func_retorno: 'relacionamento', retorno_prazo_dias: 'relacionamento', func_reativacao: 'relacionamento', reativacao_dias: 'relacionamento', relac_limite_dia: 'relacionamento' };
+  func_retorno: 'relacionamento', retorno_prazo_dias: 'relacionamento', func_reativacao: 'relacionamento', reativacao_dias: 'relacionamento', func_falta: 'relacionamento', relac_limite_dia: 'relacionamento' };
 const GESTAO = ['documentos', 'fila', 'pesquisa', 'reconhecer', 'tipo_visita', 'empilhamento', 'preconsulta', 'medicos', 'relacionamento', 'assistente_dono', 'pacientes'];
 // Só o dono muda (DEC-115): a equipe vê travado. Quem recusa de verdade é o banco.
 const SO_DONO = ['email', 'telefone', 'numero_reserva', 'resp_tecnico_nome', 'resp_tecnico_conselho', 'assistente_dono_ativa', 'dono_whatsapp', 'dono_pode_editar', 'briefing_horario', 'briefing_dias', 'pagamento_link'];

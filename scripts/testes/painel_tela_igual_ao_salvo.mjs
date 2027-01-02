@@ -81,7 +81,7 @@ await parte('lembretes', 'assistente/automaticas', async p => {
   ok(S.campos.func_lembretes === 'SIM' && await horarios.isVisible(), 'lembretes: "Desfazer" liga de novo e os horários voltam');
 });
 await parte('resultados', 'resultados', async p => {
-  const cartao = p.locator('#resCorpo .numeros'); await cartao.waitFor();
+  const cartao = p.locator('#resRespostas'); await cartao.waitFor();
   S.demora.indicadores = d => d.dias === 90 ? 900 : 50;
   await p.locator('#resPeriodo button[data-dias="90"]').click(); await p.locator('#resPeriodo button[data-dias="7"]').click(); await p.waitForTimeout(1500);
   ok(/700/.test(await cartao.textContent()), 'resultados: com "7 dias" escolhido por último, os números são os de 7 dias');
