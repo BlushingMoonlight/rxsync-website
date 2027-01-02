@@ -6,7 +6,7 @@ endereco: lembrete-de-consulta
 tema: agenda
 pesquisa-alvo: lembrete de consulta
 publicado-em: 2026-12-05
-revisado-em: 2026-12-23
+revisado-em: 2027-01-02
 rascunho: não
 relacionados: confirmacao-de-consulta, reduzir-faltas-consultorio, mensagens-prontas-recepcao, calculadora-faltas
 perguntas:
@@ -103,7 +103,7 @@ Compare a taxa de faltas da clínica com ela mesma, mês a mês: as faltas do m�
 ## Como a RXSync faz
 
 :::na-rxsync
-Na RXSync, os lembretes vêm ligados em todos os planos. A clínica escolhe os horários em Assistente › Como ela fala › Mensagens automáticas, entre dois dias antes, a véspera, a manhã do dia (às oito horas) e três, duas ou uma hora antes; o padrão é a véspera e duas horas antes. O texto do lembrete é fixo: a clínica escolhe os horários, não escreve a mensagem. A assistente se apresenta no lembrete; o da véspera pede para responder "confirmo" e diz que dá para desmarcar ou remarcar ali mesmo, e o de perto da hora pede para avisar se o paciente não puder vir. Quem já confirmou não recebe os seguintes. O lembrete só sai das oito da manhã às oito da noite, no horário da clínica, e o paciente que pediu para não receber avisos continua recebendo os lembretes das consultas marcadas.
+Na RXSync, os lembretes vêm ligados em todos os planos. A clínica escolhe os horários em Assistente › Como ela fala › Mensagens automáticas, entre dois dias antes, a véspera, a manhã do dia (às oito horas) e três, duas ou uma hora antes; o padrão é a véspera e duas horas antes. O texto do lembrete é fixo: a clínica escolhe os horários, não escreve a mensagem. O lembrete diz de qual clínica é; o da véspera pede para responder "confirmo" e diz que dá para desmarcar ou remarcar ali mesmo, e o de perto da hora pede para avisar se o paciente não puder vir. Quem já confirmou não recebe os seguintes. O lembrete só sai das oito da manhã às oito da noite, no horário da clínica, e o paciente que pediu para não receber avisos continua recebendo os lembretes das consultas marcadas. O lembrete só vai para quem já conversou com a clínica pelo WhatsApp; as consultas dos outros aparecem em Hoje, em "Precisa de você", para a equipe avisar.
 :::
 
 :::perguntas

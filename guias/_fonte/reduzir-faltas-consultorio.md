@@ -6,7 +6,7 @@ endereco: reduzir-faltas-consultorio
 tema: agenda
 pesquisa-alvo: como reduzir faltas no consultório
 publicado-em: 2026-10-28
-revisado-em: 2026-12-21
+revisado-em: 2027-01-02
 rascunho: não
 relacionados: calculadora-faltas, lista-de-espera-e-encaixe, paciente-sem-resposta-whatsapp, confirmacao-de-consulta
 perguntas:
@@ -84,7 +84,7 @@ Marcar mais perto da data também ajuda: numa revisão de 16 estudos sobre agend
 ## Como a RXSync faz
 
 :::na-rxsync
-Na RXSync, a assistente manda os lembretes nos horários que a clínica escolhe. O paciente confirma, remarca ou desmarca respondendo a própria mensagem. No plano Gestão, a vaga desmarcada é oferecida para a lista de espera, uma pessoa de cada vez. A taxa de faltas aparece em Hoje, em "Ver resultados", quando a equipe marca quem chegou e quem faltou.
+Na RXSync, a assistente manda os lembretes nos horários que a clínica escolhe. O paciente confirma, remarca ou desmarca respondendo a própria mensagem. No plano Gestão, a vaga desmarcada é oferecida para a lista de espera, uma pessoa de cada vez, e dá para ligar o "Convidar quem faltou", que oferece um novo horário no dia seguinte (vem desligado). A taxa de faltas aparece em Hoje, em "Ver resultados", quando a equipe marca quem chegou e quem faltou.
 :::
 
 :::perguntas

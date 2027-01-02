@@ -50,7 +50,7 @@ function hojeRender() {
   // O WhatsApp não entra nos primeiros passos: o bloco "WhatsApp da clínica" já está no alto (DEC-352).
   const appBox = el('div', { class: 'lista', id: 'appCartao' });
   const passos = [
-    ['Mande "oi" do seu celular para o WhatsApp da clínica e veja a assistente responder', !!(HOJE.ind && HOJE.ind.atual && HOJE.ind.atual.conversas > 0), null],
+    ['Mande "oi" de outro celular, que não receba os avisos, para o WhatsApp da clínica e veja a assistente responder', !!(HOJE.ind && HOJE.ind.atual && HOJE.ind.atual.conversas > 0), null],
     GRADE.erro ? null : ['Horários de atendimento conferidos', (GRADE.dados || []).length > 0 || MED.modo, 'agenda/horarios/grade'],
     ['Lembretes de consulta ligados', lembretesLigados(), 'assistente/automaticas']].filter(Boolean);
   // O resto em contexto (rxsync-sistema DEC-301, o CP-5): no teste, um assunto por vez, o primeiro que falta, com o porquê.
@@ -123,7 +123,7 @@ const ASSUNTOS = [
   ['Perguntas frequentes', () => FAQ.n == null || FAQ.n > 0, 'assistente/faq', 'para ela responder o que os pacientes mais perguntam'],
   ['Jeito de falar', () => VAL.tom_de_voz, 'assistente/conversa', 'para ela falar como a clínica fala'],
   ['Contatos de urgência', () => VAL.whatsapp_alerta || VAL.telefone_urgencia, 'assistente/urgencia', 'para ela avisar a equipe quando o caso não pode esperar'],
-  ['Sistema que vocês usam', () => VAL.sistema_gestao, 'conta/contato', 'para a RXSync ver se dá para ligar a agenda dele']];
+  ['Sistema que vocês usam', () => VAL.sistema_gestao, 'conta/contato', 'para a RXSync ajudar a trazer a agenda dele']];
 function proximoAssunto() {
   const falta = feito => { const v = feito(); return v !== true && !String(v || '').trim(); };
   return ASSUNTOS.find(([, feito, rota]) => falta(feito) && (ehDono() || rota.indexOf('conta/') !== 0)) || null;

@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-odwpYIIe71UUqg8GE0Z9QsNTekuUf0SmVyFN0UKQsmA=' 'self'; style-src 'sha256-wBn/NxoI/yjkjaJ2JlvztyL/SgfLiO0YTXz4+Fsjjno=' 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io https://brasilapi.com.br; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+n1a+vQJ7d3d6HUmKoYWhAffdBHoiUlkEw454R/Khm4=' 'self'; style-src 'sha256-wBn/NxoI/yjkjaJ2JlvztyL/SgfLiO0YTXz4+Fsjjno=' 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io https://brasilapi.com.br; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -729,10 +729,10 @@ const CAMPOS=[
 {"key":"resposta_urgencia","grupo":"urgencia","tipo":"textarea","label":"Resposta de urgência","hint":"Texto exato que ela envia ao paciente nesses casos.","ph":"Procure o pronto-socorro mais próximo ou ligue 192."},
 {"key":"telefone_urgencia","grupo":"urgencia","tipo":"tel","label":"Telefone de urgência","hint":"Opcional. Vai junto com a resposta de urgência.","ph":"(48) 99999-0000"},
 {"key":"gatilhos_escalonamento","grupo":"urgencia","tipo":"textarea","label":"Quando chamar alguém da equipe","hint":"Assuntos que ela passa para uma pessoa, além de quando o paciente pede.","ph":"Reclamações, reembolso, resultado de exame"},
-{"key":"whatsapp_alerta","grupo":"urgencia","tipo":"tel","label":"WhatsApp que recebe os avisos","hint":"Celular do médico ou da secretária. Precisa ser diferente do número que a assistente atende. A assistente não responde a este número.","ph":"(48) 99999-0000"},
-{"key":"pausa_humano_horas","grupo":"urgencia","tipo":"select","label":"Pausa quando a equipe responde","hint":"Quando alguém da clínica responde um paciente, pelo celular ou pelo chat, a assistente fica em silêncio nessa conversa por pelo menos 12 horas depois da última mensagem da equipe, para não atrapalhar. Ela nunca puxa conversa sozinha: só responde mensagem nova do paciente.","opcoes":[["","12 horas (padrão)"],["24","24 horas"],["48","48 horas"]]},
+{"key":"whatsapp_alerta","grupo":"urgencia","tipo":"tel","label":"WhatsApp que recebe os avisos","hint":"Celular do médico ou da secretária. Precisa ser diferente do número que a assistente atende. A assistente não conversa com este número: no máximo uma vez por semana, manda uma frase que explica isso.","ph":"(48) 99999-0000"},
+{"key":"pausa_humano_horas","grupo":"urgencia","tipo":"select","label":"Pausa quando a equipe responde","hint":"Quando alguém da clínica responde um paciente, pelo celular ou pelo chat, a assistente fica em silêncio nessa conversa por pelo menos 12 horas depois da última mensagem da equipe, para não atrapalhar. Se o paciente falar de urgência nesse tempo, a equipe recebe o aviso. Ela nunca puxa conversa sozinha: só responde mensagem nova do paciente.","opcoes":[["","12 horas (padrão)"],["24","24 horas"],["48","48 horas"]]},
 {"key":"lembrete_horarios","grupo":"automaticas","tipo":"multi","label":"Lembretes de consulta","hint":"Ela lembra o paciente e pede confirmação de presença.","opcoes":[["48","48 horas antes"],["24","Na véspera (24 horas antes)"],["M","Na manhã do dia, às 8h"],["3","3 horas antes"],["2","2 horas antes"],["1","1 hora antes"]],"padrao":["24","2"]},
-{"key":"pesquisa_ativa","grupo":"automaticas","tipo":"switch","gestao":true,"label":"Pesquisa de satisfação","hint":"Depois da consulta, ela pede uma nota de 0 a 10, no máximo uma vez a cada 30 dias para o mesmo paciente. Quem responde recebe o convite para avaliar a clínica no Google, qualquer que seja a nota (é regra do Google), e quem não responde recebe o convite uma vez, 2 dias depois. Cada paciente recebe no máximo um convite por ano. Nota de 0 a 6 avisa a equipe na hora."},
+{"key":"pesquisa_ativa","grupo":"automaticas","tipo":"switch","gestao":true,"label":"Pesquisa de satisfação","hint":"Depois da consulta, ela pede uma nota de 0 a 10, no máximo uma vez a cada 30 dias para o mesmo paciente. Quem a equipe marcou como “Faltou” não recebe. Quem responde recebe o convite para avaliar a clínica no Google, qualquer que seja a nota (é regra do Google), e quem não responde recebe o convite uma vez, 2 dias depois. Cada paciente recebe no máximo um convite por ano. Nota de 0 a 6 avisa a equipe na hora."},
 {"key":"pesquisa_horas","grupo":"automaticas","tipo":"select","gestao":true,"depende":"pesquisa_ativa","label":"Quando perguntar","hint":"Contando do fim da consulta. Ela só envia das 8h às 20h.","opcoes":[["","3 horas depois (padrão)"],["1","1 hora depois"],["2","2 horas depois"],["6","6 horas depois"],["12","12 horas depois"],["24","No dia seguinte"]]},
 {"key":"link_avaliacao_google","grupo":"automaticas","tipo":"text","gestao":true,"depende":"pesquisa_ativa","label":"Link de avaliação no Google","hint":"Fica no Perfil da Empresa no Google, em “Pedir avaliações”. Sem o link, ela não envia o convite. O convite deve seguir as regras do Google e as normas de publicidade do seu conselho.","ph":"https://g.page/r/..."},
 {"key":"restricoes","grupo":"limites","tipo":"textarea","label":"Assuntos que ela evita","hint":"Ela já não dá orientação clínica. Acrescente o que for específico da clínica.","ph":"Não comentar resultados de exames\nNão indicar medicamentos"},
@@ -765,7 +765,7 @@ const CAMPOS=[
 {"key":"briefing_horario","grupo":"gestao","tipo":"select","gestao":true,"depende":"assistente_dono_ativa","label":"Resumo da agenda no WhatsApp","hint":"Chega nos números autorizados.","opcoes":[["","Não enviar"],["6","Às 6h, com a agenda do dia"],["7","Às 7h, com a agenda do dia"],["8","Às 8h, com a agenda do dia"],["9","Às 9h, com a agenda do dia"],["10","Às 10h, com a agenda do dia"],["12","Às 12h, com a agenda do dia"],["18","Às 18h, com a agenda de amanhã"],["19","Às 19h, com a agenda de amanhã"],["20","Às 20h, com a agenda de amanhã"],["21","Às 21h, com a agenda de amanhã"]]},
 {"key":"briefing_dias","grupo":"gestao","tipo":"select","gestao":true,"depende":"assistente_dono_ativa","label":"Dias do resumo","hint":"","opcoes":[["","Segunda a sexta"],["todos","Todos os dias"],["com_consulta","Só quando houver consulta"]]},
 {"key":"func_documentos","grupo":"funcoes","tipo":"switch","gestao":true,"label":"Leitura de fotos e PDFs","hint":"A assistente entende documentos que o paciente envia, como pedido de exame e receita."},
-{"key":"func_agendamento","grupo":"funcoes","tipo":"switch","label":"Agendamento pela assistente","hint":"A assistente vê os horários livres e marca a consulta pelo WhatsApp."},
+{"key":"func_agendamento","grupo":"funcoes","tipo":"switch","label":"Agendamento pela assistente","hint":"A assistente vê os horários livres e marca a consulta pelo WhatsApp. Desligado, ela passa o pedido para a equipe."},
 {"key":"func_medicos","grupo":"medicos","tipo":"switch","gestao":true,"label":"Agenda por médico","hint":"Cada médico tem os próprios horários e tipos de consulta, cadastrados aqui embaixo, e a assistente pergunta com qual médico o paciente quer consultar. Desligado, ela usa os horários da clínica, mesmo com médicos cadastrados."},
 {"key":"func_briefing","grupo":"funcoes","tipo":"switch","label":"Resumo do paciente","hint":"A cada agendamento, você recebe um resumo de 2 a 4 frases sobre o motivo da consulta."},
 {"key":"func_lembretes","grupo":"automaticas","tipo":"switch","label":"Lembretes de consulta","hint":"Mensagem automática antes da consulta, pedindo a confirmação de presença, para reduzir faltas."},
@@ -990,7 +990,7 @@ null):null));
 if(CONTA.cancelar_em)blocos.push(aviso('atencao','Cancelamento agendado para '+CONTA.cancelar_em+'. Até lá tudo funciona normalmente. ',ehDono()?el('button',{class:'link',type:'button','data-ir':'conta/assinatura',text:'Desistir do cancelamento'}):null));
 const appBox=el('div',{class:'lista',id:'appCartao'});
 const passos=[
-['Mande "oi" do seu celular para o WhatsApp da clínica e veja a assistente responder',!!(HOJE.ind&&HOJE.ind.atual&&HOJE.ind.atual.conversas>0),null],
+['Mande "oi" de outro celular, que não receba os avisos, para o WhatsApp da clínica e veja a assistente responder',!!(HOJE.ind&&HOJE.ind.atual&&HOJE.ind.atual.conversas>0),null],
 GRADE.erro?null:['Horários de atendimento conferidos',(GRADE.dados||[]).length>0||MED.modo,'agenda/horarios/grade'],
 ['Lembretes de consulta ligados',lembretesLigados(),'assistente/automaticas']].filter(Boolean);
 const inicio=CONTA.situacao==='em_teste'||CONTA.situacao==='teste_aguardando'||CONTA.no_ar===false;
@@ -1054,7 +1054,7 @@ const ASSUNTOS=[
 ['Perguntas frequentes',()=>FAQ.n==null||FAQ.n>0,'assistente/faq','para ela responder o que os pacientes mais perguntam'],
 ['Jeito de falar',()=>VAL.tom_de_voz,'assistente/conversa','para ela falar como a clínica fala'],
 ['Contatos de urgência',()=>VAL.whatsapp_alerta||VAL.telefone_urgencia,'assistente/urgencia','para ela avisar a equipe quando o caso não pode esperar'],
-['Sistema que vocês usam',()=>VAL.sistema_gestao,'conta/contato','para a RXSync ver se dá para ligar a agenda dele']];
+['Sistema que vocês usam',()=>VAL.sistema_gestao,'conta/contato','para a RXSync ajudar a trazer a agenda dele']];
 function proximoAssunto(){
 const falta=feito=>{const v=feito();return v!==true&&!String(v||'').trim();};
 return ASSUNTOS.find(([,feito,rota])=>falta(feito)&&(ehDono()||rota.indexOf('conta/')!==0))||null;
