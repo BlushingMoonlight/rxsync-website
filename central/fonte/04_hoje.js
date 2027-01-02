@@ -71,9 +71,6 @@ TELAS.hoje = async c => {
   for (const x of p.cancelamentos_agendados || []) add('atencao', 'Cancelamento em ' + fmtData(x.em), nomeCli(x), 'clientes/' + encodeURIComponent(x.cliente_id));
   for (const x of p.onboarding_vencido || []) add('atencao', 'Onboarding vencido', nomeCli(x), 'clientes/' + encodeURIComponent(x.cliente_id) + '/cadastro');
   for (const x of p.franquia_80 || []) add('atencao', `${fmtNum(x.usadas)} de ${fmtNum(x.franquia)} mensagens`, nomeCli(x), 'clientes/' + encodeURIComponent(x.cliente_id) + '/recursos');
-  // rxsync-sistema DEC-604: a clínica que está parando de usar. A queda nas consultas pede atenção; só não entrar no painel é informação.
-  for (const x of p.clinicas_parando || []) add(x.consultas_cairam ? 'atencao' : 'info', x.consultas_cairam ? `Consultas marcadas: de ${fmtNum(x.consultas_antes)} para ${fmtNum(x.consultas)}` : semEntrar(x),
-    nomeCli(x) + (x.consultas_cairam ? ' · em 14 dias' + (x.sem_entrar ? ' · ' + semEntrar(x).toLowerCase() : '') : ''), 'clientes/' + encodeURIComponent(x.cliente_id));
   if (p.integracoes_com_erro) add('atencao', `${pl(p.integracoes_com_erro, 'integração', 'integrações')} de agenda com erro`, 'Ver em Saúde do sistema', 'sistema');
   if (p.avisos_eventos_desistidos_7d) add('atencao', `${pl(p.avisos_eventos_desistidos_7d, 'aviso de eventos não entregue', 'avisos de eventos não entregues')}`, 'Últimos 7 dias', 'sistema');
   // As indicações para conferir (sql/147, DEC-297): atenção; a linha leva à mais antiga (ou à lista, quando há mais de uma).
@@ -94,6 +91,9 @@ TELAS.hoje = async c => {
   } else if (crm) { if (esperam) add('atencao', pl(esperam, 'lead espera você', 'leads esperam você'), 'Responder, ligar ou marcar a próxima ação', 'leads'); }
   else if (p.leads_24h) add('atencao', pl(p.leads_24h, 'lead sem resposta há mais de 24 horas', 'leads sem resposta há mais de 24 horas'), 'Toque para responder', 'leads');
   if (!crm && (p.leads_sem_resposta || 0) > (p.leads_24h || 0)) add('info', pl(p.leads_sem_resposta - (p.leads_24h || 0), 'lead novo sem resposta', 'leads novos sem resposta'), 'Toque para ver', 'leads');
+  // rxsync-sistema DEC-604: a clínica que está parando de usar. A queda nas consultas pede atenção; só não entrar no painel é informação.
+  for (const x of p.clinicas_parando || []) add(x.consultas_cairam ? 'atencao' : 'info', x.consultas_cairam ? `Consultas marcadas: de ${fmtNum(x.consultas_antes)} para ${fmtNum(x.consultas)}` : semEntrar(x),
+    nomeCli(x) + (x.consultas_cairam ? ' · em 14 dias' + (x.sem_entrar ? ' · ' + semEntrar(x).toLowerCase() : '') : ''), 'clientes/' + encodeURIComponent(x.cliente_id));
   if (novo) est.contadores.clientes = cliPrecisam;
   est.contadores.leads = novo ? precisam : crm ? esperam : p.leads_sem_resposta || 0;
   est.contadores.hoje = pend.filter(x => x.prior !== 'info').length || 0;
