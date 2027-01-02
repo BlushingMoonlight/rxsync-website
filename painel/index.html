@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+n1a+vQJ7d3d6HUmKoYWhAffdBHoiUlkEw454R/Khm4=' 'self'; style-src 'sha256-wBn/NxoI/yjkjaJ2JlvztyL/SgfLiO0YTXz4+Fsjjno=' 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io https://brasilapi.com.br; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYWlrVVjkwgwsRQy3zmjTKmxKP+7MSYyEWFpDSyNpR4=' 'self'; style-src 'sha256-wBn/NxoI/yjkjaJ2JlvztyL/SgfLiO0YTXz4+Fsjjno=' 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io https://brasilapi.com.br; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -1059,8 +1059,11 @@ function proximoAssunto(){
 const falta=feito=>{const v=feito();return v!==true&&!String(v||'').trim();};
 return ASSUNTOS.find(([,feito,rota])=>falta(feito)&&(ehDono()||rota.indexOf('conta/')!==0))||null;
 }
+const LIMITE_DIA='Mandou mais de 150 mensagens em 24 horas. A assistente parou de responder nesta conversa até a contagem baixar.';
 const SEM_PEDIDO=['Mandou foto, PDF, áudio ou arquivo (um exame, talvez) para a equipe ver','Mandou foto, PDF ou arquivo (um exame, talvez) para a equipe ver',
-'A assistente não conseguiu responder. Responda por aqui.'];
+'A assistente não conseguiu responder. Responda por aqui.',
+'Não deu para confirmar quem mandou esta mensagem. Antes de mudar a agenda, ligue para a pessoa.',LIMITE_DIA,
+'Não deu para avisar o paciente de que a consulta foi cancelada. Fale com ele.','Não deu para avisar o paciente do novo horário da consulta. Fale com ele.'];
 const semPedido=motivo=>String(motivo||'').split(' Também: ').every(m=>SEM_PEDIDO.includes(m));
 function chamadoLinha(ch){
 let d=String(ch.telefone||'').replace(/\D/g,'');if(d.length>=12&&d.startsWith('55'))d=d.slice(2);
@@ -1068,7 +1071,7 @@ const min=Math.max(0,Math.round((Date.now()-new Date(ch.criado_em).getTime())/60
 const ha=min<1?'agora':min<60?'há '+pl(min,'minuto','minutos'):min<1440?'há '+pl(Math.round(min/60),'hora','horas'):'há '+pl(Math.round(min/1440),'dia','dias');
 const quem=ch.nome_paciente||pacTel(d)||'Paciente';
 let volta='';
-if('volta_em'in ch){
+if('volta_em'in ch&&!String(ch.motivo||'').includes(LIMITE_DIA)){
 const v=ch.volta_em?new Date(ch.volta_em).getTime():null,dia=ch.volta_em?chaveIso(ch.volta_em):'';
 volta=v==null?'a assistente continua respondendo':v<=Date.now()?'a assistente já voltou a responder'
 :'a assistente volta a responder '+(dia===chave(hojeLocal())?'':dia===chave(somaDias(hojeLocal(),1))?'amanhã ':'em '+dia.slice(8,10)+'/'+dia.slice(5,7)+' ')+'às '+hhmm(minDia(ch.volta_em));
@@ -1505,6 +1508,7 @@ rapida(valor?'Marcado: confirmou.':'Marca desfeita.',{desfazer:()=>agPresenca(a,
 consultaRefazer(a);agRender();hojeRender();
 }).catch(()=>rapida('Não consegui marcar.'));
 }
+const naoAvisado=r=>' O paciente não foi avisado: '+(((r&&r.aviso_paciente)||{}).motivo||'fale com ele pelo WhatsApp ou por telefone.');
 async function agCancelar(a){
 const bloq=ehBloqueio(a);
 const sel=bloq?null:el('select',{class:'entrada',id:'cancMotivo'},CANC_MOTIVOS.map(([v,t])=>el('option',{value:v,text:t})));
@@ -1527,7 +1531,7 @@ if(!(await confirmar({titulo:bloq?'Desbloquear o horário?':'Cancelar a consulta
 extra:bloq?null:[el('label',{class:'campo',for:'cancMotivo'},el('span',{class:'rot',text:'Motivo (opcional)'}),sel),caixaOutro,avisoBox]})))return;
 const motivo=sel&&sel.value?{motivo:sel.value,...(sel.value==='outro'?{motivo_outro:outro.value.trim().slice(0,100)}:{})}:{};
 if(podeAvisar()&&cx.checked)motivo.avisar_paciente=true;
-d24('agenda_cancelar',{id:a.id,...motivo}).then(r=>{rsvAviso(r,bloq?'Horário desbloqueado.':'Consulta cancelada.'+(r&&r.aviso_paciente&&r.aviso_paciente.agendado?' O paciente recebe o aviso em 1 minuto.':''));consultaFechar(a);agCarregar();}).catch(()=>rapida('Não consegui cancelar.'));
+d24('agenda_cancelar',{id:a.id,...motivo}).then(r=>{rsvAviso(r,bloq?'Horário desbloqueado.':'Consulta cancelada.','',r&&r.aviso_paciente&&r.aviso_paciente.agendado?' O paciente recebe o aviso em 1 minuto.':motivo.avisar_paciente?naoAvisado(r):'');consultaFechar(a);agCarregar();}).catch(()=>rapida('Não consegui cancelar.'));
 }
 function agVistoDesfazer(a){
 d24('agenda_visto_desfazer',{id:a.id}).then(r=>{
@@ -1549,7 +1553,7 @@ d24('agenda_excluir',{id:a.id}).then(r=>{rapida(r&&r.ok?'Excluído.':'Não encon
 }
 const duracaoPadrao=()=>{const v=parseInt(VAL.duracao_padrao_min,10);return v>0?v:30;};
 function consultaNova(pre){consultaForm(null,pre);}
-const rsvAviso=(r,padrao,frente)=>r&&r.aviso_reservio?rapida((frente||'')+r.aviso_reservio,{ms:9000}):rapida((frente||'')+padrao);
+const rsvAviso=(r,padrao,frente,depois)=>rapida((frente||'')+((r&&r.aviso_reservio)||padrao)+(depois||''),(r&&r.aviso_reservio)||depois?{ms:9000}:undefined);
 function consultaForm(a,pre){
 pre=pre||{};
 const bloq=a&&ehBloqueio(a);
@@ -2004,7 +2008,7 @@ const frente=erro.isConnected?'':a.nome_paciente+' · ';
 fechar();if(op.depois)op.depois();consultaFechar(a);agCarregar();
 ARR.n++;
 const av=res.aviso_paciente||{};
-rapida(frente+'Remarcada para '+fmt(novo)+'.'+(av.agendado?' O paciente recebe o aviso em 1 minuto.':'')+(res.aviso_reservio?' '+res.aviso_reservio:''),
+rapida(frente+'Remarcada para '+fmt(novo)+'.'+(av.agendado?' O paciente recebe o aviso em 1 minuto.':d.avisar_paciente?naoAvisado(res):'')+(res.aviso_reservio?' '+res.aviso_reservio:''),
 {ms:15000,desfazer:rsv||av.desfazer===false?null:()=>remDesfazer(a,av)});
 return;
 }

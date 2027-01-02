@@ -11,6 +11,7 @@
 // Uso (precisa do Playwright): node scripts/testes/painel_chegou_faltou.mjs
 import { abrirNavegador, servirSite } from './apoio/central_simulado.mjs';
 let PREVIA = { pode_avisar: true, texto: 'Oi, Ana! A clínica precisou cancelar a sua consulta.' };
+let AVISO = { agendado: true, id: 9, desfazer: true };
 let falhas = 0; const ok = (c, m) => { if (!c) { console.log('✗ ' + m); falhas++; } else console.log('✓ ' + m); return c; };
 const N8N = 'https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io/webhook/';
 const SESSAO = 'a'.repeat(64);
@@ -33,7 +34,7 @@ function responder(url, h, b) {
     recursos: Object.fromEntries(['documentos', 'fila', 'pesquisa', 'medicos', 'pacientes'].map(k => [k, k !== 'medicos'])) };
   if (caminho === 'autoedicao' && b.acao === 'agenda_listar') return { ok: true, data: CONSULTAS() };
   if (caminho === 'autoedicao' && b.acao === 'agenda_aviso_previa') return { ok: true, data: PREVIA };
-  if (caminho === 'autoedicao' && b.acao === 'agenda_cancelar' && b.dados.avisar_paciente) return { ok: true, data: { ok: true, aviso_paciente: { agendado: true, id: 9, desfazer: true } } };
+  if (caminho === 'autoedicao' && b.acao === 'agenda_cancelar' && b.dados.avisar_paciente) return { ok: true, data: { ok: true, aviso_paciente: AVISO } };
   if (caminho === 'autoedicao' && ['agenda_comparecimento', 'agenda_presenca', 'agenda_cancelar'].includes(b.acao)) return { ok: true, data: { ok: true } };
   if (caminho === 'autoedicao' && b.acao === 'indicadores') return { ok: true, data: { atual: { conversas: 10, agendadas_ia: 2, agendadas_manual: 1, canceladas: 1, com_lembrete: 0, presenca_confirmada: 0, chegaram: 3, faltaram: 1, taxa_faltas: 25 },
     respostas: { fora_horario: 1, voltaram: 1, avisados: 3 },
@@ -89,6 +90,12 @@ await cxAviso.check();
 await page.click('#confOk');
 await page.locator('#toast', { hasText: 'O paciente recebe o aviso em 1 minuto' }).waitFor();
 ok(chamadas.filter(c => c.acao === 'agenda_cancelar').pop().dados.avisar_paciente === true, 'com a caixa marcada: o pedido leva o aviso ao paciente');
+// DEC-617: a caixa marcada e o servidor sem pôr o aviso na fila: a tela não deixa a equipe achar que o paciente sabe.
+AVISO = { agendado: false, motivo: 'O paciente já foi avisado deste cancelamento.' };
+await cartao('Ana Futura').locator('.linha-abrir').click();
+await folha.getByRole('button', { name: 'Cancelar consulta' }).click();
+await cxAviso.check(); await page.click('#confOk');
+await page.locator('#toast', { hasText: 'Consulta cancelada. O paciente não foi avisado: O paciente já foi avisado deste cancelamento.' }).waitFor();
 // DEC-596: sem poder avisar, a janela diz por quê e traz o WhatsApp dele.
 PREVIA = { pode_avisar: false, motivo: 'O paciente pediu para não receber mensagens.' };
 await cartao('Ana Futura').locator('.linha-abrir').click();

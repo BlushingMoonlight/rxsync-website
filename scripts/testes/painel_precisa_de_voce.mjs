@@ -65,7 +65,9 @@ ok(await page.locator('#hojeAtencao .linha.chamado').count() === 1, 'S3: a linha
 // O título (Jean, 23/12/2026): sem pedido de pessoa (o arquivo, a IA sem resposta), "Esperando a equipe", numa linha a 390 px.
 await page.close();
 const ARQ = 'Mandou foto, PDF, áudio ou arquivo (um exame, talvez) para a equipe ver', SEM_IA = 'A assistente não conseguiu responder. Responda por aqui.';
-const TITULOS = [[ARQ, 'Esperando a equipe'], ['Mandou foto, PDF ou arquivo (um exame, talvez) para a equipe ver', 'Esperando a equipe'], [SEM_IA, 'Esperando a equipe'],
+const LIMITE = 'Mandou mais de 150 mensagens em 24 horas. A assistente parou de responder nesta conversa até a contagem baixar.';
+const TITULOS = [['Não deu para confirmar quem mandou esta mensagem. Antes de mudar a agenda, ligue para a pessoa.', 'Esperando a equipe'], [LIMITE, 'Esperando a equipe'],
+  ['Não deu para avisar o paciente de que a consulta foi cancelada. Fale com ele.', 'Esperando a equipe'], ['Não deu para avisar o paciente do novo horário da consulta. Fale com ele.', 'Esperando a equipe'], [ARQ, 'Esperando a equipe'], ['Mandou foto, PDF ou arquivo (um exame, talvez) para a equipe ver', 'Esperando a equipe'], [SEM_IA, 'Esperando a equipe'],
   [ARQ + ' Também: ' + SEM_IA, 'Esperando a equipe'], [SEM_IA + ' Também: Quer falar com a recepção', 'Pediu para falar com alguém'],
   ['Quer remarcar Também: ' + ARQ, 'Pediu para falar com alguém'], ['Mandou foto do exame e quer falar com a recepção', 'Pediu para falar com alguém'], ['', 'Pediu para falar com alguém']];
 // (o servidor manda o urgente primeiro)
@@ -77,6 +79,8 @@ const titulos = await page.locator('#hojeAtencao .linha.chamado .t1').evaluateAl
 ok(titulos[0].texto.includes('Urgência') && !titulos[0].texto.includes('Esperando'), 'o urgente continua só com o selo e o nome');
 TITULOS.forEach(([motivo, titulo], i) => ok((titulos[i + 1] || {}).texto === titulo + ': Maria Souza', (motivo || '(sem motivo)') + ' → ' + titulo));
 ok(titulos.filter(t => t.texto.startsWith('Esperando')).every(t => t.linhas === 1), '"Esperando a equipe: nome" cabe em uma linha a 390 px');
+const doLimite = await page.locator('#hojeAtencao .linha.chamado', { hasText: LIMITE }).innerText();
+ok(!/continua respondendo/.test(doLimite), 'no limite do dia, a linha não diz que a assistente continua respondendo: ' + doLimite.replace(/\n/g, ' | '));
 // 3. A faixa do teste (DEC-166): no teste novo (recursos.teste_gestao), diz que tudo do Gestão está liberado; no teste antigo, não.
 await page.close(); estado.situacao = 'em_teste'; estado.teste_gestao = true;
 page = await abrir();

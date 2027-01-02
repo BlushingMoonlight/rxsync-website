@@ -97,7 +97,7 @@ function remJanela(a, novo, op) {
         fechar(); if (op.depois) op.depois(); consultaFechar(a); agCarregar();
         ARR.n++;
         const av = res.aviso_paciente || {};
-        rapida(frente + 'Remarcada para ' + fmt(novo) + '.' + (av.agendado ? ' O paciente recebe o aviso em 1 minuto.' : '') + (res.aviso_reservio ? ' ' + res.aviso_reservio : ''),
+        rapida(frente + 'Remarcada para ' + fmt(novo) + '.' + (av.agendado ? ' O paciente recebe o aviso em 1 minuto.' : d.avisar_paciente ? naoAvisado(res) : '') + (res.aviso_reservio ? ' ' + res.aviso_reservio : ''),
           { ms: 15000, desfazer: rsv || av.desfazer === false ? null : () => remDesfazer(a, av) });
         return;
       }
