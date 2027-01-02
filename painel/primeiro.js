@@ -202,7 +202,7 @@
   }
   function topoZap() {
     const n = numeroTxt();
-    return [Q.passosF('primPassos', NOMES, 4), voltar('As consultas já marcadas', agenda), cab('Conectar o WhatsApp'),
+    return [Q.passosF('primPassos', NOMES, 4), voltar('A agenda da clínica', agenda), cab('Conectar o WhatsApp'),
       el('p', { class: 'subtitulo', text: (n ? 'O número ' + n + '. ' : '') + 'Os pacientes continuam escrevendo para o mesmo número; a assistente passa a responder.' })];
   }
   function telaZap(qual) {
@@ -258,7 +258,7 @@
     estado('alerta', 'Falta conectar o WhatsApp');
     const n = numeroTxt();
     Z.tela = 'erro';
-    mostrar(Q.passosF('primPassos', NOMES, 4), voltar('As consultas já marcadas', agenda), cab('Conectar o WhatsApp'),
+    mostrar(Q.passosF('primPassos', NOMES, 4), voltar('A agenda da clínica', agenda), cab('Conectar o WhatsApp'),
       el('div', { class: 'aviso perigo', role: 'alert', id: 'primErro' }, icone('alerta'), el('div', { class: 'tx' }, el('strong', { text: 'Não conectou.' }), ' ' + motivo)),
       el('div', { class: 'cartao pad bloco' }, el('p', { class: 'mudo', text: 'O que costuma resolver:' }),
         el('ul', { class: 'passos-lista' }, el('li', { text: n ? 'Use o WhatsApp do número ' + n + ', não outro.' : 'Use o WhatsApp do número da clínica, não outro.' }),
@@ -282,7 +282,7 @@
       mostrar(Q.passosF('primPassos', NOMES, 5), cab('A assistente está no ar'),
         el('div', { class: 'aviso ok', role: 'status', id: 'primNoAr' }, icone('ok'), el('div', { class: 'tx' }, el('strong', { text: 'WhatsApp conectado.' }), ate)),
         el('p', { class: 'bloco', text: 'Para testar, use outro celular, que não seja o que recebe os avisos, e mande "oi" para o WhatsApp da clínica. Se alguém responder por lá, a assistente fica 12 horas quieta naquela conversa. Daqui para frente, ela pede no painel o que faltar, um assunto por vez.' }),
-        marcando() ? null : aviso('atencao', 'Ela ainda não marca consultas: passa os pedidos para a equipe. Com a agenda pronta, toque em "Ligar a marcação", em Hoje.'),
+        marcando() ? null : deFora() ? aviso('', 'Ela passa cada pedido de consulta para a recepção, que marca no sistema de vocês. Os pedidos aparecem em Hoje, em "Precisa de você".') : aviso('atencao', 'Ela ainda não marca consultas: passa os pedidos para a equipe. Com a agenda pronta, toque em "Ligar a marcação", em Hoje.'),
         btn('Ir para o painel', () => { location.hash = 'hoje'; location.reload(); }, 'pri plena', null, { id: 'primPainel' }));
     };
     c24('abrir').then(a => pronto(a && a.ok ? a.conta : null)).catch(() => pronto(null));
@@ -395,7 +395,7 @@
       Z.numero = d;   // o pedido; o WhatsApp da clínica (DADOS.ro) só muda quando o servidor aceita, no conectar
       conectar();
     }
-    mostrar(Q.passosF('primPassos', NOMES, 4), voltar('As consultas já marcadas', agenda), cab('Conectar o WhatsApp'),
+    mostrar(Q.passosF('primPassos', NOMES, 4), voltar('A agenda da clínica', agenda), cab('Conectar o WhatsApp'),
       el('p', { class: 'subtitulo', text: 'Os pacientes continuam escrevendo para o mesmo número; a assistente passa a responder nele.' }),
       el('form', { class: 'form', novalidate: true, onsubmit: e => { e.preventDefault(); pedir(); } },
         el('div', { class: 'campo', role: tem ? 'radiogroup' : null, 'aria-labelledby': 'primNumRot' },
@@ -418,6 +418,8 @@
   // quem diz que a agenda está vazia, ou que já lançou, segue para o número. Quem quer conectar antes de lançar conecta com
   // o agendamento pela assistente desligado (DEC-579). A agenda de outro sistema entra por arquivo; a de papel,
   // uma por uma na Agenda ou, se forem muitas, por fotos para a equipe da RXSync lançar.
+  // rxsync-sistema DEC-619: antes, onde as consultas vão ser marcadas. Quem continua no sistema que já usa (ou no papel) não
+  // lança nada: o agendamento pela assistente fica desligado, ela responde e passa cada pedido à recepção, que marca lá.
   const FOTOS = 'mailto:contato@rxsync.com.br?subject=' + encodeURIComponent('Fotos da agenda para lançar');
   let AGENDA_OK = false, MARCADAS;
   const futuras = rows => (Array.isArray(rows) ? rows : []).filter(a => a && a.servico !== 'BLOQUEIO'
@@ -448,55 +450,72 @@
       msg, acao, el('div', { class: 'pe-f' }, seguir));
   }
   const marcando = () => String((DADOS.val || {}).func_agendamento || '').trim().toUpperCase() === 'SIM';
+  const deFora = () => !marcando() && String((DADOS.val || {}).func_agenda_fora || '').trim().toUpperCase() === 'SIM';
   const linha = (id, ic, t1, t2, at) => el('a', Object.assign({ class: 'linha', id }, at), el('span', { class: 'ic' }, icone(ic)),
     el('span', { class: 'tx' }, el('span', { class: 't1', text: t1 }), el('span', { class: 't2', text: t2 })), el('span', { class: 'seta' }, icone('seta')));
   function agenda() {
     passei('agenda');
     pararZap();
     estado('alerta', teste() ? 'Teste grátis' : 'Falta configurar');
-    const topo = () => [Q.passosF('primPassos', NOMES, 3), EXTRA.voltar ? voltar('Sobre a clínica', clinica) : null, cab('As consultas já marcadas')];
+    const topo = () => [Q.passosF('primPassos', NOMES, 3), EXTRA.voltar ? voltar('Sobre a clínica', clinica) : null, cab('A agenda da clínica')];
     if (MARCADAS === undefined) {
       mostrar(topo(), el('p', { class: 'mudo', text: 'Carregando…' }));
       P.d24('agenda_listar').then(r => { MARCADAS = futuras(r); }).catch(() => { MARCADAS = 0; }).then(agenda);
       return;
     }
     const n = MARCADAS;
-    const op = (valor, texto, dica) => el('label', { class: 'marcar' }, el('input', { type: 'radio', name: 'primAgenda', value: valor }),
+    const op = (valor, texto, dica, nome) => el('label', { class: 'marcar' }, el('input', { type: 'radio', name: nome || 'primAgenda', value: valor, onchange: nome ? mudou : null }),
       el('span', null, el('strong', { text: texto }), dica ? el('br') : null, dica ? el('span', { class: 'mudo peq', text: dica }) : null));
     const msg = el('div', { id: 'primAgendaMsg' });
+    const onde = () => (document.querySelector('input[name="primOnde"]:checked') || {}).value;
+    function mudou() { trocar(msg, null); $('primAgenda').hidden = onde() !== 'aqui'; $('primForaNota').hidden = onde() !== 'fora'; }
     const seguir = () => {
+      if (!onde()) { trocar(msg, aviso('perigo', 'Escolha onde as consultas vão ser marcadas.')); return; }
+      if (onde() === 'fora') { gravar(false, true); return; }
       const x = document.querySelector('input[name="primAgenda"]:checked');
-      if (!x) { trocar(msg, aviso('perigo', 'Escolha uma das respostas.')); return; }
+      if (!x) { trocar(msg, aviso('perigo', 'Diga se a clínica já tem consultas marcadas.')); return; }
       if (x.value === 'lancar') { lancar(); return; }
       // rxsync-sistema DEC-579: "conectar agora" desliga o agendamento pela assistente antes do código (ela responde e passa o
       // pedido de consulta para a equipe); "já lancei" e "está vazia" deixam ligado. Só grava o que muda, e só segue gravado.
-      const marca = x.value !== 'agora';
-      if (marcando() === marca) { AGENDA_OK = true; escolher(); return; }
+      gravar(x.value !== 'agora', false);
+    };
+    const gravar = (marca, fora) => {
+      const muda = {}, simFora = String((DADOS.val || {}).func_agenda_fora || '').trim().toUpperCase() === 'SIM';
+      if (marcando() !== marca) muda.func_agendamento = marca ? 'SIM' : '';
+      if (simFora !== fora) muda.func_agenda_fora = fora ? 'SIM' : '';
+      if (!Object.keys(muda).length) { AGENDA_OK = true; escolher(); return; }
       const b = $('primAgendaContinuar'), falhou = t => { b.disabled = false; b.textContent = 'Continuar'; trocar(msg, aviso('perigo', t)); };
       b.disabled = true; b.textContent = 'Salvando…';
-      c24('salvar', { func_agendamento: marca ? 'SIM' : '' }).then(r => {
+      c24('salvar', muda).then(r => {
         if (sair(r)) return;
         if (!r || !r.ok) { falhou((r && r.mensagem) || 'Não deu para salvar agora. Toque em Continuar de novo.'); return; }
-        DADOS.val = Object.assign({}, DADOS.val, { func_agendamento: marca ? 'SIM' : '' });
+        DADOS.val = Object.assign({}, DADOS.val, muda);
         AGENDA_OK = true; escolher();
       }).catch(() => falhou('Sem conexão. Confira a internet e toque em Continuar de novo.'));
     };
     mostrar(topo(),
-      el('p', { class: 'subtitulo', text: 'A assistente oferece aos pacientes só os horários livres no painel. Consulta que está só no papel, num caderno ou em outro sistema fica de fora, e ela pode oferecer esse horário.' }),
       n ? aviso('', n === 1 ? 'Já há 1 consulta marcada no painel.' : 'Já há ' + n + ' consultas marcadas no painel.') : null,
       el('form', { class: 'form', novalidate: true, onsubmit: e => { e.preventDefault(); seguir(); } },
-        el('fieldset', { class: 'campo', id: 'primAgenda' }, el('legend', { class: 'rot', text: 'A clínica já tem consultas marcadas de hoje em diante?' }),
+        el('fieldset', { class: 'campo', id: 'primOnde' }, el('legend', { class: 'rot', text: 'Onde as consultas vão ser marcadas?' }),
+          op('aqui', 'Na agenda da RXSync', 'A assistente vê os horários livres, marca sozinha e manda os lembretes.', 'primOnde'),
+          op('fora', 'No sistema que já usamos', 'Vale também para agenda de papel. A assistente responde as dúvidas e passa cada pedido de consulta para a recepção, que marca. Nesse jeito, ela não marca sozinha nem manda lembrete.', 'primOnde')),
+        el('div', { class: 'campo', id: 'primForaNota', hidden: true }, el('p', { class: 'dica', text: 'O sistema de vocês tem um link para o paciente marcar? A assistente pode mandar esse link. Depois de conectar, cole em Agenda › Ajustes da agenda › Link de agendamento do seu sistema.' })),
+        el('fieldset', { class: 'campo', id: 'primAgenda', hidden: true }, el('legend', { class: 'rot', text: 'A clínica já tem consultas marcadas de hoje em diante?' }),
+          el('p', { class: 'dica', text: 'A assistente oferece os horários livres no painel. Consulta que ainda não está nele fica de fora, e ela pode oferecer esse horário.' }),
           op('lancar', n ? 'Ainda falta lançar consultas' : 'Sim, preciso lançar as consultas', 'Por arquivo, uma por uma ou por fotos, antes de conectar o WhatsApp.'),
           op('agora', 'Sim, mas quero conectar agora', 'A assistente responde as dúvidas e passa os pedidos de consulta para a equipe. Ela só marca quando você ligar, com a agenda pronta. Os 7 dias grátis já começam a contar.'),
           n ? op('lancadas', 'Já lancei todas as consultas marcadas', null) : null,
           op('vazia', 'Não, a agenda está vazia', 'Nenhuma consulta marcada de hoje em diante, em lugar nenhum.')),
         msg, btn('Continuar', seguir, 'pri plena', null, { id: 'primAgendaContinuar' })),
       pe0());
+    // Na volta, o que já foi escolhido vem marcado; na primeira vez, nada vem (a clínica escolhe).
+    const ja = deFora() ? 'fora' : n || AGENDA_OK ? 'aqui' : '';
+    if (ja) { document.querySelector('input[name="primOnde"][value="' + ja + '"]').checked = true; mudou(); }
   }
   // Quem tem consultas para lançar: o painel de sempre, na Agenda, sem conectar (a marca vai no endereço, /painel/?lancar; o
   // "Conectar o WhatsApp" do painel apaga a marca e volta à pergunta acima).
   function lancar() {
-    mostrar(Q.passosF('primPassos', NOMES, 3), voltar('As consultas já marcadas', agenda), cab('Lance as consultas já marcadas'),
+    mostrar(Q.passosF('primPassos', NOMES, 3), voltar('A agenda da clínica', agenda), cab('Lance as consultas já marcadas'),
       el('p', { class: 'subtitulo', text: 'Escolha pelo lugar em que a agenda está hoje. Quando terminar, toque em "Conectar o WhatsApp", no alto do painel.' }),
       el('div', { class: 'lista bloco' },
         linha('primImportar', 'importar', 'Importar de outro sistema', 'O arquivo .ics do Google Agenda, do Outlook ou do Mac, ou uma planilha CSV', { href: location.pathname + '?lancar#agenda/horarios/integracao/importar' }),

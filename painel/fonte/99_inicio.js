@@ -15,6 +15,7 @@ function abrirPainel(termos) {
     document.body.classList.toggle('papel-equipe', PAPEL === 'equipe');
     Object.assign(RO, resp.somenteLeitura || {});
     CAMPOS.forEach(c => { let v = (resp.editaveis || {})[c.key]; if (v == null) v = ''; if (c.key === 'fuso_horario' && !v) v = 'America/Sao_Paulo'; VAL[c.key] = String(v); });
+    VAL.func_agenda_fora = String((resp.editaveis || {}).func_agenda_fora || '');   // não é campo de tela: a resposta do primeiro acesso (rxsync-sistema DEC-619)
     REC = resp.recursos || {};
     if (resp.limite_catalogo) LIMITE_CATALOGO = resp.limite_catalogo;
     CONTA = resp.conta || {};

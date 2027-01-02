@@ -35,10 +35,12 @@ function hojeRender() {
   // estado da conta (teste grátis, teste encerrado, suspensa, pausada) e o cancelamento agendado; o do WhatsApp é o bloco acima
   // rxsync-sistema DEC-579: quem conectou antes de lançar a agenda, com o agendamento pela assistente desligado. Só no teste
   // grátis: depois dele, a chave desligada é escolha da clínica. No lugar do cartão do teste (uma ação principal por vez).
-  if (CONTA.situacao === 'em_teste' && !ligado('func_agendamento') && !pausada() && !desconectada()) blocos.push(el('div', { class: 'cartao pad bloco', id: 'hojeSemMarcar' },
+  // DEC-619: quem disse que marca no sistema que já usa não vê este cartão nem os passos da agenda da RXSync.
+  if (CONTA.situacao === 'em_teste' && !ligado('func_agendamento') && !agendaFora() && !pausada() && !desconectada()) blocos.push(el('div', { class: 'cartao pad bloco', id: 'hojeSemMarcar' },
     el('p', { class: 'tit-bloco' }, el('span', { class: 'ponto alerta' }), 'A assistente ainda não marca consultas'),
     el('p', { class: 'mudo', text: 'Ela responde as dúvidas e passa os pedidos de consulta para a equipe. Lance as consultas já marcadas e ligue a marcação. ' + e.t1 + '.' }),
     el('div', { class: 'linha-botoes com-vao' }, btn('Ligar a marcação', marcacaoLigar, 'pri', null, { id: 'btnLigarMarcacao' }), btn('Abrir a agenda', () => ir('agenda'), 'sec')),
+    el('p', {}, el('button', { class: 'link', type: 'button', id: 'btnAgendaFora', text: 'Vamos marcar no nosso sistema', onclick: agendaForaMarcar })),
     e.acao && e.acao[1] === 'conta/assinatura' && ehDono() ? el('button', { class: 'link', type: 'button', 'data-ir': 'conta/assinatura', text: e.acao[0] }) : null));
   else if (e.cartao && !e.zap) blocos.push(el('div', { class: 'cartao pad bloco', id: pausada() ? 'hojePausa' : 'hojeEstado' }, el('p', { class: 'tit-bloco' }, el('span', { class: 'ponto ' + e.ponto }), e.t1), el('p', { class: 'mudo', text: e.t2 }),
     e.acao && (ehDono() || e.acao[1] !== 'conta/assinatura') ? el('div', { class: 'pilha' }, btn(e.acao[0], () => ir(e.acao[1]), 'pri'),
@@ -51,8 +53,8 @@ function hojeRender() {
   const appBox = el('div', { class: 'lista', id: 'appCartao' });
   const passos = [
     ['Mande "oi" de outro celular, que não receba os avisos, para o WhatsApp da clínica e veja a assistente responder', !!(HOJE.ind && HOJE.ind.atual && HOJE.ind.atual.conversas > 0), null],
-    GRADE.erro ? null : ['Horários de atendimento conferidos', (GRADE.dados || []).length > 0 || MED.modo, 'agenda/horarios/grade'],
-    ['Lembretes de consulta ligados', lembretesLigados(), 'assistente/automaticas']].filter(Boolean);
+    GRADE.erro || agendaFora() ? null : ['Horários de atendimento conferidos', (GRADE.dados || []).length > 0 || MED.modo, 'agenda/horarios/grade'],
+    agendaFora() ? null : ['Lembretes de consulta ligados', lembretesLigados(), 'assistente/automaticas']].filter(Boolean);
   // O resto em contexto (rxsync-sistema DEC-301, o CP-5): no teste, um assunto por vez, o primeiro que falta, com o porquê.
   const inicio = CONTA.situacao === 'em_teste' || CONTA.situacao === 'teste_aguardando' || CONTA.no_ar === false;
   const prox = inicio ? proximoAssunto() : null;
@@ -89,7 +91,7 @@ function hojeRender() {
       faltou ? hojeNaoCarregou(precisa.length ? 'Uma parte não carregou' : 'Não deu para carregar', 'Pode haver paciente esperando.')
         : precisa.length ? null : el('div', { class: 'cartao' }, HOJE.chamados === null || !AG.carregou ? esqueleto() : vazio(null, 'Nada pendente agora.'))),
     el('div', { class: 'bloco' }, el('h2', { class: 'tit-bloco' }, 'Consultas de hoje', el('span', { class: 'extra num', id: 'hojeTotal', text: lista.filter(a => a.servico !== 'BLOQUEIO').length ? pl(lista.filter(a => a.servico !== 'BLOQUEIO').length, 'consulta', 'consultas') : '' })),
-      el('div', { id: 'hojeLinha' }, AG.carregou ? (lista.length ? el('div', { class: 'lista' }, lista.map(a => consultaLinha(a, { hora: true }))) : el('div', { class: 'cartao' }, vazio('Nenhuma consulta hoje', 'Quando a assistente ou a equipe marcar, a consulta aparece aqui.', btn('Nova consulta', () => { ir('agenda'); setTimeout(() => consultaNova(), 50); }, 'sec', 'soma')))) : AG.erro ? hojeNaoCarregou('Não deu para carregar', 'As consultas de hoje não carregaram agora.') : el('div', { class: 'cartao' }, esqueleto())),
+      el('div', { id: 'hojeLinha' }, AG.carregou ? (lista.length ? el('div', { class: 'lista' }, lista.map(a => consultaLinha(a, { hora: true }))) : agendaFora() ? el('div', { class: 'cartao' }, vazio('As consultas ficam no sistema de vocês', 'Os pedidos que chegam pelo WhatsApp aparecem aqui em Hoje, em "Precisa de você".')) : el('div', { class: 'cartao' }, vazio('Nenhuma consulta hoje', 'Quando a assistente ou a equipe marcar, a consulta aparece aqui.', btn('Nova consulta', () => { ir('agenda'); setTimeout(() => consultaNova(), 50); }, 'sec', 'soma')))) : AG.erro ? hojeNaoCarregou('Não deu para carregar', 'As consultas de hoje não carregaram agora.') : el('div', { class: 'cartao' }, esqueleto())),
       // rxsync-sistema DEC-597: quem ainda não confirmou amanhã, a um toque
       !nAmanha ? null : semConf ? el('div', { class: 'lista pilha' }, el('button', { class: 'linha', type: 'button', id: 'hojeAmanha', onclick: () => { AG.filtro = 'semconfirmar'; AG.visao = 'lista'; ir('agenda'); } },
         el('span', { class: 'tx' }, el('span', { class: 't1', text: 'Amanhã: ' + pl(nAmanha, 'consulta', 'consultas') }), el('span', { class: 't2', text: semConf + ' sem confirmar' })), el('span', { class: 'seta' }, icone('seta'))))
@@ -106,6 +108,12 @@ function hojeRender() {
   trocar(box, blocos, el('div', { class: 'ini-colunas' }, el('div', {}, colPrincipal), el('div', {}, colLado)));
   if (window.rxApp) window.rxApp.hoje(appBox);   // instalar e notificações (painel/app.js, DEC-178)
   faixasAtualizar();   // rxsync-sistema DEC-317: com a pausa no cartão de Hoje, a faixa da pausa some
+}
+// rxsync-sistema DEC-619: a clínica marca no sistema (ou no papel) que já usa: a marcação desligada e a resposta do primeiro acesso.
+const agendaFora = () => !ligado('func_agendamento') && ligado('func_agenda_fora');
+async function agendaForaMarcar() {
+  if (await salvarCampo('func_agenda_fora', 'SIM')) { rapida('Pronto: a assistente passa os pedidos de consulta para a equipe.'); hojeRender(); }
+  else rapida('Não deu para salvar agora. Tente de novo.');
 }
 async function marcacaoLigar() {
   if (!(await confirmar({ titulo: 'Ligar a marcação de consultas?', texto: 'A assistente passa a oferecer aos pacientes todos os horários livres na agenda do painel. Confira antes se as consultas já marcadas estão lá.', botao: 'Ligar a marcação' }))) return;
@@ -126,7 +134,7 @@ const ASSUNTOS = [
   ['Sistema que vocês usam', () => VAL.sistema_gestao, 'conta/contato', 'para a RXSync ajudar a trazer a agenda dele']];
 function proximoAssunto() {
   const falta = feito => { const v = feito(); return v !== true && !String(v || '').trim(); };
-  return ASSUNTOS.find(([, feito, rota]) => falta(feito) && (ehDono() || rota.indexOf('conta/') !== 0)) || null;
+  return ASSUNTOS.find(([nome, feito, rota]) => falta(feito) && !(agendaFora() && nome === 'Sistema que vocês usam') && (ehDono() || rota.indexOf('conta/') !== 0)) || null;
 }
 // Os motivos que o servidor grava sozinho, inteiros, sem o paciente ter pedido ninguém (rxsync-sistema sql/128 e sql/245: o
 // arquivo que a assistente não lê; sql/283, DEC-493: ela não conseguiu responder). O "Também:" junta os motivos: se algum não
@@ -160,7 +168,7 @@ function chamadoLinha(ch) {
     }).catch(() => { b.disabled = false; rapida('Não consegui marcar agora. Tente de novo.'); });
   }, 'sec', 'ok');
   return el('div', { class: 'linha chamado' + (ch.urgente ? ' urgente' : '') }, el('span', { class: 'ic' }, icone(ch.urgente ? 'alerta' : 'chat')),
-    el('div', { class: 'tx' }, el('span', { class: 't1' }, ch.urgente ? etq('Urgência', 'perigo', 'alerta') : null, (ch.urgente ? ' ' : semPedido(ch.motivo) ? 'Esperando a equipe: ' : 'Pediu para falar com alguém: ') + quem),
+    el('div', { class: 'tx' }, el('span', { class: 't1' }, ch.urgente ? etq('Urgência', 'perigo', 'alerta') : null, (ch.urgente ? ' ' : ch.consulta ? 'Pedido de consulta: ' : semPedido(ch.motivo) ? 'Esperando a equipe: ' : 'Pediu para falar com alguém: ') + quem),
       el('span', { class: 't2', text: [ch.motivo, ha, ch.aviso_enviado === false ? 'o aviso no WhatsApp de avisos não chegou' : '', volta].filter(Boolean).join(' · ') }),
       el('div', { class: 'linha-botoes' }, d ? el('a', { class: 'btn sec', href: zap(d), target: '_blank', rel: 'noopener' }, icone('zap', 'p'), 'Abrir no WhatsApp') : null, resolver)));
 }

@@ -72,13 +72,15 @@ const TITULOS = [['Não deu para confirmar quem mandou esta mensagem. Antes de m
   ['Quer remarcar Também: ' + ARQ, 'Pediu para falar com alguém'], ['Mandou foto do exame e quer falar com a recepção', 'Pediu para falar com alguém'], ['', 'Pediu para falar com alguém']];
 // (o servidor manda o urgente primeiro)
 CHAMADOS.splice(0, CHAMADOS.length, { id: 60, urgente: true, nome_paciente: 'Rosa Lima', telefone: '5541999990001', motivo: SEM_IA, aviso_enviado: true, criado_em: agora(5), volta_em: null },
-  ...TITULOS.map(([motivo], i) => ({ id: 40 + i, urgente: false, nome_paciente: 'Maria Souza', telefone: '5541999990003', motivo, aviso_enviado: true, criado_em: agora(9), volta_em: null })));
+  ...TITULOS.map(([motivo], i) => ({ id: 40 + i, urgente: false, nome_paciente: 'Maria Souza', telefone: '5541999990003', motivo, aviso_enviado: true, criado_em: agora(9), volta_em: null })),
+  { id: 70, urgente: false, consulta: true, nome_paciente: 'Maria Souza', telefone: '5541999990003', motivo: 'Quer limpeza na terça', aviso_enviado: true, criado_em: agora(9), volta_em: null });
 page = await abrir();
 await page.locator('#hojeAtencao .linha.chamado').first().waitFor();
 const titulos = await page.locator('#hojeAtencao .linha.chamado .t1').evaluateAll(ts => ts.map(t => ({ texto: t.textContent, linhas: Math.round(t.getBoundingClientRect().height / parseFloat(getComputedStyle(t).lineHeight)) })));
 ok(titulos[0].texto.includes('Urgência') && !titulos[0].texto.includes('Esperando'), 'o urgente continua só com o selo e o nome');
 TITULOS.forEach(([motivo, titulo], i) => ok((titulos[i + 1] || {}).texto === titulo + ': Maria Souza', (motivo || '(sem motivo)') + ' → ' + titulo));
 ok(titulos.filter(t => t.texto.startsWith('Esperando')).every(t => t.linhas === 1), '"Esperando a equipe: nome" cabe em uma linha a 390 px');
+ok((titulos.at(-1) || {}).texto === 'Pedido de consulta: Maria Souza' && titulos.at(-1).linhas === 1, 'o pedido de consulta (rxsync-sistema DEC-619) → Pedido de consulta');
 const doLimite = await page.locator('#hojeAtencao .linha.chamado', { hasText: LIMITE }).innerText();
 ok(!/continua respondendo/.test(doLimite), 'no limite do dia, a linha não diz que a assistente continua respondendo: ' + doLimite.replace(/\n/g, ' | '));
 // 3. A faixa do teste (DEC-166): no teste novo (recursos.teste_gestao), diz que tudo do Gestão está liberado; no teste antigo, não.

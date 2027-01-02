@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYWlrVVjkwgwsRQy3zmjTKmxKP+7MSYyEWFpDSyNpR4=' 'self'; style-src 'sha256-wBn/NxoI/yjkjaJ2JlvztyL/SgfLiO0YTXz4+Fsjjno=' 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io https://brasilapi.com.br; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OUlPBvGXmTfoqx9+R7XZhCGAHVoNd/h/B5ip2b5fZrA=' 'self'; style-src 'sha256-wBn/NxoI/yjkjaJ2JlvztyL/SgfLiO0YTXz4+Fsjjno=' 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io https://brasilapi.com.br; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -765,7 +765,7 @@ const CAMPOS=[
 {"key":"briefing_horario","grupo":"gestao","tipo":"select","gestao":true,"depende":"assistente_dono_ativa","label":"Resumo da agenda no WhatsApp","hint":"Chega nos números autorizados.","opcoes":[["","Não enviar"],["6","Às 6h, com a agenda do dia"],["7","Às 7h, com a agenda do dia"],["8","Às 8h, com a agenda do dia"],["9","Às 9h, com a agenda do dia"],["10","Às 10h, com a agenda do dia"],["12","Às 12h, com a agenda do dia"],["18","Às 18h, com a agenda de amanhã"],["19","Às 19h, com a agenda de amanhã"],["20","Às 20h, com a agenda de amanhã"],["21","Às 21h, com a agenda de amanhã"]]},
 {"key":"briefing_dias","grupo":"gestao","tipo":"select","gestao":true,"depende":"assistente_dono_ativa","label":"Dias do resumo","hint":"","opcoes":[["","Segunda a sexta"],["todos","Todos os dias"],["com_consulta","Só quando houver consulta"]]},
 {"key":"func_documentos","grupo":"funcoes","tipo":"switch","gestao":true,"label":"Leitura de fotos e PDFs","hint":"A assistente entende documentos que o paciente envia, como pedido de exame e receita."},
-{"key":"func_agendamento","grupo":"funcoes","tipo":"switch","label":"Agendamento pela assistente","hint":"A assistente vê os horários livres e marca a consulta pelo WhatsApp. Desligado, ela passa o pedido para a equipe."},
+{"key":"func_agendamento","grupo":"funcoes","tipo":"switch","label":"Agendamento pela assistente","hint":"A assistente vê os horários livres e marca a consulta pelo WhatsApp. Desligado, ela passa cada pedido de consulta para a equipe, que marca, e continua tirando as dúvidas do paciente."},
 {"key":"func_medicos","grupo":"medicos","tipo":"switch","gestao":true,"label":"Agenda por médico","hint":"Cada médico tem os próprios horários e tipos de consulta, cadastrados aqui embaixo, e a assistente pergunta com qual médico o paciente quer consultar. Desligado, ela usa os horários da clínica, mesmo com médicos cadastrados."},
 {"key":"func_briefing","grupo":"funcoes","tipo":"switch","label":"Resumo do paciente","hint":"A cada agendamento, você recebe um resumo de 2 a 4 frases sobre o motivo da consulta."},
 {"key":"func_lembretes","grupo":"automaticas","tipo":"switch","label":"Lembretes de consulta","hint":"Mensagem automática antes da consulta, pedindo a confirmação de presença, para reduzir faltas."},
@@ -979,10 +979,11 @@ const semConf=agSemConf().length;
 const e=estadoAssistente();
 const blocos=[];
 blocos.push(zapBloco());
-if(CONTA.situacao==='em_teste'&&!ligado('func_agendamento')&&!pausada()&&!desconectada())blocos.push(el('div',{class:'cartao pad bloco',id:'hojeSemMarcar'},
+if(CONTA.situacao==='em_teste'&&!ligado('func_agendamento')&&!agendaFora()&&!pausada()&&!desconectada())blocos.push(el('div',{class:'cartao pad bloco',id:'hojeSemMarcar'},
 el('p',{class:'tit-bloco'},el('span',{class:'ponto alerta'}),'A assistente ainda não marca consultas'),
 el('p',{class:'mudo',text:'Ela responde as dúvidas e passa os pedidos de consulta para a equipe. Lance as consultas já marcadas e ligue a marcação. '+e.t1+'.'}),
 el('div',{class:'linha-botoes com-vao'},btn('Ligar a marcação',marcacaoLigar,'pri',null,{id:'btnLigarMarcacao'}),btn('Abrir a agenda',()=>ir('agenda'),'sec')),
+el('p',{},el('button',{class:'link',type:'button',id:'btnAgendaFora',text:'Vamos marcar no nosso sistema',onclick:agendaForaMarcar})),
 e.acao&&e.acao[1]==='conta/assinatura'&&ehDono()?el('button',{class:'link',type:'button','data-ir':'conta/assinatura',text:e.acao[0]}):null));
 else if(e.cartao&&!e.zap)blocos.push(el('div',{class:'cartao pad bloco',id:pausada()?'hojePausa':'hojeEstado'},el('p',{class:'tit-bloco'},el('span',{class:'ponto '+e.ponto}),e.t1),el('p',{class:'mudo',text:e.t2}),
 e.acao&&(ehDono()||e.acao[1]!=='conta/assinatura')?el('div',{class:'pilha'},btn(e.acao[0],()=>ir(e.acao[1]),'pri'),
@@ -991,8 +992,8 @@ if(CONTA.cancelar_em)blocos.push(aviso('atencao','Cancelamento agendado para '+C
 const appBox=el('div',{class:'lista',id:'appCartao'});
 const passos=[
 ['Mande "oi" de outro celular, que não receba os avisos, para o WhatsApp da clínica e veja a assistente responder',!!(HOJE.ind&&HOJE.ind.atual&&HOJE.ind.atual.conversas>0),null],
-GRADE.erro?null:['Horários de atendimento conferidos',(GRADE.dados||[]).length>0||MED.modo,'agenda/horarios/grade'],
-['Lembretes de consulta ligados',lembretesLigados(),'assistente/automaticas']].filter(Boolean);
+GRADE.erro||agendaFora()?null:['Horários de atendimento conferidos',(GRADE.dados||[]).length>0||MED.modo,'agenda/horarios/grade'],
+agendaFora()?null:['Lembretes de consulta ligados',lembretesLigados(),'assistente/automaticas']].filter(Boolean);
 const inicio=CONTA.situacao==='em_teste'||CONTA.situacao==='teste_aguardando'||CONTA.no_ar===false;
 const prox=inicio?proximoAssunto():null;
 const comPassos=(passos.some(p=>!p[1])&&(inicio||(HOJE.ind&&HOJE.ind.atual&&!HOJE.ind.atual.conversas)))||!!prox;
@@ -1024,7 +1025,7 @@ const colPrincipal=[el('div',{class:'bloco',id:'hojeAtencao'},el('h2',{text:'Pre
 faltou?hojeNaoCarregou(precisa.length?'Uma parte não carregou':'Não deu para carregar','Pode haver paciente esperando.')
 :precisa.length?null:el('div',{class:'cartao'},HOJE.chamados===null||!AG.carregou?esqueleto():vazio(null,'Nada pendente agora.'))),
 el('div',{class:'bloco'},el('h2',{class:'tit-bloco'},'Consultas de hoje',el('span',{class:'extra num',id:'hojeTotal',text:lista.filter(a=>a.servico!=='BLOQUEIO').length?pl(lista.filter(a=>a.servico!=='BLOQUEIO').length,'consulta','consultas'):''})),
-el('div',{id:'hojeLinha'},AG.carregou?(lista.length?el('div',{class:'lista'},lista.map(a=>consultaLinha(a,{hora:true}))):el('div',{class:'cartao'},vazio('Nenhuma consulta hoje','Quando a assistente ou a equipe marcar, a consulta aparece aqui.',btn('Nova consulta',()=>{ir('agenda');setTimeout(()=>consultaNova(),50);},'sec','soma')))):AG.erro?hojeNaoCarregou('Não deu para carregar','As consultas de hoje não carregaram agora.'):el('div',{class:'cartao'},esqueleto())),
+el('div',{id:'hojeLinha'},AG.carregou?(lista.length?el('div',{class:'lista'},lista.map(a=>consultaLinha(a,{hora:true}))):agendaFora()?el('div',{class:'cartao'},vazio('As consultas ficam no sistema de vocês','Os pedidos que chegam pelo WhatsApp aparecem aqui em Hoje, em "Precisa de você".')):el('div',{class:'cartao'},vazio('Nenhuma consulta hoje','Quando a assistente ou a equipe marcar, a consulta aparece aqui.',btn('Nova consulta',()=>{ir('agenda');setTimeout(()=>consultaNova(),50);},'sec','soma')))):AG.erro?hojeNaoCarregou('Não deu para carregar','As consultas de hoje não carregaram agora.'):el('div',{class:'cartao'},esqueleto())),
 !nAmanha?null:semConf?el('div',{class:'lista pilha'},el('button',{class:'linha',type:'button',id:'hojeAmanha',onclick:()=>{AG.filtro='semconfirmar';AG.visao='lista';ir('agenda');}},
 el('span',{class:'tx'},el('span',{class:'t1',text:'Amanhã: '+pl(nAmanha,'consulta','consultas')}),el('span',{class:'t2',text:semConf+' sem confirmar'})),el('span',{class:'seta'},icone('seta'))))
 :el('p',{class:'mudo peq pilha',id:'hojeAmanha',text:'Amanhã: '+pl(nAmanha,'consulta','consultas')+', '+(nAmanha===1?'confirmada.':'todas confirmadas.')}))];
@@ -1040,6 +1041,11 @@ comPassos?null:el('div',{class:'bloco',id:'appBloco',hidden:true},el('h2',{text:
 trocar(box,blocos,el('div',{class:'ini-colunas'},el('div',{},colPrincipal),el('div',{},colLado)));
 if(window.rxApp)window.rxApp.hoje(appBox);
 faixasAtualizar();
+}
+const agendaFora=()=>!ligado('func_agendamento')&&ligado('func_agenda_fora');
+async function agendaForaMarcar(){
+if(await salvarCampo('func_agenda_fora','SIM')){rapida('Pronto: a assistente passa os pedidos de consulta para a equipe.');hojeRender();}
+else rapida('Não deu para salvar agora. Tente de novo.');
 }
 async function marcacaoLigar(){
 if(!(await confirmar({titulo:'Ligar a marcação de consultas?',texto:'A assistente passa a oferecer aos pacientes todos os horários livres na agenda do painel. Confira antes se as consultas já marcadas estão lá.',botao:'Ligar a marcação'})))return;
@@ -1057,7 +1063,7 @@ const ASSUNTOS=[
 ['Sistema que vocês usam',()=>VAL.sistema_gestao,'conta/contato','para a RXSync ajudar a trazer a agenda dele']];
 function proximoAssunto(){
 const falta=feito=>{const v=feito();return v!==true&&!String(v||'').trim();};
-return ASSUNTOS.find(([,feito,rota])=>falta(feito)&&(ehDono()||rota.indexOf('conta/')!==0))||null;
+return ASSUNTOS.find(([nome,feito,rota])=>falta(feito)&&!(agendaFora()&&nome==='Sistema que vocês usam')&&(ehDono()||rota.indexOf('conta/')!==0))||null;
 }
 const LIMITE_DIA='Mandou mais de 150 mensagens em 24 horas. A assistente parou de responder nesta conversa até a contagem baixar.';
 const SEM_PEDIDO=['Mandou foto, PDF, áudio ou arquivo (um exame, talvez) para a equipe ver','Mandou foto, PDF ou arquivo (um exame, talvez) para a equipe ver',
@@ -1084,7 +1090,7 @@ else{rapida('Não consegui marcar agora. Tente de novo.');hojeCarregar();}
 }).catch(()=>{b.disabled=false;rapida('Não consegui marcar agora. Tente de novo.');});
 },'sec','ok');
 return el('div',{class:'linha chamado'+(ch.urgente?' urgente':'')},el('span',{class:'ic'},icone(ch.urgente?'alerta':'chat')),
-el('div',{class:'tx'},el('span',{class:'t1'},ch.urgente?etq('Urgência','perigo','alerta'):null,(ch.urgente?' ':semPedido(ch.motivo)?'Esperando a equipe: ':'Pediu para falar com alguém: ')+quem),
+el('div',{class:'tx'},el('span',{class:'t1'},ch.urgente?etq('Urgência','perigo','alerta'):null,(ch.urgente?' ':ch.consulta?'Pedido de consulta: ':semPedido(ch.motivo)?'Esperando a equipe: ':'Pediu para falar com alguém: ')+quem),
 el('span',{class:'t2',text:[ch.motivo,ha,ch.aviso_enviado===false?'o aviso no WhatsApp de avisos não chegou':'',volta].filter(Boolean).join(' · ')}),
 el('div',{class:'linha-botoes'},d?el('a',{class:'btn sec',href:zap(d),target:'_blank',rel:'noopener'},icone('zap','p'),'Abrir no WhatsApp'):null,resolver)));
 }
@@ -3743,6 +3749,7 @@ PAPEL=resp.papel==='equipe'?'equipe':'dono';
 document.body.classList.toggle('papel-equipe',PAPEL==='equipe');
 Object.assign(RO,resp.somenteLeitura||{});
 CAMPOS.forEach(c=>{let v=(resp.editaveis||{})[c.key];if(v==null)v='';if(c.key==='fuso_horario'&&!v)v='America/Sao_Paulo';VAL[c.key]=String(v);});
+VAL.func_agenda_fora=String((resp.editaveis||{}).func_agenda_fora||'');
 REC=resp.recursos||{};
 if(resp.limite_catalogo)LIMITE_CATALOGO=resp.limite_catalogo;
 CONTA=resp.conta||{};
