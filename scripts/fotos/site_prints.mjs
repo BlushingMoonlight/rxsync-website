@@ -31,7 +31,7 @@ const verProximas = async p => { await p.getByRole('button', { name: 'Lista', ex
 const descer = px => async p => { await p.waitForTimeout(1500); await p.evaluate(y => { scrollTo(0, y); document.querySelectorAll('main, #app, .conteudo').forEach(e => { e.scrollTop = y; }); }, px); await p.waitForTimeout(2000); };
 const RESULTADOS = [1440, 900], RESULTADOS_GRANDE = [1440, 967];   // mais largas, na mesma proporção: os indicadores e o gráfico do dia (com as datas e a legenda) cabem inteiros
 // o que vem depois do gráfico do dia não cabe: sai inteiro, em vez de sobrar título e cartão vazio no pé da foto
-const soAteOGrafico = async p => { await descer(210)(p); await p.evaluate(() => { for (let e = document.getElementById('grDias').closest('.bloco'); e && e.id !== 'resCorpo'; e = e.parentElement) for (let x = e.nextElementSibling; x; x = x.nextElementSibling) x.style.visibility = 'hidden'; }); };
+const soAteOGrafico = async p => { await descer(0)(p); await p.evaluate(() => { for (let e = document.getElementById('grDias').closest('.bloco'); e && e.id !== 'resCorpo'; e = e.parentElement) for (let x = e.nextElementSibling; x; x = x.nextElementSibling) x.style.visibility = 'hidden'; }); };
 const COMPUTADOR = [1280, 860], INICIAL = [1280, 800], CELULAR = [390, 740];   // as da inicial são mais baixas: a tela inteira cabe na seção, sem corte
 // Cada foto: a tela, o tamanho da janela, a hora, o que fazer antes e os arquivos que saem dela ([nome, largura] ou, no
 // recorte, [nome, largura, [x, y, largura, altura]], em pontos da foto, que tem o dobro da janela).

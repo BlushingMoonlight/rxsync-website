@@ -19,13 +19,14 @@ let falhas = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); i
 const FOTOS = process.env.FOTOS || '';
 if (FOTOS) fs.mkdirSync(FOTOS, { recursive: true });
 const site = await servirSite(); const browser = await abrirNavegador();
-const SESSAO = 'b'.repeat(64);
+const SESSAO = 'b'.repeat(64), LEMBRANCA = 'c'.repeat(64);
 let modo = 'ok';
 const responder = (caminho, b) => {
   if (caminho !== 'cadastro') return { ok: true };
   if (b.acao === 'conta_pedir') return modo === 'repetido' ? { ok: false, campo: 'whatsapp', whatsapp_repetido: true, mensagem: 'Não deu para começar um teste novo com este WhatsApp.' }
     : { ok: true, email: 'a•••@clinica-inventada.test', reenviar_em: 60, vale_min: 15, mensagem: 'Mandamos um código de 6 dígitos.' };
-  if (b.acao === 'conta_confirmar') return b.dados.codigo === '123456' ? { ok: true, cliente_id: 'CLI-001', sessao: SESSAO, lembranca: null, mensagem: 'Conta criada.' }
+  if (b.acao === 'conta_confirmar') return b.dados.codigo === '123456' ? { ok: true, cliente_id: 'CLI-001', sessao: SESSAO, lembranca: b.dados.lembrar === true ? LEMBRANCA : null, mensagem: 'Conta criada.' }
+    : b.dados.codigo === '111111' ? { ok: false, recomecar: true, mensagem: 'Este código venceu ou já foi usado. Peça outro.' }
     : { ok: false, campo: 'codigo', mensagem: 'Este código não confere. Use o do último e-mail ou peça outro.' };
   return { ok: false, mensagem: 'Ação inválida.' };
 };
@@ -63,7 +64,7 @@ for (const largura of [390, 820, 1024]) {
   const pedido = chamadas.find(c => c.corpo.acao === 'conta_pedir');
   const d = pedido && pedido.corpo.dados || {};
   ok(pedido && pedido.caminho === 'cadastro' && pedido.origem === 'rxsync-site-2026' && pedido.corpo._armadilha === '', 'o conta_pedir vai ao cadastro com a origem do site e a armadilha vazia' + L);
-  ok(d.nome === 'Ana Inventada' && d.email === 'ana@clinica-inventada.test' && d.whatsapp === '41999990101' && d.aceite === true && d.aceite_whatsapp === true
+  ok(d.nome === 'Ana Inventada' && d.email === 'ana@clinica-inventada.test' && d.whatsapp === '41999990101' && d.aceite === true && d.aceite_whatsapp === true && d.aceite_whatsapp_versao === '2027-01-v2'
     && d.versao_termos === '2026-12-v20' && d.versao_politica === '2027-01-v50', 'com o nome, o e-mail, o WhatsApp só com dígitos, o aceite único, as versões e a caixa do WhatsApp' + L);
   ok(d.utm_source === 'google' && d.utm_campaign === 'verao' && /\/contratar\.html$/.test(d.origem) && !JSON.stringify(pedido.corpo).includes('XYZ') && !('plano' in d) && !('ciclo' in d),
     'com a campanha da aba e o endereço sem a query, sem o código do clique e sem o plano' + L);
@@ -76,8 +77,21 @@ for (const largura of [390, 820, 1024]) {
   ok((await page.locator('#msgCodigo').textContent()).includes('Este código não confere') && await page.locator('#codigo.com-erro').count() === 1, 'código errado: o aviso do servidor e o campo marcado' + L);
   const conf = chamadas.filter(c => c.corpo.acao === 'conta_confirmar').pop();
   ok(conf && conf.corpo.dados.email === 'ana@clinica-inventada.test' && conf.corpo.dados.codigo === '654321', 'o conta_confirmar vai com o e-mail e o código só com dígitos' + L);
+  // vencido: o campo esvazia, e a página diz onde pedir outro, sem esperar o tempo (rxsync-sistema DEC-581)
+  await page.fill('#codigo', '111111'); await page.click('#btnConfirmar');
+  await page.locator('#btnReenviar:visible').waitFor();
+  ok((await page.locator('#msgCodigo').textContent()).includes('toque em "Mandar outro código"') && await page.inputValue('#codigo') === '', 'código vencido: o campo esvazia e a página diz onde pedir outro' + L);
+  await foto(page, 'd2-vencido', largura);
+  ok(!(await page.isChecked('#lembrar')) && conf.corpo.dados.lembrar === false, '"Lembrar este aparelho" vem desmarcada' + L);
+  if (largura === 820) await page.check('#lembrar');
   await foto(page, 'd2-erro', largura);
   ok(await semRolarDoLado(page), 'nada passa da largura' + L);
+  if (largura === 820) {
+    await page.fill('#codigo', '123456'); await page.click('#btnConfirmar');
+    await page.waitForURL(u => u.pathname === '/painel/');
+    ok(chamadas.some(c => c.corpo.acao === 'conta_confirmar' && c.corpo.dados.lembrar === true) && await page.evaluate(() => localStorage.getItem('painel_lembranca')) === LEMBRANCA,
+      'com "Lembrar este aparelho" marcada, a lembrança fica no aparelho' + L);
+  }
   if (largura === 390) {
     await page.click('#btnCorrigir');
     ok(await page.locator('#d1').isVisible() && await page.inputValue('#email') === 'ana@clinica-inventada.test', '"Corrigir o e-mail" volta ao D1 com o que foi digitado');

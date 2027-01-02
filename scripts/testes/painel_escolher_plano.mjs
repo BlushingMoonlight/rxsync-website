@@ -28,7 +28,7 @@ function responder(caminho, b, op) {
     return { ok: true, pendente: false, versao: '2026-12-v20' };
   }
   if (caminho === 'autoedicao') {
-    if (b.acao === 'abrir') return { ok: true, papel: 'dono', editaveis: { nome_exibicao: 'Clínica Inventada', fuso_horario: 'America/Sao_Paulo' },
+    if (b.acao === 'abrir') return { ok: true, papel: 'dono', editaveis: { func_agendamento: 'SIM', nome_exibicao: 'Clínica Inventada', fuso_horario: 'America/Sao_Paulo' },
       somenteLeitura: { plano: op.assin.plano || '', numero_whatsapp: '5548999990000' }, recursos: {}, limite_catalogo: 2000,
       conta: op.assin.situacao === 'teste' ? { situacao: 'em_teste', dias_restantes: 3, no_ar: !!op.assin.trial_fim } : { situacao: 'ativo', no_ar: true } };
     if (b.acao === 'assinatura_ver') return { ok: true, assinatura: op.assin };

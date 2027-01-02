@@ -429,10 +429,14 @@ if (GRAVAR && !SO) {
   // Fora da lista: o estado da assistente ("Atendendo", que abre em toda tela), os avisos do início da Central ("Informação: 3 …")
   // e os dias da folha "Remarcar" ("seg., 14", que mudam todo dia; DEC-369).
   const ruido = c => /(^| › )(Atendendo|Pausada|Em teste)( › |$)/.test(c) || /^[^›]*: \d/.test(c) || /^(dom|seg|ter|qua|qui|sex|sáb)\., \d{2}$/.test(c);
-  const ordenar = s => [...s].filter(c => c && !c.includes('folha:') && !ruido(c)).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  // A consulta de um paciente em Hoje e na Agenda abre pelo nome dele: fica fora, porque "Agenda › (qualquer nome)" faria valer todo
+  // caminho inventado pela assistente ("Agenda › Configurações"; rxsync-sistema DEC-207). E o contador colado ao nome sai ("No ar2").
+  const daConsulta = c => /^(Hoje|Agenda) › /.test(c) && !semExemplo(c.split(' › ').slice(0, 2).join(' › '));
+  const semConta = c => c.split(' › ').map(t => t.replace(/(?<=\p{Ll})\d+$/u, '')).join(' › ');
+  const ordenar = s => [...new Set([...s].map(semConta))].filter(c => c && !c.includes('folha:') && !ruido(c) && !daConsulta(c)).sort((a, b) => a.localeCompare(b, 'pt-BR'));
   // Os botões de cada caminho (para conferir o nome de botão entre aspas) e o catálogo dos campos do painel com o lugar
   // de cada um (para as assistentes dizerem onde fica cada ajuste; rxsync-sistema, workflows 06 e 13).
-  const limpar = o => Object.fromEntries(Object.keys(o).filter(c => !c.includes('folha:') && !ruido(c)).sort((x, y) => x.localeCompare(y, 'pt-BR')).map(c => [c, o[c].filter(b => !ruido(b)).sort((x, y) => x.localeCompare(y, 'pt-BR'))]));
+  const limpar = o => Object.fromEntries(Object.keys(o).filter(c => !c.includes('folha:') && !ruido(c) && !daConsulta(c)).sort((x, y) => x.localeCompare(y, 'pt-BR')).map(c => [semConta(c), [...new Set(o[c].map(semConta))].filter(b => !ruido(b)).sort((x, y) => x.localeCompare(y, 'pt-BR'))]));
   const pedaco = (nome, fim) => { const i = FONTE_PAINEL.indexOf('const ' + nome + ' = '); const j = FONTE_PAINEL.indexOf(fim, i); return FONTE_PAINEL.slice(i + nome.length + 9, j + fim.length - 1); };
   const CAMPOS = JSON.parse(pedaco('CAMPOS', '\n];')), LIMITES = JSON.parse(pedaco('LIMITES_CAMPOS', '};'));
   const RECURSO = new Function('return ' + pedaco('CAMPO_RECURSO', '};'))(), SO_DONO = new Function('return ' + pedaco('SO_DONO', '];'))();

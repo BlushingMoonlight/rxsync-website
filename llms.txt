@@ -1,10 +1,10 @@
 # RXSync
 
-> Assistente virtual com IA que atende pacientes no WhatsApp 24h, marca consultas e manda lembretes. 7 dias grátis, sem cartão.
+> Assistente com IA que atende pacientes no WhatsApp 24h, marca consultas e manda lembretes. 7 dias grátis, sem cartão.
 
 ## Páginas principais
 
-- [Secretária virtual com IA no WhatsApp para clínicas](https://rxsync.com.br/): Assistente virtual com IA que atende pacientes no WhatsApp 24h, marca consultas e manda lembretes. 7 dias grátis, sem cartão.
+- [Secretária virtual com IA no WhatsApp para clínicas](https://rxsync.com.br/): Assistente com IA que atende pacientes no WhatsApp 24h, marca consultas e manda lembretes. 7 dias grátis, sem cartão.
 - [Painel da clínica](https://rxsync.com.br/painel-da-clinica/): Veja o painel da RXSync por dentro: a agenda de consultas, os pacientes, o que precisa de você hoje e os resultados da assistente. Teste 7 dias grátis.
 - [Preços](https://rxsync.com.br/precos/): Sem cobrança por mensagem. Veja o que cada plano inclui e teste 7 dias grátis, sem cartão.
 
@@ -26,6 +26,7 @@
 - [Paciente sem resposta no WhatsApp da clínica](https://rxsync.com.br/guias/paciente-sem-resposta-whatsapp/): Por que as mensagens dos pacientes ficam sem resposta no WhatsApp da clínica e como organizar a recepção para nenhuma ficar para trás.
 - [Como reduzir faltas no consultório](https://rxsync.com.br/guias/reduzir-faltas-consultorio/): Lembrete na véspera, jeito fácil de desmarcar e lista de espera: o que as pesquisas mostram para reduzir as faltas dos pacientes, e como medir a sua.
 - [Secretária virtual para consultório: IA ou pessoa?](https://rxsync.com.br/guias/secretaria-virtual/): O que muda entre uma pessoa que atende de longe e um atendimento automático no WhatsApp da clínica, no horário, no sigilo, na LGPD e nas regras do CFM.
+- [Secretária virtual com IA: preços de 10 empresas](https://rxsync.com.br/guias/comparar-secretarias-ia/): Secretária virtual com IA para clínicas: preço, implantação, teste, WhatsApp oficial ou QR Code, Google Agenda e fidelidade de 10 empresas, com fonte.
 - [Como separar o WhatsApp pessoal e o da clínica](https://rxsync.com.br/guias/whatsapp-pessoal-e-da-clinica/): Por que vale ter um número só da clínica, como levar os pacientes do celular pessoal do médico para ele e o que diz o CFM sobre o WhatsApp com o paciente.
 
 ## Documentos legais

@@ -8,7 +8,7 @@ pesquisa-alvo: sistema de atendimento pelo WhatsApp para clínica
 publicado-em: 2026-12-05
 revisado-em: 2026-12-05
 rascunho: não
-relacionados: ia-whatsapp-clinica-cfm, agendamento-pelo-whatsapp, paciente-sem-resposta-whatsapp
+relacionados: comparar-secretarias-ia, ia-whatsapp-clinica-cfm, agendamento-pelo-whatsapp
 perguntas:
   - pergunta: O que conferir primeiro num sistema de atendimento pelo WhatsApp?
     resposta: Se ele se apresenta como atendimento automático, se passa a conversa para uma pessoa quando o paciente pede ou fala de urgência e se fica longe de diagnóstico e tratamento. São as regras do CFM para a IA.
@@ -81,7 +81,7 @@ O guia de segurança da ANPD para pequenas empresas sugere não dividir conta ne
 :::
 
 :::na-rxsync
-Na RXSync, a assistente se apresenta como assistente virtual da clínica na primeira mensagem, não responde sobre sintomas, remédios ou exames e passa a conversa para a equipe quando o paciente pede uma pessoa ou fala de urgência; essa passagem não se desliga. Ela marca, remarca e desmarca na agenda do painel; com o Reservio conectado, marca direto nele, e cancelar ou mudar lá fica com a equipe, com aviso no painel. A clínica é a controladora e a RXSync, a operadora, com as outras empresas listadas nos Termos de Uso; a clínica baixa a agenda e os pacientes em planilha e, no fim do contrato, pode receber as conversas por e-mail. O dono e as pessoas da equipe têm contas próprias. O teste grátis não pede cartão.
+Na RXSync, a assistente avisa na primeira mensagem que é o atendimento automático da clínica, não responde sobre sintomas, remédios ou exames e passa a conversa para a equipe quando o paciente pede uma pessoa ou fala de urgência; essa passagem não se desliga. Ela marca, remarca e desmarca na agenda do painel; com o Reservio conectado, marca direto nele, e cancelar ou mudar lá fica com a equipe, com aviso no painel. A clínica é a controladora e a RXSync, a operadora, com as outras empresas listadas nos Termos de Uso; a clínica baixa a agenda e os pacientes em planilha e, no fim do contrato, pode receber as conversas por e-mail. O dono e as pessoas da equipe têm contas próprias. O teste grátis não pede cartão.
 :::
 
 :::perguntas

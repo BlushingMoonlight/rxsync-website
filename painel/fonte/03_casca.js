@@ -198,11 +198,13 @@ function faixasAtualizar() {
     faixaConta: () => (CONTA || {}).situacao === 'suspenso',
     // rxsync-sistema DEC-317: em Hoje e em Conta › WhatsApp da clínica, a própria tela diz a pausa (um aviso por vez).
     faixaPausa: () => pausada() && !pausaNaTela(),
+    // rxsync-sistema DEC-579: lançando a agenda antes de conectar, o caminho de volta em toda tela (em Hoje, o bloco já diz).
+    faixaLancar: () => PRIM_LANCAR && !hojeAberta(),
     faixaTermos: () => !!(TERMOS && TERMOS.mostrar)
   };
   let mostrou = false;
   for (const [id, cond] of Object.entries(fx)) {
-    const f = faixaEl(id, id === 'faixaConexao' || id === 'faixaWhatsapp' || id === 'faixaConta' ? 'erro' : '');
+    const f = faixaEl(id, id === 'faixaConexao' || id === 'faixaWhatsapp' || id === 'faixaConta' ? 'erro' : id === 'faixaLancar' ? 'info' : '');
     const vale = !mostrou && cond();
     if (vale) { mostrou = true; faixaMontar(id, f); }
     f.hidden = !vale;
@@ -216,6 +218,8 @@ function faixaMontar(id, f) {
     el('div', { class: 'acoes' }, btn('Reconectar', () => zapIniciar(), 'sec')));
   if (id === 'faixaConta') trocar(f, icone('alerta'), el('div', { class: 'txt' }, el('strong', { text: 'Assistente suspensa. ' }), 'As mensagens chegam para a equipe. Para ela voltar, pague a mensalidade em aberto ou fale com a RXSync respondendo um e-mail nosso.'),
     ehDono() ? el('div', { class: 'acoes' }, btn('Pagar', () => ir('conta/assinatura'), 'sec')) : null);
+  if (id === 'faixaLancar') trocar(f, icone('zap'), el('div', { class: 'txt', text: 'Terminou de lançar as consultas?' }),
+    el('div', { class: 'acoes' }, btn('Conectar o WhatsApp', () => zapIniciar(), 'sec', null, { id: 'btnFaixaConectar' })));
   if (id === 'faixaPausa') {
     const desde = pausaQuando(PAUSA && PAUSA.pausada_em);
     trocar(f, icone('pausa'), el('div', { class: 'txt', id: 'faixaPausaTxt' }, el('strong', { text: 'Assistente pausada. ' }),

@@ -27,12 +27,20 @@ function hojeRender() {
   const ativos = (AG.dados || []).filter(agAtiva);
   const lista = ativos.filter(a => chaveIso(a.inicio) === hoje).sort((x, y) => new Date(x.inicio) - new Date(y.inicio));
   const nAmanha = ativos.filter(a => a.servico !== 'BLOQUEIO' && chaveIso(a.inicio) === amanha).length;
+  const semConf = agSemConf().length;
   const e = estadoAssistente();
   const blocos = [];
   // rxsync-sistema DEC-352: o WhatsApp da clínica, sempre, no alto (o mesmo elemento entre as voltas: o código não se perde)
   blocos.push(zapBloco());
   // estado da conta (teste grátis, teste encerrado, suspensa, pausada) e o cancelamento agendado; o do WhatsApp é o bloco acima
-  if (e.cartao && !e.zap) blocos.push(el('div', { class: 'cartao pad bloco', id: pausada() ? 'hojePausa' : 'hojeEstado' }, el('p', { class: 'tit-bloco' }, el('span', { class: 'ponto ' + e.ponto }), e.t1), el('p', { class: 'mudo', text: e.t2 }),
+  // rxsync-sistema DEC-579: quem conectou antes de lançar a agenda, com o agendamento pela assistente desligado. Só no teste
+  // grátis: depois dele, a chave desligada é escolha da clínica. No lugar do cartão do teste (uma ação principal por vez).
+  if (CONTA.situacao === 'em_teste' && !ligado('func_agendamento') && !pausada() && !desconectada()) blocos.push(el('div', { class: 'cartao pad bloco', id: 'hojeSemMarcar' },
+    el('p', { class: 'tit-bloco' }, el('span', { class: 'ponto alerta' }), 'A assistente ainda não marca consultas'),
+    el('p', { class: 'mudo', text: 'Ela responde as dúvidas e passa os pedidos de consulta para a equipe. Lance as consultas já marcadas e ligue a marcação. ' + e.t1 + '.' }),
+    el('div', { class: 'linha-botoes com-vao' }, btn('Ligar a marcação', marcacaoLigar, 'pri', null, { id: 'btnLigarMarcacao' }), btn('Abrir a agenda', () => ir('agenda'), 'sec')),
+    e.acao && e.acao[1] === 'conta/assinatura' && ehDono() ? el('button', { class: 'link', type: 'button', 'data-ir': 'conta/assinatura', text: e.acao[0] }) : null));
+  else if (e.cartao && !e.zap) blocos.push(el('div', { class: 'cartao pad bloco', id: pausada() ? 'hojePausa' : 'hojeEstado' }, el('p', { class: 'tit-bloco' }, el('span', { class: 'ponto ' + e.ponto }), e.t1), el('p', { class: 'mudo', text: e.t2 }),
     e.acao && (ehDono() || e.acao[1] !== 'conta/assinatura') ? el('div', { class: 'pilha' }, btn(e.acao[0], () => ir(e.acao[1]), 'pri'),
       null) : null));
   if (CONTA.cancelar_em) blocos.push(aviso('atencao', 'Cancelamento agendado para ' + CONTA.cancelar_em + '. Até lá tudo funciona normalmente. ', ehDono() ? el('button', { class: 'link', type: 'button', 'data-ir': 'conta/assinatura', text: 'Desistir do cancelamento' }) : null));
@@ -82,7 +90,10 @@ function hojeRender() {
         : precisa.length ? null : el('div', { class: 'cartao' }, HOJE.chamados === null || !AG.carregou ? esqueleto() : vazio(null, 'Nada pendente agora.'))),
     el('div', { class: 'bloco' }, el('h2', { class: 'tit-bloco' }, 'Consultas de hoje', el('span', { class: 'extra num', id: 'hojeTotal', text: lista.filter(a => a.servico !== 'BLOQUEIO').length ? pl(lista.filter(a => a.servico !== 'BLOQUEIO').length, 'consulta', 'consultas') : '' })),
       el('div', { id: 'hojeLinha' }, AG.carregou ? (lista.length ? el('div', { class: 'lista' }, lista.map(a => consultaLinha(a, { hora: true }))) : el('div', { class: 'cartao' }, vazio('Nenhuma consulta hoje', 'Quando a assistente ou a equipe marcar, a consulta aparece aqui.', btn('Nova consulta', () => { ir('agenda'); setTimeout(() => consultaNova(), 50); }, 'sec', 'soma')))) : AG.erro ? hojeNaoCarregou('Não deu para carregar', 'As consultas de hoje não carregaram agora.') : el('div', { class: 'cartao' }, esqueleto())),
-      el('p', { class: 'mudo peq pilha', id: 'hojeAmanha', text: nAmanha ? 'Amanhã: ' + nAmanha + (nAmanha === 1 ? ' consulta marcada.' : ' consultas marcadas.') : '' }))];
+      // rxsync-sistema DEC-597: quem ainda não confirmou amanhã, a um toque
+      !nAmanha ? null : semConf ? el('div', { class: 'lista pilha' }, el('button', { class: 'linha', type: 'button', id: 'hojeAmanha', onclick: () => { AG.filtro = 'semconfirmar'; AG.visao = 'lista'; ir('agenda'); } },
+        el('span', { class: 'tx' }, el('span', { class: 't1', text: 'Amanhã: ' + pl(nAmanha, 'consulta', 'consultas') }), el('span', { class: 't2', text: semConf + ' sem confirmar' })), el('span', { class: 'seta' }, icone('seta'))))
+        : el('p', { class: 'mudo peq pilha', id: 'hojeAmanha', text: 'Amanhã: ' + pl(nAmanha, 'consulta', 'consultas') + ', ' + (nAmanha === 1 ? 'confirmada.' : 'todas confirmadas.') }))];
   const ind = HOJE.ind, a = ind && ind.atual;
   const numeros = el('div', { class: 'bloco', id: 'hojeNumeros' }, el('h2', { text: 'Últimos 30 dias' }), !ind ? el('div', { class: 'cartao' }, esqueleto()) : ind.erro ? hojeNaoCarregou(null, 'Os números não carregaram agora.') : semNumeros(ind) ? aindaSemNumeros() :
     el('div', { class: 'numeros' }, indicador('Conversas', fmtNum(a.conversas), 'pessoas que falaram com a assistente'), indicador('Marcadas pela assistente', fmtNum(a.agendadas_ia), 'consultas sem trabalho da equipe'),
@@ -95,6 +106,11 @@ function hojeRender() {
   trocar(box, blocos, el('div', { class: 'ini-colunas' }, el('div', {}, colPrincipal), el('div', {}, colLado)));
   if (window.rxApp) window.rxApp.hoje(appBox);   // instalar e notificações (painel/app.js, DEC-178)
   faixasAtualizar();   // rxsync-sistema DEC-317: com a pausa no cartão de Hoje, a faixa da pausa some
+}
+async function marcacaoLigar() {
+  if (!(await confirmar({ titulo: 'Ligar a marcação de consultas?', texto: 'A assistente passa a oferecer aos pacientes todos os horários livres na agenda do painel. Confira antes se as consultas já marcadas estão lá.', botao: 'Ligar a marcação' }))) return;
+  if (await salvarCampo('func_agendamento', 'SIM')) { sincronizarCampo('func_agendamento'); rapida('Pronto: a assistente já marca consultas.'); hojeRender(); }
+  else rapida('Não deu para ligar agora. Tente de novo.');
 }
 // O resto em contexto (rxsync-sistema DEC-301; a ordem da seção 3 do plano do cadastro progressivo): o que a assistente
 // precisa depois de "Sobre a clínica", um assunto por vez, onde ele já mora no painel. Feito = o campo preenchido (as
@@ -195,33 +211,37 @@ function resultadosCarregar() {
     const a = r.atual || r, p = r.anterior || null, ant = k => p ? p[k] : null;
     if (semNumeros(r)) { trocar(box, aindaSemNumeros()); return; }
     const pct = (x, y) => y ? Math.round((x / y) * 100) : null;
-    const nums = [indicador('Conversas', fmtNum(a.conversas), a.conversas == null ? 'indisponível no momento' : 'pessoas que falaram com a assistente', resDelta(a.conversas, ant('conversas'))),
-      indicador('Marcadas pela assistente', fmtNum(a.agendadas_ia), 'consultas sem trabalho da equipe', resDelta(a.agendadas_ia, ant('agendadas_ia'))),
-      indicador('Marcadas pela equipe', fmtNum(a.agendadas_manual), 'lançadas no painel', resNeutro(resDelta(a.agendadas_manual, ant('agendadas_manual')))),
+    // rxsync-sistema DEC-603: a tela abre com 4 respostas; os outros números, os gráficos e as conquistas ficam em dobras.
+    const q = r.respostas || {}, faltas = indicador('Taxa de faltas', a.taxa_faltas == null ? '—' : String(a.taxa_faltas).replace('.', ',') + '%',
+      a.taxa_faltas == null ? 'marque "Chegou" ou "Faltou" nas consultas que já passaram' : a.faltaram + ' de ' + pl(a.chegaram + a.faltaram, 'consulta marcada', 'consultas marcadas'), resDelta(a.taxa_faltas, ant('taxa_faltas'), true));
+    const presenca = a.com_lembrete ? indicador('Confirmaram presença', [a.presenca_confirmada, ' de ' + a.com_lembrete], 'consultas que receberam lembrete', resDelta(pct(a.presenca_confirmada, a.com_lembrete), p ? pct(p.presenca_confirmada, p.com_lembrete) : null)) : null;
+    const conversas = indicador('Conversas', fmtNum(a.conversas), a.conversas == null ? 'indisponível no momento' : 'pessoas que falaram com a assistente', resDelta(a.conversas, ant('conversas')));
+    const vagas = r.tem_fila !== false && a.fila_entradas != null ? indicador('Vagas repostas', fmtNum(a.vagas_repostas), 'cancelamentos preenchidos pela lista de espera', resDelta(a.vagas_repostas, ant('vagas_repostas'))) : null;
+    const voltaram = q.avisados ? indicador('Voltaram pelo aviso', [q.voltaram, ' de ' + q.avisados], 'marcaram em até 14 dias depois do aviso de retorno ou do convite') : null;
+    const respostas = [indicador('Marcadas pela assistente', fmtNum(a.agendadas_ia), q.fora_horario ? fmtNum(q.fora_horario) + ' fora do horário de atendimento' : 'consultas sem trabalho da equipe', resDelta(a.agendadas_ia, ant('agendadas_ia'))),
+      voltaram, vagas && a.vagas_repostas ? vagas : null, a.taxa_faltas != null ? faltas : null, presenca, conversas, a.faltaram != null ? faltas : null].filter((x, i, l) => x && l.indexOf(x) === i).slice(0, 4);
+    const nums = [conversas, a.faltaram != null ? faltas : null, indicador('Marcadas pela equipe', fmtNum(a.agendadas_manual), 'lançadas no painel', resNeutro(resDelta(a.agendadas_manual, ant('agendadas_manual')))),
       indicador('Taxa de agendamento', a.taxa_agendamento == null ? '—' : String(a.taxa_agendamento).replace('.', ',') + '%', 'consultas da assistente ÷ conversas', resDelta(a.taxa_agendamento, ant('taxa_agendamento'))),
-      indicador('Tempo da 1ª resposta', resTempo(a.tempo_resposta_seg), 'média no período', resDelta(a.tempo_resposta_seg, ant('tempo_resposta_seg'), true)),
-      a.com_lembrete ? indicador('Confirmaram presença', [a.presenca_confirmada, ' de ' + a.com_lembrete], 'consultas que receberam lembrete', resDelta(pct(a.presenca_confirmada, a.com_lembrete), p ? pct(p.presenca_confirmada, p.com_lembrete) : null)) : null,
-      indicador('Cancelamentos', fmtNum(a.canceladas), 'consultas canceladas no período', resDelta(a.canceladas, ant('canceladas'), true))];
-    // S4 (rxsync-sistema sql/075): a taxa de faltas, só entre as consultas com "Chegou" ou "Faltou" marcado pela equipe.
-    if (a.faltaram != null) nums.push(indicador('Taxa de faltas', a.taxa_faltas == null ? '—' : String(a.taxa_faltas).replace('.', ',') + '%',
-      a.taxa_faltas == null ? 'marque "Chegou" ou "Faltou" nas consultas que já passaram' : a.faltaram + ' de ' + pl(a.chegaram + a.faltaram, 'consulta marcada', 'consultas marcadas'), resDelta(a.taxa_faltas, ant('taxa_faltas'), true)));
-    if (r.tem_fila !== false && a.fila_entradas != null) nums.push(indicador('Entraram na lista de espera', fmtNum(a.fila_entradas), '', resDelta(a.fila_entradas, ant('fila_entradas'))),
-      indicador('Vagas repostas', fmtNum(a.vagas_repostas), 'cancelamentos preenchidos pela lista', resDelta(a.vagas_repostas, ant('vagas_repostas'))));
+      indicador('Tempo da 1ª resposta', resTempo(a.tempo_resposta_seg), 'média no período', resDelta(a.tempo_resposta_seg, ant('tempo_resposta_seg'), true)), presenca,
+      indicador('Cancelamentos', fmtNum(a.canceladas), 'consultas canceladas no período', resDelta(a.canceladas, ant('canceladas'), true)),
+      vagas ? indicador('Entraram na lista de espera', fmtNum(a.fila_entradas), '', resDelta(a.fila_entradas, ant('fila_entradas'))) : null, vagas].filter(x => x && !respostas.includes(x));
     if (r.pesquisa && r.pesquisa.enviadas) { const ps = r.pesquisa; nums.push(indicador('Nota média dos pacientes', ps.media == null ? '—' : String(ps.media).replace('.', ',') + ' / 10', ps.respondidas + ' de ' + ps.enviadas + ' responderam à pesquisa'),
       indicador('NPS', ps.nps == null ? '—' : String(ps.nps), '% de notas 9 e 10 menos % de notas 0 a 6'), indicador('Notas baixas (0 a 6)', fmtNum(ps.detratores), 'a equipe foi avisada na hora')); }
-    const blocos = [el('div', { class: 'bloco' }, el('div', { class: 'numeros' }, nums), p ? el('p', { class: 'legenda pilha', text: 'As variações comparam com o período anterior, do mesmo tamanho.' }) : null)];
-    if (r.totais) blocos.push(resTotais(r.totais));
-    if (r.uso) blocos.push(resUso(r.uso));
-    if (r.serie) blocos.push(el('div', { class: 'bloco' }, el('h2', { text: 'Consultas marcadas por dia' }), el('div', { class: 'cartao pad' }, el('div', { class: 'grafico-caixa' }, el('canvas', { id: 'grDias', role: 'img', 'aria-label': resDescreverSerie(r.serie) })), el('p', { class: 'legenda pilha', text: resDescreverSerie(r.serie) }))),
+    const blocos = [el('div', { class: 'bloco' }, el('div', { class: 'numeros', id: 'resRespostas' }, respostas), p ? el('p', { class: 'legenda pilha', text: 'As variações comparam com o período anterior, do mesmo tamanho.' }) : null)];
+    if (r.serie) blocos.push(el('div', { class: 'bloco' }, el('h2', { text: 'Consultas marcadas por dia' }), el('div', { class: 'cartao pad' }, el('div', { class: 'grafico-caixa' }, el('canvas', { id: 'grDias', role: 'img', 'aria-label': resDescreverSerie(r.serie) })), el('p', { class: 'legenda pilha', text: resDescreverSerie(r.serie) }))));
+    blocos.push(resDobra('Mais números', 'resMais', el('div', { class: 'numeros' }, nums)));
+    if (r.serie) blocos.push(resDobra('Mais gráficos', 'resGraf', [
       el('div', { class: 'duas-ipad' }, resCartaoGrafico('Quem marcou', 'grOrigem'), (r.atual || r).com_lembrete ? resCartaoGrafico('Presença nas consultas com lembrete', 'grPresenca') : null),
-      el('div', { class: 'duas-ipad' }, resCartaoGrafico('Dias mais procurados', 'grSemana'), resCartaoGrafico('Horários mais procurados', 'grHora')));
-    if (r.totais) blocos.push(resConquistas(r));
+      el('div', { class: 'duas-ipad' }, resCartaoGrafico('Dias mais procurados', 'grSemana'), resCartaoGrafico('Horários mais procurados', 'grHora'))]));
+    if (r.uso) blocos.push(resDobra('Mensagens do plano neste mês', 'resUso', resUso(r.uso), (r.uso.mes || 0) >= 0.8 * (r.uso.franquia || 5000)));
+    if (r.totais) blocos.push(resDobra('Desde o início e conquistas', 'resDesde', [resTotais(r.totais), resConquistas(r)]));
     blocos.push(el('div', { id: 'resAvaliacoes' }));
     trocar(box, blocos);
     resAvaliacoes();
     if (r.serie) resGraficos(r);
   }).catch(() => dias === RES.dias && trocar(box, el('div', { class: 'cartao' }, vazio('Não deu para carregar', 'Os resultados não carregaram agora.', btn('Tentar de novo', resultadosCarregar, 'sec')))));
 }
+const resDobra = (titulo, id, filhos, aberta) => el('details', { class: 'mais-sobre dobra', id, open: aberta || null }, el('summary', { text: titulo }), filhos);
 const resCartaoGrafico = (t, id) => el('div', { class: 'bloco' }, el('h2', { text: t }), el('div', { class: 'cartao pad' }, el('div', { class: 'grafico-caixa baixo' }, el('canvas', { id, role: 'img', 'aria-label': t }))));
 function resDescreverSerie(s) { const ia = s.reduce((n, x) => n + (x.ia || 0), 0), eq = s.reduce((n, x) => n + (x.manual || 0), 0); return 'No período: ' + pl(ia, 'consulta marcada', 'consultas marcadas') + ' pela assistente e ' + eq + ' pela equipe.'; }
 function resTotais(t) {

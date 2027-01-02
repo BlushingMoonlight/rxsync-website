@@ -36,6 +36,8 @@ navegador, celular 390 e iPad 820 e 1024 px sem rolar para o lado, contraste de 
 - Linguagem do CFM em todo texto do site, do painel e dos e-mails: nada de "melhor", "garante", "100%",
   "nunca erra", "substitui a secretária", "sem risco de bloqueio", "aprovado pelo CFM" nem promessa de resultado
   ("reduz X% das faltas"); diga o que a clínica pode fazer. Os Termos e a Política, que são texto jurídico, ficam de fora.
+- "Assistente virtual" nunca se escreve (rxsync-sistema DEC-602): é "o atendimento automático" da clínica ou da RXSync.
+  Nada promete ligação com o Google Agenda; o arquivo da agenda, no painel, fica (Padrões 2.1, 01/01/2027).
 - Texto: o mesmo nome do botão e do dicionário, sem jargão; versão escrita igual à do link.
 - Visual: o Âncora. Cores e tamanhos só do `assets/ancora/tokens.css` (as páginas do site usam também o
   `assets/ancora/site.css`, depois do estilo de cada página); branco predominante (o verde profundo, só como na DEC-497), só a Inter (a Figtree saiu,

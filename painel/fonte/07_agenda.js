@@ -101,7 +101,10 @@ function agMostrar() {
 const AG_FIL = [['novos', 'Novas'], ['proximos', 'Próximas'], ['passados', 'Passadas'], ['cancelados', 'Canceladas'], ['naopagas', 'Não pagas']];
 // DEC-248: com o Reservio conectado, uma opção a mais: as tarefas para fazer no Reservio (não são só consultas).
 const agFil = () => (rsvConectado() ? AG_FIL.concat([['reservio', 'Para fazer no Reservio']]) : AG_FIL).concat((AG.semTel || []).length || AG.filtro === 'semtel' ? [['semtel', 'Sem telefone']] : [])
-  .concat((AG.semLemb || []).length || HOJE.falha.semLemb || AG.filtro === 'semlembrete' ? [['semlembrete', 'Sem lembrete']] : []);
+  .concat((AG.semLemb || []).length || HOJE.falha.semLemb || AG.filtro === 'semlembrete' ? [['semlembrete', 'Sem lembrete']] : [])
+  .concat(agSemConf().length || AG.filtro === 'semconfirmar' ? [['semconfirmar', 'Sem confirmar']] : []);
+// As de amanhã em que ninguém confirmou a presença: nem o paciente, pelo lembrete, nem a equipe, pelo "Confirmou" (rxsync-sistema DEC-597).
+const agSemConf = () => { const am = chave(somaDias(hojeLocal(), 1)); return (AG.dados || []).filter(a => agAtiva(a) && !ehBloqueio(a) && !a.presenca_confirmada && chaveIso(a.inicio) === am); };
 // Filtro da Lista no celular: uma folha com as opções (e o médico, na agenda por médico); tocar aplica e fecha.
 function agFiltroFolha() {
   const qtd = AG.contagem || (() => '');
@@ -119,7 +122,7 @@ function agRender() {
   if (!AG.carregou) { if (AG.erro && AG.visao === 'lista') trocar(lista, agFalhou('A agenda não carregou agora.', agCarregar)); return; }
   if (AG.visao === 'dia' && estreito()) return calCarregar();
   if (AG.visao !== 'lista') return;
-  const g = agGrupos(AG.dados.filter(medFiltra)); g.naopagas = (AG.naoPagas || []).filter(medFiltra); g.reservio = rsvTarefas(); g.semtel = (AG.semTel || []).filter(medFiltra); g.semlembrete = (AG.semLemb || []).filter(medFiltra);
+  const g = agGrupos(AG.dados.filter(medFiltra)); g.naopagas = (AG.naoPagas || []).filter(medFiltra); g.reservio = rsvTarefas(); g.semtel = (AG.semTel || []).filter(medFiltra); g.semlembrete = (AG.semLemb || []).filter(medFiltra); g.semconfirmar = agSemConf().filter(medFiltra);
   const FIL = agFil();
   if (AG.filtro === 'reservio' && !rsvConectado()) AG.filtro = 'novos';
   // O que não carregou não tem contagem nem vira "nenhuma" (rxsync-sistema DEC-470 e DEC-480).
@@ -135,6 +138,7 @@ function agRender() {
   if (AG.filtro === 'naopagas') topo.push(el('p', { class: 'mudo peq bloco', text: AG.naoPagas === null ? 'Carregando…' : 'Consultas confirmadas sem pagamento marcado, dos últimos 180 dias em diante. Marcar como paga é só um registro: nada é cancelado sozinho.' }));
   if (AG.filtro === 'semtel') topo.push(el('p', { class: 'mudo peq bloco', id: 'agSemTelDica', text: 'Consultas futuras que entraram sem telefone: não recebem lembrete. Abra a consulta, toque em "Remarcar", depois em "Outro dia ou hora à mão", e ponha o telefone; com ele, o lembrete passa a valer se a importação foi feita com "Mandar lembrete".' }));
   if (AG.filtro === 'semlembrete') topo.push(el('p', { class: 'mudo peq bloco', id: 'agSemLembDica', text: 'Consultas dos próximos 3 dias de pacientes que nunca conversaram com a clínica no WhatsApp: a assistente só manda lembrete a quem já conversou. A equipe precisa lembrar.' }));
+  if (AG.filtro === 'semconfirmar') topo.push(el('p', { class: 'mudo peq bloco', id: 'agSemConfDica', text: 'Consultas de amanhã sem confirmação. ' + (lembretesLigados() ? 'A assistente pergunta no lembrete; quem ainda não respondeu está aqui. ' : '') + 'Falou com o paciente? Toque em "Confirmou".' }));
   if (AG.filtro === 'cancelados' && itens.length) topo.push(el('div', { class: 'bloco' }, btn('Excluir todas as canceladas (' + itens.length + ')', async ev => {
     const b = ev.currentTarget;
     if (!(await confirmar({ titulo: itens.length === 1 ? 'Excluir a consulta cancelada?' : 'Excluir as ' + itens.length + ' consultas canceladas?', texto: 'Saem de vez da agenda. Não dá para desfazer.', botao: 'Excluir ' + itens.length, perigo: true }))) return;
@@ -154,9 +158,11 @@ function agRender() {
   if (!itens.length && AG.filtro === 'semlembrete' && HOJE.falha.semLemb) return trocar(lista, topo, agFalhou('As consultas sem lembrete não carregaram agora.', agSemLembCarregar));
   if (!itens.length && AG.filtro === 'semtel' && HOJE.falha.semTel) return trocar(lista, topo, agFalhou('As consultas sem telefone não carregaram agora.', agSemTelCarregar));
   if ((AG.filtro === 'semlembrete' || AG.filtro === 'semtel') && semLer[AG.filtro]) return trocar(lista, topo, el('div', { class: 'cartao' }, esqueleto()));
-  trocar(lista, topo, itens.length ? el('div', { class: 'lista' }, itens.map(a => consultaLinha(a))) : el('div', { class: 'cartao' }, vazio(null, AG.filtro === 'novos' ? 'Nenhuma consulta nova para ver.' : AG.filtro === 'semtel' ? 'Todas as consultas futuras têm telefone.' : AG.filtro === 'semlembrete' ? 'Nenhuma consulta dos próximos 3 dias sem lembrete.' : 'Nada por aqui.')));
+  trocar(lista, topo, itens.length ? el('div', { class: 'lista' }, itens.map(a => consultaLinha(a))) : el('div', { class: 'cartao' }, vazio(null, AG.filtro === 'novos' ? 'Nenhuma consulta nova para ver.' : AG.filtro === 'semtel' ? 'Todas as consultas futuras têm telefone.' : AG.filtro === 'semlembrete' ? 'Nenhuma consulta dos próximos 3 dias sem lembrete.' : AG.filtro === 'semconfirmar' ? 'Todas as consultas de amanhã estão confirmadas.' : 'Nada por aqui.')));
 }
-// Uma consulta na lista: tocar abre; a única ação na linha é o selo "Paga / Não paga" (regra 7).
+// Uma consulta na lista: tocar abre. Na linha, o selo "Paga / Não paga" (regra 7) e, só quando é a hora, a presença
+// (rxsync-sistema DEC-597): "Chegou" e "Faltou" na que já começou e ainda não tem marca, dos últimos 7 dias; no filtro
+// "Sem confirmar", o WhatsApp do paciente e "Confirmou".
 function consultaLinha(a, op) {
   op = op || {};
   const bloq = ehBloqueio(a), tags = [];
@@ -172,10 +178,13 @@ function consultaLinha(a, op) {
   const passou = new Date(a.fim).getTime() < Date.now();
   const sub = op.hora ? [a.servico && !bloq ? a.servico : null, a.medico_id && medNome(a.medico_id), bloq ? a.observacoes : (a.criado_por === 'ia' ? 'marcada pela assistente' : 'marcada pela equipe')]
     : [fmt(a.inicio) + ' – ' + fmt(a.fim).slice(-5), a.servico && !bloq ? a.servico : null, a.medico_id && medNome(a.medico_id)];
-  return el('div', { class: 'linha' + (passou && op.hora ? ' passada' : ''), 'data-consulta': a.id },
+  const comecou = Date.now() - new Date(a.inicio).getTime(), acoes = bloq || !agAtiva(a) ? [] : comecou >= 0 && comecou < 7 * 86400000 && !a.comparecimento
+    ? [btn('Chegou', () => agComparecer(a, 'chegou'), 'sec', 'ok'), btn('Faltou', () => agComparecer(a, 'faltou'), 'sec', 'proibido')]
+    : AG.filtro === 'semconfirmar' && !op.hora && comecou < 0 ? [pacTel(a.telefone_paciente) ? el('a', { class: 'btn sec', href: zap(a.telefone_paciente), target: '_blank', rel: 'noopener' }, icone('zap', 'p'), 'WhatsApp') : null, btn('Confirmou', () => agPresenca(a, true), 'sec', 'ok')] : [];
+  return el('div', { class: 'linha' + (passou && op.hora ? ' passada' : '') + (acoes.length ? ' com-acoes' : ''), 'data-consulta': a.id },
     el('button', { class: 'linha-abrir', type: 'button', onclick: () => consultaAbrir(a) }, op.hora ? el('span', { class: 'hora num', text: hhmm(minDia(a.inicio)) }) : null,
       el('span', { class: 'tx' }, el('span', { class: 't1', text: bloq ? 'Horário bloqueado' : a.nome_paciente }), pecas(sub), tags.length ? el('span', { class: 'etqs' }, tags.slice(0, 3)) : null)),
-    selo);
+    selo, acoes.length ? el('div', { class: 'linha-botoes', role: 'group', 'aria-label': 'Presença de ' + a.nome_paciente }, acoes) : null);
 }
 async function agPagar(a, pago) {
   try {
@@ -238,6 +247,7 @@ function consultaItem(a) {
     !bloq ? el('div', { class: 'caixa-texto', id: 'agConversa' }, el('p', { class: 'legenda', text: 'Conversa com a assistente' }),
       el('div', { id: 'agConversaArea' }, btn('Ver a conversa', ev => agConversaVer(a, ev.currentTarget.parentNode), 'sec', 'chat')),
       a.telefone_paciente ? el('div', { class: 'pilha' }, el('a', { class: 'btn sec', href: zap(a.telefone_paciente), target: '_blank', rel: 'noopener' }, icone('zap', 'p'), 'Abrir no WhatsApp')) : null) : null,
+    ativa && !bloq && !comecou && (!a.presenca_confirmada || a.presenca_equipe) ? el('div', { class: 'pilha' }, btn(a.presenca_confirmada ? 'Desmarcar "Confirmou"' : 'Confirmou', () => agPresenca(a, !a.presenca_confirmada), 'fant', a.presenca_confirmada ? 'fechar' : 'ok')) : null,
     // S10 (rxsync-sistema sql/066): desmarcar "vista", raro, longe das ações do dia a dia (regra 7).
     ativa && !bloq && a.visto ? el('div', { class: 'pilha' }, btn('Marcar como não vista', () => agVistoDesfazer(a), 'fant', 'sino')) : null,
     ativa ? el('div', { class: 'perigo-zona' }, btn(bloq ? 'Desbloquear o horário' : 'Cancelar consulta', () => agCancelar(a), 'perigo-sec plena')) : null,
@@ -275,9 +285,20 @@ function agComparecer(a, valor) {
   const antes = a.comparecimento || '';
   d24('agenda_comparecimento', { id: a.id, valor }).then(r => {
     if (!(r && r.ok)) { rapida('Não consegui marcar.'); return; }
-    a.comparecimento = valor;
+    agMesma(a, x => { x.comparecimento = valor; });
     rapida(valor === 'chegou' ? 'Marcado: chegou.' : valor === 'faltou' ? 'Marcado: faltou.' : 'Marca desfeita.', { desfazer: () => agComparecer(a, antes) });
-    consultaRefazer(a); agRender();
+    consultaRefazer(a); agRender(); hojeRender();
+  }).catch(() => rapida('Não consegui marcar.'));
+}
+// A mesma consulta pode estar em mais de uma lista (a de Hoje, a do calendário): a marca vale em todas.
+const agMesma = (a, muda) => [[a], AG.dados, AG.cal, AG.semLemb || []].forEach(l => l.forEach(x => { if (x.id === a.id) muda(x); }));
+// "Confirmou" (rxsync-sistema DEC-597, sql/361): a equipe falou com o paciente. Nada é mandado, e a assistente não pergunta de novo.
+function agPresenca(a, valor) {
+  d24('agenda_presenca', { id: a.id, valor }).then(r => {
+    if (!(r && r.ok)) { rapida('Não consegui marcar.'); agCarregar(); return; }
+    agMesma(a, x => { x.presenca_confirmada = valor; x.presenca_equipe = valor; });
+    rapida(valor ? 'Marcado: confirmou.' : 'Marca desfeita.', { desfazer: () => agPresenca(a, !valor) });
+    consultaRefazer(a); agRender(); hojeRender();
   }).catch(() => rapida('Não consegui marcar.'));
 }
 async function agCancelar(a) {
@@ -288,14 +309,22 @@ async function agCancelar(a) {
   if (sel) sel.addEventListener('change', () => { caixaOutro.hidden = sel.value !== 'outro'; });
   const textos = bloq ? ['O horário volta a ficar livre na agenda.'] : ['A consulta de ' + a.nome_paciente + ' é cancelada e o horário vira vaga: se a lista de espera estiver ligada, a assistente oferece a vaga ao próximo da fila.'];
   if (a.no_externo && a.externo_plataforma !== 'importacao') textos.push('Essa consulta também está no ' + (a.externo_plataforma === 'reservio' ? 'Reservio' : a.externo_plataforma) + ': cancele lá também.');
-  // Cancelar daqui não manda nada ao paciente (rxsync-sistema DEC-596): a janela diz, com o WhatsApp dele a um toque.
-  const avisar = !bloq && new Date(a.inicio).getTime() > Date.now();
-  if (avisar) textos.push('O paciente não é avisado por aqui: avise pelo WhatsApp ou por telefone.');
-  if (!(await confirmar({ titulo: bloq ? 'Desbloquear o horário?' : 'Cancelar a consulta?', texto: textos, botao: bloq ? 'Desbloquear' : 'Cancelar consulta', perigo: true,
-    extra: bloq ? null : [el('label', { class: 'campo', for: 'cancMotivo' }, el('span', { class: 'rot', text: 'Motivo (opcional)' }), sel), caixaOutro,
-      avisar && pacTel(a.telefone_paciente) ? el('a', { class: 'btn sec plena', id: 'cancZap', href: zap(a.telefone_paciente), target: '_blank', rel: 'noopener' }, icone('zap', 'p'), 'Abrir no WhatsApp') : null] }))) return;
+  // O aviso ao paciente (rxsync-sistema DEC-600): a caixa vem desmarcada, com o texto; sem ela, o motivo e o WhatsApp dele (DEC-596).
+  const futura = !bloq && new Date(a.inicio).getTime() > Date.now(), cx = el('input', { type: 'checkbox', id: 'cancAvisar' });
+  let previa = null;
+  const avisoBox = futura ? el('div', { id: 'cancAviso', 'aria-live': 'polite' }, el('p', { class: 'dica', text: 'Preparando o texto do aviso ao paciente…' })) : null;
+  const pediu = () => sel.value === 'paciente', podeAvisar = () => !!(previa && previa.pode_avisar) && !pediu();
+  const avisoMostra = () => { if (!previa) return;
+    trocar(avisoBox, podeAvisar() ? el('label', { class: 'marcar' }, cx, el('span', {}, el('b', { text: 'Avisar o paciente no WhatsApp' }), el('br'), el('span', { class: 'dica', text: 'Sai em 1 minuto: “' + previa.texto + '”' })))
+      : [el('p', { class: 'dica', text: 'O paciente não é avisado por aqui' + (pediu() ? '.' : ': ' + (previa.motivo || 'avise pelo WhatsApp ou por telefone.')) }),
+        !pediu() && pacTel(a.telefone_paciente) ? el('a', { class: 'btn sec plena', id: 'cancZap', href: zap(a.telefone_paciente), target: '_blank', rel: 'noopener' }, icone('zap', 'p'), 'Abrir no WhatsApp') : null]); };
+  if (futura) { sel.addEventListener('change', avisoMostra);
+    d24('agenda_aviso_previa', { id: a.id, cancelar: true }).then(p => { previa = p && typeof p === 'object' ? p : {}; }).catch(() => { previa = {}; }).then(avisoMostra); }
+  if (!(await confirmar({ titulo: bloq ? 'Desbloquear o horário?' : 'Cancelar a consulta?', texto: textos, botao: bloq ? 'Desbloquear' : 'Cancelar consulta', nao: 'Voltar', perigo: true,
+    extra: bloq ? null : [el('label', { class: 'campo', for: 'cancMotivo' }, el('span', { class: 'rot', text: 'Motivo (opcional)' }), sel), caixaOutro, avisoBox] }))) return;
   const motivo = sel && sel.value ? { motivo: sel.value, ...(sel.value === 'outro' ? { motivo_outro: outro.value.trim().slice(0, 100) } : {}) } : {};
-  d24('agenda_cancelar', { id: a.id, ...motivo }).then(r => { rsvAviso(r, bloq ? 'Horário desbloqueado.' : 'Consulta cancelada.'); consultaFechar(a); agCarregar(); }).catch(() => rapida('Não consegui cancelar.'));
+  if (podeAvisar() && cx.checked) motivo.avisar_paciente = true;
+  d24('agenda_cancelar', { id: a.id, ...motivo }).then(r => { rsvAviso(r, bloq ? 'Horário desbloqueado.' : 'Consulta cancelada.' + (r && r.aviso_paciente && r.aviso_paciente.agendado ? ' O paciente recebe o aviso em 1 minuto.' : '')); consultaFechar(a); agCarregar(); }).catch(() => rapida('Não consegui cancelar.'));
 }
 // Desmarcar "vista" (S10): a consulta volta a aparecer como nova em Hoje e no filtro Novas; fecha a consulta, porque abrir de
 // novo marca como vista (decisão 8).
@@ -320,16 +349,18 @@ async function agExcluir(a) {
 }
 // ---------------------------------------------------------------- nova consulta e remarcar (folha H): data, horário e duração (o fim é calculado)
 const duracaoPadrao = () => { const v = parseInt(VAL.duracao_padrao_min, 10); return v > 0 ? v : 30; };
-function consultaNova() { consultaForm(null); }
+function consultaNova(pre) { consultaForm(null, pre); }
 // O que o Reservio respondeu (DEC-173): "Lançada também no Reservio", "Cancele também no Reservio"… fica mais tempo na tela.
 const rsvAviso = (r, padrao, frente) => r && r.aviso_reservio ? rapida((frente || '') + r.aviso_reservio, { ms: 9000 }) : rapida((frente || '') + padrao);
-function consultaForm(a) {
+// pre (rxsync-sistema DEC-599): o que já se sabe da consulta nova: inicio (o toque no calendário), nome e telefone (a ficha do paciente).
+function consultaForm(a, pre) {
+  pre = pre || {};
   const bloq = a && ehBloqueio(a);
-  const iniPadrao = a ? paraInput(a.inicio) : (AG.visao === 'dia' || AG.visao === 'semana' ? chave(calRef) : chave(hojeLocal())) + 'T09:00';
+  const iniPadrao = a ? paraInput(a.inicio) : pre.inicio || (AG.visao === 'dia' || AG.visao === 'semana' ? chave(calRef) : chave(hojeLocal()));
   const durA = a ? Math.max(5, Math.round((new Date(a.fim) - new Date(a.inicio)) / 60000)) : duracaoPadrao();
   const campo = (rot, i, dica) => el('div', { class: 'campo' }, el('label', { for: i.id, text: rot }), i, dica ? el('p', { class: 'dica', text: dica }) : null);
-  const nome = el('input', { class: 'entrada', id: 'agfNome', type: 'text', maxlength: '120', value: a && !bloq ? a.nome_paciente : '', autocomplete: 'off', autocapitalize: 'words' });
-  const tel = el('input', { class: 'entrada', id: 'agfTel', type: 'tel', inputmode: 'tel', maxlength: '30', value: a && !bloq ? a.telefone_paciente : '', autocomplete: 'off' });
+  const nome = el('input', { class: 'entrada', id: 'agfNome', type: 'text', maxlength: '120', value: a && !bloq ? a.nome_paciente : pre.nome || '', autocomplete: 'off', autocapitalize: 'words' });
+  const tel = el('input', { class: 'entrada', id: 'agfTel', type: 'tel', inputmode: 'tel', maxlength: '30', value: a && !bloq ? a.telefone_paciente : pre.telefone || '', autocomplete: 'off' });
   const serv = el('input', { class: 'entrada', id: 'agfServ', type: 'text', maxlength: '120', value: a ? a.servico : '' });
   const data = el('input', { class: 'entrada', id: 'agfData', type: 'date', value: iniPadrao.slice(0, 10) });
   const hora = el('input', { class: 'entrada', id: 'agfHora', type: 'time', value: iniPadrao.slice(11, 16) });
@@ -341,9 +372,9 @@ function consultaForm(a) {
   // Médico e tipo (Gestão): no modo médicos a consulta exige médico; "Sem médico" só vale para bloqueio.
   let medSel = null, tipoSel = null, tipoCampo = null;
   if (!sem('medicos') && (MED.dados.some(m => m.ativo) || (a && a.medico_id))) {
-    medSel = el('select', { class: 'entrada', id: 'agfMed' }, el('option', { value: '', text: MED.modo ? 'Sem médico (só para bloqueio)' : 'Sem médico (vale para todos)' }),
+    medSel = el('select', { class: 'entrada', id: 'agfMed' }, el('option', { value: '', text: MED.modo ? (a ? 'Sem médico (só para bloqueio)' : 'Escolha o médico') : 'Sem médico (vale para todos)' }),
       MED.dados.filter(m => m.ativo || (a && String(a.medico_id) === String(m.id))).map(m => el('option', { value: String(m.id), text: m.nome + (m.ativo ? '' : ' (removido)') })));
-    medSel.value = a && a.medico_id ? String(a.medico_id) : (!a && MED.modo && MED.filtro ? MED.filtro : '');
+    medSel.value = a && a.medico_id ? String(a.medico_id) : (!a && MED.modo ? MED.filtro || (MED.dados.filter(m => m.ativo).length === 1 ? String(MED.dados.find(m => m.ativo).id) : '') : '');
     tipoSel = el('select', { class: 'entrada', id: 'agfTipo' });
     tipoCampo = campo('Tipo de consulta', tipoSel);
     const tipoAntigo = a && a.tipo_consulta_id ? String(a.tipo_consulta_id) : '';
@@ -406,6 +437,30 @@ function consultaForm(a) {
     if (medSel) medSel.addEventListener('change', () => manterMarcar(false));
     if (tipoSel) tipoSel.addEventListener('change', () => manterMarcar(false));
   }
+  // Consulta nova (rxsync-sistema DEC-599): o paciente aparece ao digitar, e o dia mostra os horários livres, a um toque.
+  const sug = el('div', { id: 'agfSug', 'aria-live': 'polite' }), livBox = el('div', { class: 'campo', id: 'agfLivres', 'aria-live': 'polite' });
+  if (!a) {
+    let tm = null, vez = 0;
+    const sugMostrar = l => trocar(sug, l.length ? el('div', { class: 'lista' }, l.slice(0, 4).map(p => el('button', { class: 'linha', type: 'button', onclick: () => { vez++; nome.value = p.nome; tel.value = pacTel(p.telefone); trocar(sug); (medSel && !medSel.value ? medSel : data).focus(); } },
+      el('span', { class: 'tx' }, el('span', { class: 't1', text: p.nome }), el('span', { class: 't2', text: pacTel(p.telefone) || 'sem telefone' }))))) : null);
+    const sugBuscar = i => { const v = i.value.trim(), n = ++vez, dig = v.replace(/\D/g, ''); clearTimeout(tm); if (i === tel ? dig.length < 4 : v.length < 2) return trocar(sug);
+      if (sem('pacientes')) { const vistos = {}; return sugMostrar(AG.dados.filter(x => !ehBloqueio(x) && (i === tel ? pacDig(x.telefone_paciente).includes(pacDig(v)) : semAcento(x.nome_paciente).includes(semAcento(v))))
+        .map(x => ({ nome: x.nome_paciente, telefone: x.telefone_paciente })).filter(p => { const k = semAcento(p.nome) + pacDig(p.telefone); return vistos[k] ? false : (vistos[k] = true); })); }
+      tm = setTimeout(() => p24('paciente_listar', { busca: i === tel ? pacDig(v) : v, filtro: 'todos', pagina: 0 }).then(d => { if (n === vez) sugMostrar(d.pacientes || []); }).catch(() => {}), 300); };
+    [nome, tel].forEach(i => i.addEventListener('input', () => sugBuscar(i)));
+  }
+  let livVez = 0, livTm = null;
+  const livMarcar = () => livBox.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.textContent === hora.value)));
+  const livCarregar = () => { clearTimeout(livTm); livTm = setTimeout(() => {
+    const n = ++livVez, m = parseInt(dur.value, 10); if (!data.value || !(m >= 5)) return trocar(livBox);
+    if (MED.modo && medSel && !medSel.value) return trocar(livBox, el('p', { class: 'dica', text: 'Escolha o médico para ver os horários livres.' }));
+    d24('agenda_livres', { medico_id: medSel ? medSel.value : '', minutos: m, de: data.value, ate: data.value }).then(r => { if (n !== livVez) return;
+      if (!r || r.reservio || !r.livres) return trocar(livBox);
+      let ate = 0; const l = r.livres.filter(h => { const s = minDia(h.inicio); if (s < ate) return false; ate = s + m; return true; });
+      trocar(livBox, el('p', { class: 'rot', text: 'Horários livres' }), l.length ? el('div', { class: 'filtros livres' }, l.map(h => el('button', { type: 'button', text: hhmm(minDia(h.inicio)), onclick: () => { hora.value = hhmm(minDia(h.inicio)); atualizarFim(); livMarcar(); } })))
+        : el('p', { class: 'dica', text: 'Nenhum horário livre neste dia. Escolha outro dia.' })); livMarcar();
+    }).catch(() => { if (n === livVez) trocar(livBox); }); }, 150); };
+  if (!a && !rsv) { [data, dur].forEach(i => i.addEventListener('input', livCarregar)); hora.addEventListener('input', livMarcar); [medSel, tipoSel].forEach(i => i && i.addEventListener('change', livCarregar)); }
   // Link de pagamento (DEC-099): na nova consulta, a opção sempre desmarcada ao abrir.
   const linkCb = !a ? el('input', { type: 'checkbox', id: 'agEnviarLink' }) : null;
   const linkLbl = linkCb ? el('label', { class: 'marcar' }, linkCb, el('span', { text: 'Enviar link de pagamento ao paciente' })) : null;
@@ -416,13 +471,13 @@ function consultaForm(a) {
   const erro = el('div', { 'aria-live': 'polite' });
   const salvar = el('button', { class: 'btn pri', type: 'button', id: 'agfSalvar', text: 'Salvar' });
   const f = folha(a ? (bloq ? 'Editar bloqueio' : 'Remarcar') : 'Nova consulta', el('div', { class: 'form', id: 'agForm' },
-    bloq ? null : campo('Nome do paciente', nome), bloq ? null : campo('Telefone com DDD', tel), bloq || rsv ? null : campo('Serviço', serv),
+    bloq ? null : campo('Nome do paciente', nome), bloq ? null : campo('Telefone com DDD', tel), a ? null : sug, bloq || rsv ? null : campo('Serviço', serv),
     medSel ? campo('Médico', medSel) : null, tipoCampo, rsv ? campo('Serviço (do Reservio)', rsvSel) : null,
     rsv ? [campo('Dia', data), el('div', { class: 'campo' }, el('p', { class: 'rot', text: 'Horários livres no Reservio' }), manterBtn, rsvLista)]
-      : [el('div', { class: 'duas-col' }, campo('Data', data), campo('Horário', hora)), campo('Duração (minutos)', dur), fimTxt],
+      : [el('div', { class: 'duas-col' }, campo('Data', data), campo('Horário', hora)), a ? null : livBox, campo('Duração (minutos)', dur), fimTxt],
     campo(bloq ? 'Motivo' : 'Observações', obs), linkLbl, rsv ? null : forcaLbl, erro), { pe: [btn('Cancelar', () => f.fechar(), 'sec'), salvar], foco: bloq ? '#agfData' : '#agfNome' });
   atualizarFim();
-  if (rsv) rsvCarregar();
+  if (rsv) rsvCarregar(); else if (!a) livCarregar();
   salvar.addEventListener('click', async () => {
     trocar(erro);
     if (rsv && !manter && !rsvSel.value) { trocar(erro, aviso('perigo', 'Escolha o serviço do Reservio.')); rsvSel.focus(); return; }
@@ -590,7 +645,9 @@ function calGrade(dias) {
   const horas = el('div', { class: 'cal-horas' }); horas.style.height = alt + 'px';
   for (let m = ini; m < fim; m += 60) { const s = el('span', { text: hhmm(m) }); s.style.top = ((m - ini) / 60 * PX + 2) + 'px'; horas.append(s); }
   const corpo = el('div', { class: 'cal-corpo' }, horas, dias.map(d => {
-    const col = el('div', { class: 'cal-col' }); col.style.height = alt + 'px'; col._d = chave(d); col._ini = ini; col._fim = fim;
+    // Tocar num horário vazio abre a consulta nova com o dia e a hora (rxsync-sistema DEC-599); o botão "Nova consulta" faz o mesmo pelo teclado.
+    const col = el('div', { class: 'cal-col', onclick: e => { if (e.target.closest('.cal-ev') || Date.now() - ARR.fim < 400) return;
+      const ini0 = chave(d) + 'T' + hhmm(ini + Math.floor((e.clientY - col.getBoundingClientRect().top) / PX * 2) * 30); if (new Date(isoLocal(ini0)) > new Date()) consultaNova({ inicio: ini0 }); } }); col.style.height = alt + 'px'; col._d = chave(d); col._ini = ini; col._fim = fim;
     if (!gv.length) col.classList.add('livre-tudo');
     gv.filter(g => g.dia === d.getUTCDay()).forEach(g => { const b = el('div', { class: 'livre' }); b.style.top = px(hm(g.inicio)); b.style.height = ((hm(g.fim) - hm(g.inicio)) / 60 * PX) + 'px'; col.append(b); });
     for (let m = ini; m < fim; m += 60) { const ln = el('div', { class: 'lh' }); ln.style.top = px(m); col.append(ln); }

@@ -230,6 +230,11 @@ function abaGeral(c, x) {
         el('span', { class: 'bola' }, icone(feito ? 'ok' : 'relogio', 'p')), el('div', {}, el('div', { class: 'forte', text: t }), el('div', { class: 'mudo peq', text: s }))))))),
       cartao('Uso do mês', null, corpo(x.uso_30d && x.uso_30d.length ? grafBarras(x.uso_30d.map(u => ({ r: diaCurto(u.dia), v: (u.recebidas || 0) + (u.enviadas || 0) })), 'Mensagens por dia (30 dias)') : vazio('Sem mensagens nos últimos 30 dias.', 'uso'),
         el('div', { class: 'mt' }, dados([['Franquia', x.limites && x.limites.franquia_mensagens ? fmtNum(x.limites.franquia_mensagens) : '5.000 (padrão)'], ['Limitar na franquia', String((x.limites && x.limites.limitar_franquia) || '').toUpperCase() === 'SIM' ? 'Sim' : 'Não']]))))),
+    // rxsync-sistema DEC-604: os sinais de uso, só na clínica que é cliente e está no ar há 14 dias ou mais.
+    x.sinais ? cartao('A clínica está usando?', x.sinais.consultas_cairam || x.sinais.sem_entrar || x.sinais.whatsapp_fora_desde ? etq('vale uma conversa', 'atencao') : etq('em dia', 'ok'), corpo(dados([
+      ['Última entrada no painel', x.sinais.entrou_em ? fmtHora(x.sinais.entrou_em) + (x.sinais.sem_entrar ? ` · há ${fmtNum(x.sinais.dias_sem_entrar)} dias` : '') : 'Ninguém entrou ainda'],
+      ['Consultas marcadas em 14 dias', `${fmtNum(x.sinais.consultas)} · nos 14 dias de antes, ${fmtNum(x.sinais.consultas_antes)}`],
+      ['WhatsApp', x.sinais.whatsapp_fora_desde ? 'Fora do ar desde ' + fmtHora(x.sinais.whatsapp_fora_desde) : 'Conectado']]))) : null,
     cartao('Integrações', null, corpo(dados([['WhatsApp', x.whatsapp ? maiuscula(`${x.whatsapp.estado === 'open' ? 'conectado' : x.whatsapp.motivo === 'whatsapp' ? 'desconectado pelo WhatsApp, precisa reconectar' : x.whatsapp.estado} (desde ${fmtHora(x.whatsapp.desde)})`) : 'Não vigiado'],
       ['Agenda externa', integ ? `${maiuscula(integ.plataforma)} · ${integ.ativo ? 'ligada' : 'desligada'}${integ.ultimo_erro ? ' · erro: ' + integ.ultimo_erro : ''}` : '—'],
       ['Médicos ativos', fmtNum(x.medicos_ativos)], ['Chaves da API ativas', fmtNum(x.chaves_api_ativas)],

@@ -125,7 +125,7 @@ function pacFichaRender(d) {
       el('div', { class: 'etqs' }, etq(p.paciente_id, ''), pacOrigem(p) ? etq(pacOrigem(p), '') : null))),
     !p.conversou_em ? aviso('atencao', 'Ainda não conversou no WhatsApp: não recebe mensagens automáticas até escrever para a clínica.') : null,
     p.nao_contatar_em ? aviso('perigo', 'Pediu para não receber avisos de retorno, convites para voltar nem o convite do Google (desde ' + fmtDia(p.nao_contatar_em) + '). Os lembretes de consultas marcadas continuam.') : null,
-    el('div', { class: 'acoes-rapidas' }, btn('Editar', () => pacForm(p), 'sec', 'notas'), btn('Juntar com outro', () => pacJuntarBuscar(p), 'sec', 'duplicados'),
+    el('div', { class: 'acoes-rapidas' }, btn('Nova consulta', () => consultaNova({ nome: p.nome, telefone: pacTel(p.telefone) }), 'sec', 'soma'), btn('Editar', () => pacForm(p), 'sec', 'notas'),
       el('a', { class: 'btn sec', href: zap(p.telefone), target: '_blank', rel: 'noopener' }, icone('zap', 'p'), 'WhatsApp')),
     el('div', { class: 'cartao bloco' }, el('dl', { class: 'dados' }, [['Telefone', pacTel(p.telefone)], ['E-mail', p.email], ['Nascimento', pacNasc(p.data_nascimento)], ['Última consulta', d.ultima_consulta ? fmtDia(d.ultima_consulta) : ''],
       ['Observação', p.observacao], ['No cadastro desde', fmtDia(p.criado_em)]].map(([k, v]) => [el('dt', { text: k }), el('dd', { text: v || '—' })]))),
@@ -136,6 +136,7 @@ function pacFichaRender(d) {
     el('div', { class: 'cartao campos bloco' }, el('div', { class: 'chave-linha' }, el('div', { class: 'tx' }, el('div', { class: 't1', text: 'Avisos que a clínica inicia' }),
       el('p', { class: 'dica', text: p.nao_contatar_em ? 'Não recebe avisos de retorno, convites para voltar nem o convite do Google.' : 'Recebe os avisos de retorno, os convites para voltar e o convite do Google, quando ligados.' })),
       btn(p.nao_contatar_em ? 'Voltar a contatar' : 'Marcar como não contatar', () => pacNaoContatar(p), 'sec'))),
+    el('p', { class: 'bloco' }, btn('Juntar com outro', () => pacJuntarBuscar(p), 'fant', 'duplicados')),
     el('div', { class: 'perigo-zona', id: 'pacAcaoArea' }, el('p', { class: 'legenda', text: 'Excluir a pedido do paciente (LGPD)' }), btn('Excluir paciente', () => pacExcluir(p), 'perigo-sec plena')));
   PAC.aviso = null;
 }

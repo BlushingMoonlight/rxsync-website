@@ -253,7 +253,7 @@ function zapBlocoRender() {
   if (fase === 'nunca') {
     trocar(ZAP_EL, h, el('div', { class: 'cartao pad' },
       el('p', { class: 'tit-bloco' }, el('span', { class: 'ponto' }), 'Falta conectar o WhatsApp ', el('span', { class: 'etq', text: 'Não conectado' })),
-      el('p', { class: 'mudo', text: PRIM_LANCAR ? 'Lance antes as consultas já marcadas, em Agenda › Nova consulta: a assistente oferece só os horários livres no painel. Quando terminar, conecte o WhatsApp e ela começa a responder os pacientes.'
+      el('p', { class: 'mudo', text: PRIM_LANCAR ? 'Terminou de lançar as consultas já marcadas? Conecte o WhatsApp, e a assistente começa a responder os pacientes.'
         : 'A assistente começa a responder os pacientes assim que o WhatsApp da clínica conectar. Enquanto isso, dá para conversar com ela no teste.' }),
       el('div', { class: 'zap-acoes' }, dono ? btn('Conectar o WhatsApp', () => zapIniciar(), 'pri', null, { id: 'btnZapConectar' }) : null,
         btn('Testar a assistente', () => testar(), 'sec')),
@@ -414,7 +414,7 @@ function comoChamar() {
     el('p', { text: 'Pelo WhatsApp da clínica, ele só responde à mensagem que começa com ' + (n ? '“' + n + '” ou “assistente”' : '“assistente”') + ', por texto ou áudio. Exemplo: “' + ex + ', como está a agenda de amanhã?”' }),
     el('p', { text: 'Se ele perguntar algo, responda logo em seguida, em até 10 minutos, sem repetir o nome. Para encerrar, escreva “pare”.' }),
     maisSobre('Mensagens sem o nome', ['O resto ele ignora: esses números podem conversar com a clínica sem receber resposta dele e sem gastar as perguntas do dia. O áudio é transcrito para saber se ele foi chamado.']),
-    el('p', { class: 'dica', text: n ? 'O nome é o da “Primeira mensagem” da clínica.' : 'Para chamar por um nome, escreva na “Primeira mensagem” algo como “Aqui é a Rúbia, assistente virtual da clínica”.' }),
+    el('p', { class: 'dica', text: n ? 'O nome é o da “Primeira mensagem” da clínica.' : 'Para chamar por um nome, escreva na “Primeira mensagem” algo como “Aqui é a Rúbia, do atendimento automático da clínica”.' }),
     el('button', { class: 'link', type: 'button', 'data-ir': 'assistente/conversa', text: 'Assistente › Jeito de conversar' }));
 }
 function comoChamarPor() {

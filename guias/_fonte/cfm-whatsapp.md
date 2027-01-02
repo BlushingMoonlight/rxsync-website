@@ -132,7 +132,7 @@ Dado de saúde é dado pessoal sensível pela Lei Geral de Proteção de Dados (
 :::
 
 :::na-rxsync
-Na RXSync, a assistente atende no número da clínica e cuida só do administrativo: marca, remarca, desmarca e confirma consultas e informa valores, convênios e horários. Ela não diagnostica nem indica tratamento. Na primeira mensagem, ela se apresenta como assistente virtual da clínica. Quando o paciente pede uma pessoa ou fala de urgência, ela passa a conversa para a equipe, que recebe um aviso, e fica quieta quando alguém da equipe responde. Isso é o que a ferramenta faz; não é um aval do CFM nem de um conselho regional.
+Na RXSync, a assistente atende no número da clínica e cuida só do administrativo: marca, remarca, desmarca e confirma consultas e informa valores, convênios e horários. Ela não diagnostica nem indica tratamento. Na primeira mensagem, ela avisa que é o atendimento automático da clínica. Quando o paciente pede uma pessoa ou fala de urgência, ela passa a conversa para a equipe, que recebe um aviso, e fica quieta quando alguém da equipe responde. Isso é o que a ferramenta faz; não é um aval do CFM nem de um conselho regional.
 :::
 
 :::perguntas

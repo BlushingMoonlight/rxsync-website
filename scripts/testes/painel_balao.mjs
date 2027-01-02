@@ -59,7 +59,7 @@ async function abrir(plano, largura, op = {}) {
 const chat = page => page.locator('#painelChat');
 
 // 7. como chamar no WhatsApp
-for (const [saudacao, nome] of [['Oi! Aqui é a Rúbia, assistente virtual da Clínica Balão.', 'Rúbia'], ['Olá! Aqui é a assistente virtual da Clínica Balão.', ''], ['Aqui é a Balão, tudo bem?', ''], ['Sou a Clínica Balão.', '']]) {
+for (const [saudacao, nome] of [['Oi! Aqui é a Rúbia, assistente virtual da Clínica Balão.', 'Rúbia'], ['Olá! Aqui é a assistente virtual da Clínica Balão.', ''], ['Oi! Aqui é a Rúbia, do atendimento automático da Clínica Balão.', 'Rúbia'], ['Olá! Aqui é o atendimento automático da Clínica Balão.', ''], ['Aqui é a Balão, tudo bem?', ''], ['Sou a Clínica Balão.', '']]) {
   const { page, ctx } = await abrir('Gestão', 390, { visto: true, rota: 'conta/gestao', saudacao });
   const c = page.locator('#comoChamar'); await c.waitFor();
   const t = await c.textContent(), ex = nome || 'Assistente';

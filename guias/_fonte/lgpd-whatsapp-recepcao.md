@@ -91,7 +91,7 @@ O controlador comunica à ANPD e ao titular o incidente de segurança que possa 
 Para a pequena empresa, a ANPD dá prazo em dobro em alguns pontos, como os pedidos dos titulares e a comunicação de incidente, mas o uso de dados sensíveis é um dos critérios que podem tirar o regime simplificado ([fonte: Resolução CD/ANPD nº 2/2022, art. 4º e art. 14](https://www.gov.br/anpd/pt-br/acesso-a-informacao/institucional/atos-normativos/regulamentacoes_anpd/resolucao-cd-anpd-no-2-de-27-de-janeiro-de-2022)). Se é o caso da clínica, quem cuida da LGPD dela avalia.
 
 :::na-rxsync
-Na RXSync, a clínica é a controladora e a RXSync, a operadora; as outras empresas que tratam os dados estão listadas nos Termos de Uso. A assistente se apresenta como assistente virtual na primeira mensagem e indica a política de privacidade da clínica, quando ela informa. O dono e as pessoas da equipe entram no painel cada um com a própria conta. A clínica baixa a agenda e os pacientes em planilha quando quiser e, no fim do contrato, pode receber as conversas, a agenda e os pacientes por e-mail.
+Na RXSync, a clínica é a controladora e a RXSync, a operadora; as outras empresas que tratam os dados estão listadas nos Termos de Uso. A assistente avisa na primeira mensagem que é o atendimento automático da clínica e indica a política de privacidade da clínica, quando ela informa. O dono e as pessoas da equipe entram no painel cada um com a própria conta. A clínica baixa a agenda e os pacientes em planilha quando quiser e, no fim do contrato, pode receber as conversas, a agenda e os pacientes por e-mail.
 :::
 
 :::perguntas

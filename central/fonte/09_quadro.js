@@ -19,11 +19,14 @@ const qMotivo = k => k === 'nao_e_o_publico' ? 'Não é o público' : crmNome(CR
 const Q_SELO = { teste_acabou: ['Teste acabou', 'atencao'], falta_pagar: ['Falta pagar', 'atencao'], falta_conectar: ['Falta conectar', 'atencao'], pausada: ['Pausada', 'atencao'], congelada: ['Congelada', 'info'], suspensa: ['Suspensa', 'perigo'], voltou: ['Voltou a escrever', 'atencao'] };
 // Quem saiu do teste sem pagar (rxsync-sistema DEC-504): o que houve, com o dia, e até onde chegou.
 const Q_SAIU = { apagou_conta: 'Apagou a conta', teste_acabou: 'Teste acabou', cancelou: 'Conta encerrada' }, Q_ATE = { conta: 'Só criou a conta', cadastro: 'Preencheu o cadastro', whatsapp: 'Parou no WhatsApp', no_ar: 'Ficou no ar' };
+// A conta que ainda não conectou (rxsync-sistema DEC-582): em que passo do começo ela está.
+const Q_PAROU = { ...Q_ATE, agenda: 'Parou na agenda', codigo: 'Viu o código' };
 const qSaida = l => (l.selos || []).find(s => s && s.ate_onde), qDesde = em => Math.max(0, Math.round((new Date(hojeISO() + 'T12:00:00') - new Date(crmDia(em) + 'T12:00:00')) / 86400000));
 function qSelo(s) {
   const c = typeof s === 'string' ? s : s.codigo, em = crmDia(s.em);
   if (s.ate_onde) return [(Q_SAIU[c] || 'Saiu') + (em ? (c === 'teste_acabou' ? ' ' : ' em ') + diaCurto(em) : ''), c === 'apagou_conta' ? 'perigo' : 'atencao'];
   if (c === 'teste_fim' && em) { const n = Math.round((new Date(em + 'T12:00:00') - new Date(hojeISO() + 'T12:00:00')) / 86400000); return n < 0 ? Q_SELO.teste_acabou : n < 2 ? ['Acaba ' + (n ? 'amanhã' : 'hoje'), 'atencao'] : ['Faltam ' + n + ' dias', 'info']; }
+  if (c === 'parou') return [Q_PAROU[s.onde] || 'Não conectou', 'info'];
   if (/^sai/.test(c)) return ['Sai' + (em ? ' em ' + diaCurto(em) : 'ndo'), 'atencao'];
   return Q_SELO[c] || [crmNome({}, c), ''];
 }

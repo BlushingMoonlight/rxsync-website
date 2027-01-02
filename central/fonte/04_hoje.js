@@ -53,6 +53,7 @@ function listaAvisos(avisos, comClinica) {
     el('div', { class: 'cresce' }, el('div', { class: 't1', text: rotuloTipo(a.tipo) }), el('div', { class: 't2', text: fmtHora(a.recebido_em) + (comClinica && a.cliente_id ? ' · ' + (a.nome || a.cliente_id) : '') })),
     el('div', { class: 'direita' }, etq(a.categoria || '—', '', true))))));
 }
+const semEntrar = x => x.entrou_em ? `Ninguém entra no painel há ${fmtNum(x.dias_sem_entrar)} dias` : 'Ninguém entrou no painel ainda';
 const nomeCli = x => x.nome || x.cliente_id || '—';
 
 TELAS.hoje = async c => {
@@ -90,6 +91,9 @@ TELAS.hoje = async c => {
   } else if (crm) { if (esperam) add('atencao', pl(esperam, 'lead espera você', 'leads esperam você'), 'Responder, ligar ou marcar a próxima ação', 'leads'); }
   else if (p.leads_24h) add('atencao', pl(p.leads_24h, 'lead sem resposta há mais de 24 horas', 'leads sem resposta há mais de 24 horas'), 'Toque para responder', 'leads');
   if (!crm && (p.leads_sem_resposta || 0) > (p.leads_24h || 0)) add('info', pl(p.leads_sem_resposta - (p.leads_24h || 0), 'lead novo sem resposta', 'leads novos sem resposta'), 'Toque para ver', 'leads');
+  // rxsync-sistema DEC-604: a clínica que está parando de usar. A queda nas consultas pede atenção; só não entrar no painel é informação.
+  for (const x of p.clinicas_parando || []) add(x.consultas_cairam ? 'atencao' : 'info', x.consultas_cairam ? `Consultas marcadas: de ${fmtNum(x.consultas_antes)} para ${fmtNum(x.consultas)}` : semEntrar(x),
+    nomeCli(x) + (x.consultas_cairam ? ' · em 14 dias' + (x.sem_entrar ? ' · ' + semEntrar(x).toLowerCase() : '') : ''), 'clientes/' + encodeURIComponent(x.cliente_id));
   if (novo) est.contadores.clientes = cliPrecisam;
   est.contadores.leads = novo ? precisam : crm ? esperam : p.leads_sem_resposta || 0;
   est.contadores.hoje = pend.filter(x => x.prior !== 'info').length || 0;

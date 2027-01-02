@@ -11,6 +11,7 @@
   "https://rxsync.com.br/guias/agendamento-pelo-whatsapp/",
   "https://rxsync.com.br/guias/calculadora-faltas/",
   "https://rxsync.com.br/guias/cfm-whatsapp/",
+  "https://rxsync.com.br/guias/comparar-secretarias-ia/",
   "https://rxsync.com.br/guias/confirmacao-de-consulta/",
   "https://rxsync.com.br/guias/escolher-sistema-whatsapp/",
   "https://rxsync.com.br/guias/ia-whatsapp-clinica-cfm/",
@@ -125,7 +126,7 @@
      "/assets/icones/rxsync-192.png 40x40 alt=\"\""
     ]
    },
-   "pesoKB": 443.2
+   "pesoKB": 448.3
   },
   "conectar.html": {
    "seo": {
@@ -191,7 +192,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 56.1
+   "pesoKB": 56.3
   },
   "contratar.html": {
    "seo": {
@@ -233,7 +234,7 @@
     ],
     "imagens": []
    },
-   "pesoKB": 93.8
+   "pesoKB": 94.5
   },
   "guias/agenda-de-pacientes/index.html": {
    "seo": {
@@ -383,7 +384,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 107
+   "pesoKB": 107.4
   },
   "guias/agendamento-pelo-whatsapp/index.html": {
    "seo": {
@@ -518,7 +519,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 99.9
+   "pesoKB": 100.3
   },
   "guias/calculadora-faltas/index.html": {
    "seo": {
@@ -662,7 +663,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 99.9
+   "pesoKB": 100.3
   },
   "guias/cfm-whatsapp/index.html": {
    "seo": {
@@ -810,7 +811,144 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 111.5
+   "pesoKB": 111.9
+  },
+  "guias/comparar-secretarias-ia/index.html": {
+   "seo": {
+    "titulo": "Secretária virtual com IA: preços de 10 empresas | RXSync",
+    "descricao": "Secretária virtual com IA para clínicas: preço, implantação, teste, WhatsApp oficial ou QR Code, Google Agenda e fidelidade de 10 empresas, com fonte.",
+    "canonical": "https://rxsync.com.br/guias/comparar-secretarias-ia/",
+    "robots": "index, follow",
+    "og": {
+     "og:type": "article",
+     "og:site_name": "RXSync",
+     "og:url": "https://rxsync.com.br/guias/comparar-secretarias-ia/",
+     "og:title": "Secretária virtual com IA para clínicas: preços e diferenças de 10 empresas",
+     "og:description": "Secretária virtual com IA para clínicas: preço, implantação, teste, WhatsApp oficial ou QR Code, Google Agenda e fidelidade de 10 empresas, com fonte.",
+     "og:image": "https://rxsync.com.br/assets/og-rxsync.png",
+     "og:image:width": "1200",
+     "og:image:height": "630",
+     "og:image:alt": "RXSync: a assistente da clínica que responde e marca consultas no WhatsApp, 24 horas",
+     "og:locale": "pt_BR",
+     "twitter:card": "summary_large_image",
+     "twitter:title": "Secretária virtual com IA para clínicas: preços e diferenças de 10 empresas",
+     "twitter:description": "Secretária virtual com IA para clínicas: preço, implantação, teste, WhatsApp oficial ou QR Code, Google Agenda e fidelidade de 10 empresas, com fonte.",
+     "twitter:image": "https://rxsync.com.br/assets/og-rxsync.png"
+    },
+    "dados": [
+     {
+      "@context": "https://schema.org",
+      "@graph": [
+       {
+        "@type": "Article",
+        "headline": "Secretária virtual com IA para clínicas: preços e diferenças de 10 empresas",
+        "description": "Secretária virtual com IA para clínicas: preço, implantação, teste, WhatsApp oficial ou QR Code, Google Agenda e fidelidade de 10 empresas, com fonte.",
+        "datePublished": "2027-01-01",
+        "dateModified": "2027-01-01",
+        "inLanguage": "pt-BR",
+        "image": "https://rxsync.com.br/assets/og-rxsync.png",
+        "mainEntityOfPage": "https://rxsync.com.br/guias/comparar-secretarias-ia/",
+        "author": {
+         "@type": "Organization",
+         "name": "RXSync",
+         "url": "https://rxsync.com.br/"
+        },
+        "publisher": {
+         "@type": "Organization",
+         "name": "RXSync",
+         "url": "https://rxsync.com.br/",
+         "logo": {
+          "@type": "ImageObject",
+          "url": "https://rxsync.com.br/assets/icones/rxsync-512.png"
+         }
+        }
+       },
+       {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+         {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Guias",
+          "item": "https://rxsync.com.br/guias/"
+         },
+         {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Secretária virtual com IA para clínicas: preços e diferenças de 10 empresas",
+          "item": "https://rxsync.com.br/guias/comparar-secretarias-ia/"
+         }
+        ]
+       },
+       {
+        "@type": "FAQPage",
+        "mainEntity": [
+         {
+          "@type": "Question",
+          "name": "Quanto custa uma secretária virtual com IA para clínica?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Nas dez empresas desta página, o plano de entrada vai de R$ 149,90 a R$ 1.350 por mês (fonte: os sites das empresas, lidos em 01/01/2027). Algumas cobram também a implantação e as mensagens do WhatsApp."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "O que muda entre a conexão oficial do WhatsApp e o QR Code?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Na oficial, a empresa usa a plataforma da Meta, e parte das mensagens pode ser cobrada. No QR Code, o celular da clínica é ligado como no WhatsApp Web; não é a conexão oficial, e o WhatsApp pode restringir ou bloquear o número."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Quais empresas dizem que se ligam ao Google Agenda?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Nesta página, Sara, Singulare, SyntiaMed, Aplia, Secretária IA, GeraCare, Clinia e Avie. A RXSync não se liga ao Google Agenda; ela tem agenda própria e traz as consultas de lá por arquivo."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Por que esta comparação é feita pela RXSync?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "A RXSync é uma das dez empresas da página. Por isso cada dado dos concorrentes leva o link do site deles e a data da leitura, e há uma parte que diz quando a RXSync não é a escolha certa."
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "titulos": [
+     "h1: Secretária virtual com IA para clínicas: preços e diferenças de 10 empresas",
+     "h2: Como as empresas foram escolhidas",
+     "h2: Preço, implantação e teste",
+     "h2: WhatsApp, agenda e contrato",
+     "h2: Conexão oficial ou QR Code",
+     "h2: A agenda que a clínica já usa",
+     "h2: Quando a RXSync não é a escolha certa",
+     "h2: Quando vale testar a RXSync",
+     "h2: Perguntas frequentes",
+     "h3: Quanto custa uma secretária virtual com IA para clínica?",
+     "h3: O que muda entre a conexão oficial do WhatsApp e o QR Code?",
+     "h3: Quais empresas dizem que se ligam ao Google Agenda?",
+     "h3: Por que esta comparação é feita pela RXSync?",
+     "h2: Fontes",
+     "h2: Leia também",
+     "h2: Navegação",
+     "h2: Contato e legal"
+    ],
+    "marcas": [
+     "origem=topo",
+     "origem=guia-comparar-secretarias-ia",
+     "origem=guia-comparar-secretarias-ia"
+    ],
+    "eventos": [],
+    "ids": [],
+    "imagens": []
+   },
+   "pesoKB": 104.4
   },
   "guias/confirmacao-de-consulta/index.html": {
    "seo": {
@@ -951,7 +1089,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 104.6
+   "pesoKB": 105
   },
   "guias/escolher-sistema-whatsapp/index.html": {
    "seo": {
@@ -1096,7 +1234,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 100.8
+   "pesoKB": 101.3
   },
   "guias/ia-whatsapp-clinica-cfm/index.html": {
    "seo": {
@@ -1240,7 +1378,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 102.1
+   "pesoKB": 102.5
   },
   "guias/index.html": {
    "seo": {
@@ -1305,7 +1443,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 93.5
+   "pesoKB": 94.3
   },
   "guias/lembrete-de-consulta/index.html": {
    "seo": {
@@ -1452,7 +1590,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 105.7
+   "pesoKB": 106.1
   },
   "guias/lgpd-whatsapp-recepcao/index.html": {
    "seo": {
@@ -1597,7 +1735,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 103.9
+   "pesoKB": 104.3
   },
   "guias/lista-de-espera-e-encaixe/index.html": {
    "seo": {
@@ -1741,7 +1879,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 99.9
+   "pesoKB": 100.4
   },
   "guias/mensagens-prontas-recepcao/index.html": {
    "seo": {
@@ -1876,7 +2014,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 101
+   "pesoKB": 101.4
   },
   "guias/paciente-manda-audio/index.html": {
    "seo": {
@@ -2019,7 +2157,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 99.7
+   "pesoKB": 100.1
   },
   "guias/paciente-sem-resposta-whatsapp/index.html": {
    "seo": {
@@ -2154,7 +2292,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 101.8
+   "pesoKB": 102.2
   },
   "guias/reduzir-faltas-consultorio/index.html": {
    "seo": {
@@ -2299,7 +2437,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 102.2
+   "pesoKB": 102.6
   },
   "guias/secretaria-virtual/index.html": {
    "seo": {
@@ -2444,7 +2582,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 101.3
+   "pesoKB": 101.7
   },
   "guias/whatsapp-pessoal-e-da-clinica/index.html": {
    "seo": {
@@ -2578,12 +2716,12 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 99.8
+   "pesoKB": 100.2
   },
   "index.html": {
    "seo": {
     "titulo": "Secretária virtual com IA no WhatsApp para clínicas | RXSync",
-    "descricao": "Assistente virtual com IA que atende pacientes no WhatsApp 24h, marca consultas e manda lembretes. 7 dias grátis, sem cartão. A partir de R$&nbsp;299/mês.",
+    "descricao": "Assistente com IA que atende pacientes no WhatsApp 24h, marca consultas e manda lembretes. 7 dias grátis, sem cartão. A partir de R$&nbsp;299/mês.",
     "canonical": "https://rxsync.com.br/",
     "robots": "index, follow",
     "og": {
@@ -2591,7 +2729,7 @@
      "og:site_name": "RXSync",
      "og:url": "https://rxsync.com.br/",
      "og:title": "Sua clínica responde e marca consultas no WhatsApp, 24 horas",
-     "og:description": "Assistente virtual para clínicas e consultórios. Teste 7 dias grátis no WhatsApp da clínica, sem cartão.",
+     "og:description": "Assistente com IA para clínicas e consultórios. Teste 7 dias grátis no WhatsApp da clínica, sem cartão.",
      "og:image": "https://rxsync.com.br/assets/og-rxsync.png",
      "og:image:width": "1200",
      "og:image:height": "630",
@@ -2599,7 +2737,7 @@
      "og:locale": "pt_BR",
      "twitter:card": "summary_large_image",
      "twitter:title": "Sua clínica responde e marca consultas no WhatsApp, 24 horas",
-     "twitter:description": "Assistente virtual para clínicas e consultórios. Teste 7 dias grátis no WhatsApp da clínica, sem cartão.",
+     "twitter:description": "Assistente com IA para clínicas e consultórios. Teste 7 dias grátis no WhatsApp da clínica, sem cartão.",
      "twitter:image": "https://rxsync.com.br/assets/og-rxsync.png"
     },
     "dados": [
@@ -2641,13 +2779,13 @@
         "@id": "https://rxsync.com.br/#app",
         "name": "RXSync",
         "applicationCategory": "BusinessApplication",
-        "applicationSubCategory": "Assistente virtual de atendimento e agendamento pelo WhatsApp para clínicas",
+        "applicationSubCategory": "Assistente com IA de atendimento e agendamento pelo WhatsApp para clínicas",
         "operatingSystem": "Web",
         "inLanguage": "pt-BR",
         "publisher": {
          "@id": "https://rxsync.com.br/#organizacao"
         },
-        "description": "Assistente virtual com IA que atende os pacientes da clínica pelo WhatsApp 24 horas, marca e remarca consultas na agenda inclusa e envia lembretes com confirmação de presença.",
+        "description": "Assistente com IA que atende os pacientes da clínica pelo WhatsApp 24 horas, marca e remarca consultas na agenda inclusa e envia lembretes com confirmação de presença.",
         "offers": [
          {
           "@type": "Offer",
@@ -2747,7 +2885,7 @@
           "name": "O que é a RXSync?",
           "acceptedAnswer": {
            "@type": "Answer",
-           "text": "A RXSync é uma assistente virtual com inteligência artificial que atende os pacientes da clínica pelo WhatsApp, a qualquer hora. Ela responde valores, convênios e horários, marca e remarca consultas na agenda inclusa, manda lembretes com confirmação de presença e passa para a equipe quem pede uma pessoa."
+           "text": "A RXSync é uma assistente com inteligência artificial que atende os pacientes da clínica pelo WhatsApp, a qualquer hora. Ela responde valores, convênios e horários, marca e remarca consultas na agenda inclusa, manda lembretes com confirmação de presença e passa para a equipe quem pede uma pessoa."
           }
          },
          {
@@ -2776,10 +2914,10 @@
          },
          {
           "@type": "Question",
-          "name": "O paciente percebe que fala com uma assistente virtual?",
+          "name": "O paciente percebe que fala com uma inteligência artificial?",
           "acceptedAnswer": {
            "@type": "Answer",
-           "text": "Sim, de propósito: ela se apresenta como assistente virtual na primeira mensagem. O que o paciente nota, na prática, é a resposta rápida, a qualquer hora."
+           "text": "Sim, de propósito: ela avisa, na primeira mensagem, que o atendimento é automático. O que o paciente nota, na prática, é a resposta rápida, a qualquer hora."
           }
          },
          {
@@ -2915,7 +3053,7 @@
           "name": "A assistente segue as regras do CFM?",
           "acceptedAnswer": {
            "@type": "Answer",
-           "text": "Ela foi feita para elas: se apresenta na primeira resposta como a assistente virtual da clínica e, se perguntarem, diz que não é uma pessoa; cuida só do administrativo e passa para a equipe tudo o que exige o profissional. A Resolução CFM nº 2.454/2026 cita a IA de agendamento de consultas como exemplo de baixo risco (Anexo II). O que a clínica divulga continua sendo responsabilidade do médico."
+           "text": "Ela foi feita para elas: avisa na primeira resposta que é o atendimento automático da clínica e, se perguntarem, diz que não é uma pessoa; cuida só do administrativo e passa para a equipe tudo o que exige o profissional. A Resolução CFM nº 2.454/2026 cita a IA de agendamento de consultas como exemplo de baixo risco (Anexo II). O que a clínica divulga continua sendo responsabilidade do médico."
           }
          }
         ]
@@ -2924,7 +3062,7 @@
      }
     ],
     "titulos": [
-     "h1: A assistente virtual que atende o WhatsApp da sua clínica",
+     "h1: A assistente que atende o WhatsApp da sua clínica",
      "h2: Faça o papel do paciente",
      "h2: O que a assistente faz no WhatsApp",
      "h3: Responde na hora",
@@ -2986,15 +3124,15 @@
      "/assets/painel-da-clinica/hoje-pc.webp 1280x800 alt=\"Tela Hoje do painel: Precisa de você, com um pedido de pessoa, e as consultas do dia\"",
      "/assets/painel-da-clinica/agenda-pc.webp 1280x800 alt=\"Agenda do painel: as consultas do dia, de quem a assistente marcou e de quem a equipe marcou\"",
      "/assets/painel-da-clinica/pacientes-pc.webp 1280x800 alt=\"Tela Pacientes: a busca e a lista de pacientes com a próxima consulta, com os telefones escondidos\"",
-     "/assets/painel-da-clinica/resultados-pc.webp 1280x800 alt=\"Tela Resultados do painel: conversas, consultas marcadas pela assistente e pela equipe e a comparação com o período anterior\""
+     "/assets/painel-da-clinica/resultados-pc.webp 1280x800 alt=\"Tela Resultados do painel: as consultas marcadas pela assistente, as vagas repostas, as faltas e as confirmações, comparadas com o período anterior, e o gráfico por dia\""
     ]
    },
-   "pesoKB": 578.7
+   "pesoKB": 567
   },
   "material/clinica/index.html": {
    "seo": {
     "titulo": "RXSync: apresentação institucional para clínicas",
-    "descricao": "O que é a RXSync, como a assistente virtual atende os pacientes da clínica pelo WhatsApp, a agenda, o painel, a proteção de dados, a implantação e os planos.",
+    "descricao": "O que é a RXSync, como a assistente atende os pacientes da clínica pelo WhatsApp, a agenda, o painel, a proteção de dados, a implantação e os planos.",
     "canonical": null,
     "robots": "noindex, nofollow",
     "og": {
@@ -3003,18 +3141,18 @@
      "og:locale": "pt_BR",
      "og:url": "https://rxsync.com.br/material/clinica/",
      "og:title": "RXSync: apresentação institucional para clínicas",
-     "og:description": "O que é a RXSync, como a assistente virtual atende os pacientes da clínica pelo WhatsApp, a agenda, o painel, a proteção de dados, a implantação e os planos.",
+     "og:description": "O que é a RXSync, como a assistente atende os pacientes da clínica pelo WhatsApp, a agenda, o painel, a proteção de dados, a implantação e os planos.",
      "og:image": "https://rxsync.com.br/assets/og-rxsync.png",
      "og:image:width": "1200",
      "og:image:height": "630",
      "twitter:card": "summary_large_image",
      "twitter:title": "RXSync: apresentação institucional para clínicas",
-     "twitter:description": "O que é a RXSync, como a assistente virtual atende os pacientes da clínica pelo WhatsApp, a agenda, o painel, a proteção de dados, a implantação e os planos.",
+     "twitter:description": "O que é a RXSync, como a assistente atende os pacientes da clínica pelo WhatsApp, a agenda, o painel, a proteção de dados, a implantação e os planos.",
      "twitter:image": "https://rxsync.com.br/assets/og-rxsync.png"
     },
     "dados": [],
     "titulos": [
-     "h1: Assistente virtual para o atendimento administrativo de clínicas pelo WhatsApp",
+     "h1: Assistente com inteligência artificial para o atendimento administrativo de clínicas pelo WhatsApp",
      "h2: Sumário",
      "h3: Sobre este documento",
      "h2: 1A RXSync e para quem ela é",
@@ -3028,7 +3166,7 @@
      "h3: Número da clínica",
      "h3: Respostas da clínica",
      "h3: Aviso ao paciente",
-     "h2: 4A assistente virtual em detalhe",
+     "h2: 4A assistente em detalhe",
      "h3: O que ela faz",
      "h3: O que ela não faz",
      "h3: Quando chama a equipe",
@@ -3062,7 +3200,7 @@
      "h3: Desistência",
      "h2: 13Perguntas frequentes e contato",
      "h3: A secretária fica sem função?",
-     "h3: O paciente sabe que é uma assistente virtual?",
+     "h3: O paciente sabe que é uma inteligência artificial?",
      "h3: E se ela responder algo errado?",
      "h3: É preciso trocar de sistema?",
      "h3: Vocês usam a API oficial do WhatsApp?",
@@ -3077,10 +3215,10 @@
     "imagens": [
      "hoje.webp 1464x1446 alt=\"Tela Hoje do painel: o WhatsApp conectado, o bloco Precisa de você com uma paciente que pediu uma pessoa e duas consultas novas, e as consultas do dia\"",
      "agenda.webp 1464x1486 alt=\"Agenda do painel na visão da semana, com as consultas de dois médicos, as abas Consultas, Lista de espera e Documentos e o filtro por médico\"",
-     "resultados.webp 1464x1012 alt=\"Tela Resultados do painel, com os indicadores de conversas, consultas marcadas, taxa de agendamento, tempo da primeira resposta, confirmações, cancelamentos, faltas e lista de espera\""
+     "resultados.webp 1464x801 alt=\"Tela Resultados do painel, com as consultas marcadas pela assistente, as vagas repostas, a taxa de faltas e as confirmações de presença\""
     ]
    },
-   "pesoKB": 287.6
+   "pesoKB": 269.6
   },
   "onboarding.html": {
    "seo": {
@@ -3225,13 +3363,13 @@
      "/assets/painel-da-clinica/hoje-grande.webp 1840x1236 alt=\"Bloco Precisa de você em Hoje: um paciente que pediu para falar com uma pessoa, com os botões Abrir no WhatsApp e Resolvido\"",
      "/assets/painel-da-clinica/agenda-lista-grande.webp 1840x1236 alt=\"Agenda do painel em lista: as próximas consultas, com os filtros de novas, passadas, canceladas e não pagas\"",
      "/assets/painel-da-clinica/valores-grande.webp 1840x1236 alt=\"Tela Assistente, Valores, convênios e regras: os preços, as formas de pagamento e os convênios que a assistente usa nas respostas\"",
-     "/assets/painel-da-clinica/resultados-grande.webp 1840x1236 alt=\"Tela Resultados do painel: conversas, consultas marcadas pela assistente e pela equipe e a comparação com o período anterior\"",
+     "/assets/painel-da-clinica/resultados-grande.webp 1840x1236 alt=\"Tela Resultados do painel: as consultas marcadas pela assistente, as vagas repostas, as faltas e as confirmações, comparadas com o período anterior, e o gráfico por dia\"",
      "/assets/painel-da-clinica/pacientes-grande.webp 1840x1236 alt=\"Tela Pacientes: a busca e a lista de pacientes com a próxima consulta, com os telefones escondidos\"",
      "/assets/painel-da-clinica/equipe-grande.webp 1840x1236 alt=\"Tela Equipe: o dono e duas pessoas da equipe, cada uma com o próprio e-mail\"",
      "/assets/painel-da-clinica/receber-grande.webp 1840x1236 alt=\"Tela Receber dos pacientes: a escolha entre Meus links de pagamento e Asaas da clínica, o link da clínica e o link de cada tipo de consulta\""
     ]
    },
-   "pesoKB": 1182.4
+   "pesoKB": 1148.9
   },
   "painel/fonte/pagina.html": {
    "seo": {
@@ -3273,7 +3411,7 @@
      "/assets/icones/rxsync-192.png 40x40 alt=\"\""
     ]
    },
-   "pesoKB": 395.3
+   "pesoKB": 409
   },
   "precos/index.html": {
    "seo": {
@@ -3483,7 +3621,7 @@
     ],
     "imagens": []
    },
-   "pesoKB": 133.8
+   "pesoKB": 134.9
   },
   "privacidade.html": {
    "seo": {
@@ -3533,7 +3671,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 175.4
+   "pesoKB": 175.9
   },
   "termos/2026-10-v1.html": {
    "seo": {
@@ -4760,7 +4898,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 523.8
+   "pesoKB": 523.9
   },
   "teste.html": {
    "seo": {
