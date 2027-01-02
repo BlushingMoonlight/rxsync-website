@@ -362,6 +362,7 @@ for (const largura of [390, 820, 1024]) {
   await page.click('#primPainel');
   await page.locator('#btnLigarMarcacao').waitFor();
   ok(await page.locator('#hojeEstado').count() === 0 && (await page.locator('#hojeSemMarcar').textContent()).includes('Teste grátis: faltam 7 dias'), 'Hoje: um cartão só, com a marcação desligada e os dias do teste' + L);
+  ok(await page.locator('#hojeSemMarcar [data-ir="conta/assinatura"]').count() === 1, 'Hoje, marcação desligada: o dono continua com o caminho para pagar, como link' + L);
   await foto(page, 'd6-sem-marcar', largura);
   await page.click('#btnLigarMarcacao');
   await page.locator('dialog .btn.pri, .janela .btn.pri').last().click();

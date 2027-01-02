@@ -37,7 +37,8 @@ function hojeRender() {
   if (CONTA.situacao === 'em_teste' && !ligado('func_agendamento') && !pausada() && !desconectada()) blocos.push(el('div', { class: 'cartao pad bloco', id: 'hojeSemMarcar' },
     el('p', { class: 'tit-bloco' }, el('span', { class: 'ponto alerta' }), 'A assistente ainda não marca consultas'),
     el('p', { class: 'mudo', text: 'Ela responde as dúvidas e passa os pedidos de consulta para a equipe. Lance as consultas já marcadas e ligue a marcação. ' + e.t1 + '.' }),
-    el('div', { class: 'linha-botoes com-vao' }, btn('Ligar a marcação', marcacaoLigar, 'pri', null, { id: 'btnLigarMarcacao' }), btn('Abrir a agenda', () => ir('agenda'), 'sec'))));
+    el('div', { class: 'linha-botoes com-vao' }, btn('Ligar a marcação', marcacaoLigar, 'pri', null, { id: 'btnLigarMarcacao' }), btn('Abrir a agenda', () => ir('agenda'), 'sec')),
+    e.acao && e.acao[1] === 'conta/assinatura' && ehDono() ? el('button', { class: 'link', type: 'button', 'data-ir': 'conta/assinatura', text: e.acao[0] }) : null));
   else if (e.cartao && !e.zap) blocos.push(el('div', { class: 'cartao pad bloco', id: pausada() ? 'hojePausa' : 'hojeEstado' }, el('p', { class: 'tit-bloco' }, el('span', { class: 'ponto ' + e.ponto }), e.t1), el('p', { class: 'mudo', text: e.t2 }),
     e.acao && (ehDono() || e.acao[1] !== 'conta/assinatura') ? el('div', { class: 'pilha' }, btn(e.acao[0], () => ir(e.acao[1]), 'pri'),
       null) : null));
