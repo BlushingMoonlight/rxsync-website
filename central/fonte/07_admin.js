@@ -97,8 +97,8 @@ const GRUPOS_CHAVE = [
 // sabia, a janela abre de novo, uma vez, no nível dele, em vez de só mostrar "Toque em Confirmar para seguir".
 // A senha (nível 3 com a última há mais de 12 horas) é pedida pelo chamar e repetida uma vez.
 const TEXTO_CHAVE = {
-  tela_assistente: 'As perguntas e o que as telas da Central mostram vão à OpenAI, sem o "nunca" (CPF, CNPJ, senhas, chaves, dados de pacientes e o texto das conversas; e-mails e telefones mascarados). Nada muda sem o seu Confirmar.' };
-const ROTULO_CHAVE = { tela_assistente: 'dados de clientes vão à OpenAI' };
+  tela_assistente: 'As perguntas e o que as telas da Central mostram vão à Anthropic (o Claude), sem o "nunca" (CPF, CNPJ, senhas, chaves, dados de pacientes e o texto das conversas; e-mails e telefones mascarados). Nada muda sem o seu Confirmar.' };
+const ROTULO_CHAVE = { tela_assistente: 'dados de clientes vão à Anthropic' };
 async function mudarChave(chave, valor, desfazendo, pedido) {
   const nome = NOME_CHAVE[chave] || chave;
   let d = { chave, valor };

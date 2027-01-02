@@ -7,7 +7,7 @@
 // navegador). O texto da IA vira só texto (textContent), nunca HTML nem link.
 ICONES.assistente = 'M4.5 5.5h15v10h-8l-4.5 3.5v-3.5h-2.5zM9 10.5h.01M12 10.5h.01M15 10.5h.01';
 ICONES.metricas = 'M4 17a8 8 0 1 1 16 0M12 17l4-5M4 20h16';
-// O 06 faz até 4 rodadas com a OpenAI, de até 60 segundos cada (até uns 4 minutos); a página espera isso com folga.
+// O 06 faz até 4 rodadas com a IA, de até 60 segundos cada (até uns 4 minutos); a página espera isso com folga.
 const ESPERA_ASSISTENTE = 270000;
 const MSG_SEM_RESPOSTA = 'O assistente não respondeu agora. Tente de novo.';
 const ia = { aberto: false, falas: [], esperando: false, desde: 0, rascunho: '', menuAntes: null, relogio: null };
@@ -63,7 +63,7 @@ function desenharAssistente() {
     el('div', { class: 'ia-cab' }, el('span', { class: 'icone-caixa' }, icone('assistente')), el('div', { class: 'texto' }, el('h2', { text: 'Assistente' }), el('p', { class: 'mudo peq', text: 'IA da Central' })),
       el('button', { class: 'btn-ic', type: 'button', id: 'ia-nova', 'aria-label': 'Nova conversa', title: 'Nova conversa', onclick: () => { ia.falas = []; ia.rascunho = ''; desenharAssistente(); } }, icone('atualizar')),
       el('button', { class: 'btn-ic', type: 'button', 'aria-label': 'Fechar o assistente', onclick: fecharAssistente }, icone('fechar'))),
-    el('p', { class: 'ia-aviso' }, icone('cadeado', 'p'), el('span', { text: 'Usa a OpenAI. Nunca recebe CPF, CNPJ, senhas, chaves, dados de pacientes nem o texto das conversas; e-mails e telefones vão mascarados. Nada muda sem você tocar em Confirmar.' })),
+    el('p', { class: 'ia-aviso' }, icone('cadeado', 'p'), el('span', { text: 'Usa o Claude, da Anthropic. Nunca recebe CPF, CNPJ, senhas, chaves, dados de pacientes nem o texto das conversas; e-mails e telefones vão mascarados. Nada muda sem você tocar em Confirmar.' })),
     el('div', { class: 'ia-falas', id: 'ia-falas', role: 'log', 'aria-live': 'polite', 'aria-label': 'Conversa com o assistente' }),
     el('div', { class: 'ia-pensando', id: 'ia-pensando', role: 'status' }),
     form);

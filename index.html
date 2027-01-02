@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1gdM1k27xI1Siy3bNDzPXTgag+Tqg4HlXfbwaMCy+I4=' 'self' https://*.googletagmanager.com; style-src 'sha256-NvrJCninYtMELYSjDSCV2XqEAzHa9jgcM13gnbEzx4M=' 'self'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8Gr2vNk0sAUnytN5lVw22bmD0j222bWNntHHtCaMZcM=' 'self' https://*.googletagmanager.com; style-src 'sha256-NvrJCninYtMELYSjDSCV2XqEAzHa9jgcM13gnbEzx4M=' 'self'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="only light">
     <meta name="theme-color" content="#FFFFFF">
@@ -2030,7 +2030,7 @@ input[type=range] { display: block; width: 100%; height: 32px; margin: 2px 0 0; 
             var btn = el('mtBtn'), d;
             enviando = true; btn.disabled = true; btn.textContent = 'Só um instante…';
             try {
-                d = await postar('mini-teste-iniciar', { nome: nome, telefone: fone, aceite_whatsapp: true, versao_politica: '2026-12-v48', empresa_site: '',
+                d = await postar('mini-teste-iniciar', { nome: nome, telefone: fone, aceite_whatsapp: true, versao_politica: '2027-01-v49', empresa_site: '',
                     pagina: (window.rxPagina ? window.rxPagina() : location.origin + location.pathname) });
             } catch (e) { d = { mensagem: 'Sem conexão agora. Confira a internet e tente de novo.' }; }
             enviando = false; btn.disabled = false; btn.textContent = 'Continuar o teste';

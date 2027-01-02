@@ -33,7 +33,7 @@ const TIPOS = {
   whatsapp_outro_numero: 'WhatsApp com outro número', desconectar_falhou: 'WhatsApp não desconectou', dono_nao_confirmado: 'Número do dono não confirmado',
   chat_atrasado: 'Pedido do chat não chegou à Maria', aviso_maria: 'Aviso não chegou à Maria', pedido_chat: 'Pedido do chat', pedido_chat_equipe: 'Pedido do chat para a equipe',
   central_tentativa: 'Tentativa de entrar na Central', central_entrada: 'Entrada na Central', central_mudanca: 'Mudança na Central', central_erro: 'Erro na Central', aviso_teste: 'Alerta de teste',
-  ia_reserva: 'IA na reserva: sem crédito', ia_voltou: 'IA voltou ao Claude', ia_falhou: 'Falha na IA', leitura_falhou_seguidas: 'Leitura de áudios e arquivos falhou', ia_custo_mes: 'Custo da IA no mês',
+  ia_reserva: 'A IA parou', ia_voltou: 'IA voltou ao Claude', ia_falhou: 'Falha na IA', leitura_falhou_seguidas: 'Leitura de áudios e arquivos falhou', ia_custo_mes: 'Custo da IA no mês',
   aviso_suspensao_nao_saiu: 'Aviso de suspensão NÃO saiu', estorno: 'Pagamento estornado', chave_asaas_recusada: 'Asaas recusou a chave da clínica', asaas_producao: 'Asaas em produção',
   pix_fora_asaas: 'Pix fora do Asaas registrado', pix_cli904_nao_achada: 'Pix: clínica não encontrada', pix_cli904_cadastro_diferente: 'Pix: cadastro diferente', pix_cli904_sql108: 'Pix fora do Asaas não marcado',
   cli904_sql113: 'Proposta aceita não registrada', cli904_fica: 'Proposta aceita pela clínica',

@@ -50,7 +50,7 @@ async function chamada(page, chamadas, acao, desde) {
   const caixa = await painel(page).boundingBox(), cont = await page.locator('#conteudo').boundingBox();
   ok(caixa && caixa.x >= 1180 - 381 && cont && cont.x + cont.width <= caixa.x + 1, 'iPad deitado: o painel fica à direita, sem cobrir a tela');
   ok(await page.locator('#app').evaluate(e => e.classList.contains('recolhida')), 'iPad deitado: o menu recolhe com o painel aberto');
-  ok(/Usa a OpenAI\. Nunca recebe CPF, CNPJ, senhas, chaves, dados de pacientes/.test(await painel(page).locator('.ia-aviso').innerText()), 'o aviso fixo no alto do painel');
+  ok(/Usa o Claude, da Anthropic\. Nunca recebe CPF, CNPJ, senhas, chaves, dados de pacientes/.test(await painel(page).locator('.ia-aviso').innerText()), 'o aviso fixo no alto do painel');
   await perguntar(page, 'Quantas clínicas estão no ar?');
   await esperarFala(page, 2);
   const p1 = ultima(chamadas, 'assistente_perguntar');
@@ -228,7 +228,7 @@ async function chamada(page, chamadas, acao, desde) {
   ok(await page.getByRole('switch', { name: 'Métricas', exact: true }).count() === 1, 'Ajustes: a chave "Métricas" com o nome legível');
   const desde = chamadas.length;
   await sw.click(); await page.waitForSelector('#camada .janela');
-  ok(/Nível 2/.test(await page.locator('#camada .janela .nivel').innerText()) && /OpenAI/.test(await page.locator('#camada .janela').innerText()), 'Ajustes: ligar o assistente pede o nível 2, com o aviso da OpenAI');
+  ok(/Nível 2/.test(await page.locator('#camada .janela .nivel').innerText()) && /Anthropic/.test(await page.locator('#camada .janela').innerText()), 'Ajustes: ligar o assistente pede o nível 2, com o aviso da Anthropic');
   await page.click('#camada .janela button[type=submit]');
   const d = await chamada(page, chamadas, 'ligar_chave', desde);
   ok(d && d.chave === 'tela_assistente' && d.valor === 'SIM' && d.confirmacao === 'CONFIRMAR', 'Ajustes: liga com CONFIRMAR');
