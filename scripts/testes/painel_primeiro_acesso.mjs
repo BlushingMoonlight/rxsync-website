@@ -122,6 +122,7 @@ for (const largura of [390, 820, 1024]) {
   ok(await semRolarDoLado(page), '"Sobre a clínica": nada passa da largura' + L);
   await page.click('#primContinuar');
   await page.locator('#primTela h1', { hasText: 'As consultas já marcadas' }).waitFor();
+  await page.locator('#primAgendaContinuar').waitFor();   // o título já aparece no "Carregando…", antes da pergunta
   ok(op.salvar && op.salvar.some(d => d.profissionais === 'Dra. Inventada, pediatra' && d.duracao_padrao_min === '45'), 'quem atende e a duração vão ao "salvar" do 24 (DEC-395)' + L);
   ok(await page.locator('#primPassos li.agora').textContent() === 'Agenda' && await page.locator('#primTela .btn.pri').count() === 1
     && await page.locator('input[name="primAgenda"][value="lancadas"]').count() === 0, '"As consultas já marcadas": no passo Agenda, uma ação principal, sem "Já lancei" quando o painel não tem consulta' + L);
