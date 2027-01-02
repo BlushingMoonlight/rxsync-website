@@ -301,6 +301,8 @@ function agPresenca(a, valor) {
     consultaRefazer(a); agRender(); hojeRender();
   }).catch(() => rapida('Não consegui marcar.'));
 }
+// A caixa estava marcada e o servidor não pôs o aviso na fila: a equipe fica sabendo na hora (rxsync-sistema DEC-617).
+const naoAvisado = r => ' O paciente não foi avisado: ' + (((r && r.aviso_paciente) || {}).motivo || 'fale com ele pelo WhatsApp ou por telefone.');
 async function agCancelar(a) {
   const bloq = ehBloqueio(a);
   const sel = bloq ? null : el('select', { class: 'entrada', id: 'cancMotivo' }, CANC_MOTIVOS.map(([v, t]) => el('option', { value: v, text: t })));
@@ -324,7 +326,7 @@ async function agCancelar(a) {
     extra: bloq ? null : [el('label', { class: 'campo', for: 'cancMotivo' }, el('span', { class: 'rot', text: 'Motivo (opcional)' }), sel), caixaOutro, avisoBox] }))) return;
   const motivo = sel && sel.value ? { motivo: sel.value, ...(sel.value === 'outro' ? { motivo_outro: outro.value.trim().slice(0, 100) } : {}) } : {};
   if (podeAvisar() && cx.checked) motivo.avisar_paciente = true;
-  d24('agenda_cancelar', { id: a.id, ...motivo }).then(r => { rsvAviso(r, bloq ? 'Horário desbloqueado.' : 'Consulta cancelada.' + (r && r.aviso_paciente && r.aviso_paciente.agendado ? ' O paciente recebe o aviso em 1 minuto.' : '')); consultaFechar(a); agCarregar(); }).catch(() => rapida('Não consegui cancelar.'));
+  d24('agenda_cancelar', { id: a.id, ...motivo }).then(r => { rsvAviso(r, bloq ? 'Horário desbloqueado.' : 'Consulta cancelada.', '', r && r.aviso_paciente && r.aviso_paciente.agendado ? ' O paciente recebe o aviso em 1 minuto.' : motivo.avisar_paciente ? naoAvisado(r) : ''); consultaFechar(a); agCarregar(); }).catch(() => rapida('Não consegui cancelar.'));
 }
 // Desmarcar "vista" (S10): a consulta volta a aparecer como nova em Hoje e no filtro Novas; fecha a consulta, porque abrir de
 // novo marca como vista (decisão 8).
@@ -351,7 +353,7 @@ async function agExcluir(a) {
 const duracaoPadrao = () => { const v = parseInt(VAL.duracao_padrao_min, 10); return v > 0 ? v : 30; };
 function consultaNova(pre) { consultaForm(null, pre); }
 // O que o Reservio respondeu (DEC-173): "Lançada também no Reservio", "Cancele também no Reservio"… fica mais tempo na tela.
-const rsvAviso = (r, padrao, frente) => r && r.aviso_reservio ? rapida((frente || '') + r.aviso_reservio, { ms: 9000 }) : rapida((frente || '') + padrao);
+const rsvAviso = (r, padrao, frente, depois) => rapida((frente || '') + ((r && r.aviso_reservio) || padrao) + (depois || ''), (r && r.aviso_reservio) || depois ? { ms: 9000 } : undefined);
 // pre (rxsync-sistema DEC-599): o que já se sabe da consulta nova: inicio (o toque no calendário), nome e telefone (a ficha do paciente).
 function consultaForm(a, pre) {
   pre = pre || {};
