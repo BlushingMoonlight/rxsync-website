@@ -8,7 +8,7 @@ pesquisa-alvo: sistema de atendimento pelo WhatsApp para clínica
 publicado-em: 2026-12-05
 revisado-em: 2026-12-05
 rascunho: não
-relacionados: ia-whatsapp-clinica-cfm, agendamento-pelo-whatsapp, paciente-sem-resposta-whatsapp
+relacionados: comparar-secretarias-ia, ia-whatsapp-clinica-cfm, agendamento-pelo-whatsapp
 perguntas:
   - pergunta: O que conferir primeiro num sistema de atendimento pelo WhatsApp?
     resposta: Se ele se apresenta como atendimento automático, se passa a conversa para uma pessoa quando o paciente pede ou fala de urgência e se fica longe de diagnóstico e tratamento. São as regras do CFM para a IA.
