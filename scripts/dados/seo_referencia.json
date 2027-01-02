@@ -3127,7 +3127,7 @@
      "/assets/painel-da-clinica/resultados-pc.webp 1280x800 alt=\"Tela Resultados do painel: as consultas marcadas pela assistente, as vagas repostas, as faltas e as confirmações, comparadas com o período anterior, e o gráfico por dia\""
     ]
    },
-   "pesoKB": 567.2
+   "pesoKB": 565.5
   },
   "material/clinica/index.html": {
    "seo": {
@@ -3369,7 +3369,7 @@
      "/assets/painel-da-clinica/receber-grande.webp 1840x1236 alt=\"Tela Receber dos pacientes: a escolha entre Meus links de pagamento e Asaas da clínica, o link da clínica e o link de cada tipo de consulta\""
     ]
    },
-   "pesoKB": 1148.9
+   "pesoKB": 1171.8
   },
   "painel/fonte/pagina.html": {
    "seo": {
@@ -3656,7 +3656,7 @@
      "h3: 4.2. Para que a RXSync os usa",
      "h3: 4.3. O que a RXSync não faz",
      "h3: 4.4. Se você é paciente",
-     "h2: 5. Assistente virtual e inteligência artificial",
+     "h2: 5. Atendimento automático e inteligência artificial",
      "h2: 6. Com quem compartilhamos",
      "h2: 7. Transferência internacional de dados",
      "h2: 8. Por quanto tempo guardamos",
@@ -3671,7 +3671,7 @@
     "ids": [],
     "imagens": []
    },
-   "pesoKB": 175.9
+   "pesoKB": 177
   },
   "termos/2026-10-v1.html": {
    "seo": {
