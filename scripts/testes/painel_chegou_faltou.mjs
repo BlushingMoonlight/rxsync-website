@@ -3,7 +3,7 @@
 //   1. consulta que já começou: "Chegou" e "Faltou"; "Faltou" manda agenda_comparecimento com o id e o valor, mostra o
 //      selo "Faltou" e o botão para desmarcar; a consulta que ainda não começou não tem os botões;
 //   2. cancelar: o motivo é opcional; sem escolher, vai só o id (como antes); com "Outro motivo", vai o motivo e o texto;
-//      a consulta cancelada mostra o motivo;
+//      a consulta cancelada mostra o motivo; na consulta futura, a janela diz que o paciente não é avisado;
 //   3. Resultados: a taxa de faltas, com quantas consultas foram marcadas.
 // Uso (precisa do Playwright): node scripts/testes/painel_chegou_faltou.mjs
 import { abrirNavegador, servirSite } from './apoio/central_simulado.mjs';
@@ -67,6 +67,8 @@ ok(await folha.getByRole('button', { name: 'Chegou', exact: true }).count() === 
 // 2. o motivo do cancelamento
 await folha.getByRole('button', { name: 'Cancelar consulta' }).click();
 ok(await page.locator('#cancMotivo').isVisible() && !(await page.locator('#cancOutro').isVisible()), 'cancelar: "Motivo (opcional)", sem o campo do "outro"');
+// rxsync-sistema DEC-596: cancelar não manda nada ao paciente; a janela diz e traz o WhatsApp dele.
+ok((await page.locator('#confJanela').textContent()).includes('O paciente não é avisado por aqui') && await page.locator('#cancZap').getAttribute('href') === 'https://wa.me/5541988882222', 'cancelar uma consulta futura: a janela diz que o paciente não é avisado, com o "Abrir no WhatsApp" dele');
 await page.locator('#cancMotivo').selectOption('outro');
 await page.locator('#cancOutro').fill('  Viajou  ');
 await page.click('#confOk');
@@ -74,7 +76,9 @@ await page.locator('#toast', { hasText: 'Consulta cancelada' }).waitFor();
 ch = chamadas.filter(c => c.acao === 'agenda_cancelar').pop();
 ok(ch && String(ch.dados.id) === '32' && ch.dados.motivo === 'outro' && ch.dados.motivo_outro === 'Viajou', '"Outro motivo": vai o motivo e o texto');
 await cartao('Eva Agora').locator('.linha-abrir').click();
-await folha.getByRole('button', { name: 'Cancelar consulta' }).click(); await page.click('#confOk');
+await folha.getByRole('button', { name: 'Cancelar consulta' }).click();
+ok(!(await page.locator('#confJanela').textContent()).includes('não é avisado') && await page.locator('#cancZap').count() === 0, 'cancelar uma consulta que já começou: sem o aviso');
+await page.click('#confOk');
 await page.locator('#toast', { hasText: 'Consulta cancelada' }).last().waitFor();
 await page.waitForTimeout(300);
 ch = chamadas.filter(c => c.acao === 'agenda_cancelar').pop();

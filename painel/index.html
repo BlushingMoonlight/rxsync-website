@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x2fhdWEsU4c8CT0aOWpnLZFiCJFLVB5EdQjsGj0zfdI=' 'self'; style-src 'sha256-WPtq9wFZ1a2ptGPjWcH+9Rfz6FQdyQv3tsOhdTaGQ5Y=' 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io https://brasilapi.com.br; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gfX9EHS0wrZHrfhWiCEbLySj5cQiVdyAcufFWbrr550=' 'self'; style-src 'sha256-WPtq9wFZ1a2ptGPjWcH+9Rfz6FQdyQv3tsOhdTaGQ5Y=' 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://rxsync-n8nwithpostgres-a30144-187-127-49-110.sslip.io https://brasilapi.com.br; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -1475,8 +1475,11 @@ const caixaOutro=bloq?null:el('label',{class:'campo',for:'cancOutro',hidden:true
 if(sel)sel.addEventListener('change',()=>{caixaOutro.hidden=sel.value!=='outro';});
 const textos=bloq?['O horário volta a ficar livre na agenda.']:['A consulta de '+a.nome_paciente+' é cancelada e o horário vira vaga: se a lista de espera estiver ligada, a assistente oferece a vaga ao próximo da fila.'];
 if(a.no_externo&&a.externo_plataforma!=='importacao')textos.push('Essa consulta também está no '+(a.externo_plataforma==='reservio'?'Reservio':a.externo_plataforma)+': cancele lá também.');
+const avisar=!bloq&&new Date(a.inicio).getTime()>Date.now();
+if(avisar)textos.push('O paciente não é avisado por aqui: avise pelo WhatsApp ou por telefone.');
 if(!(await confirmar({titulo:bloq?'Desbloquear o horário?':'Cancelar a consulta?',texto:textos,botao:bloq?'Desbloquear':'Cancelar consulta',perigo:true,
-extra:bloq?null:[el('label',{class:'campo',for:'cancMotivo'},el('span',{class:'rot',text:'Motivo (opcional)'}),sel),caixaOutro]})))return;
+extra:bloq?null:[el('label',{class:'campo',for:'cancMotivo'},el('span',{class:'rot',text:'Motivo (opcional)'}),sel),caixaOutro,
+avisar&&pacTel(a.telefone_paciente)?el('a',{class:'btn sec plena',id:'cancZap',href:zap(a.telefone_paciente),target:'_blank',rel:'noopener'},icone('zap','p'),'Abrir no WhatsApp'):null]})))return;
 const motivo=sel&&sel.value?{motivo:sel.value,...(sel.value==='outro'?{motivo_outro:outro.value.trim().slice(0,100)}:{})}:{};
 d24('agenda_cancelar',{id:a.id,...motivo}).then(r=>{rsvAviso(r,bloq?'Horário desbloqueado.':'Consulta cancelada.');consultaFechar(a);agCarregar();}).catch(()=>rapida('Não consegui cancelar.'));
 }
