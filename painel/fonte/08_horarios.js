@@ -202,12 +202,12 @@ function tipoForm(m, t) {
   const nome = el('input', { class: 'entrada', id: 'tpNome', type: 'text', maxlength: '80', value: t ? t.nome : '' });
   const dur = el('input', { class: 'entrada', id: 'tpDur', type: 'number', min: '5', max: '480', inputmode: 'numeric', value: String(t ? t.duracao_min : duracaoPadrao()) });
   const pr = el('input', { class: 'entrada', id: 'tpRet', type: 'number', min: '1', max: '730', inputmode: 'numeric', value: t && t.prazo_retorno_dias ? String(t.prazo_retorno_dias) : '' });
-  const lk = el('input', { class: 'entrada', id: 'tpLink', type: 'url', maxlength: '500', inputmode: 'url', placeholder: 'https://...', value: t && t.link_pagamento ? t.link_pagamento : '' });
+  const lk = el('input', { class: 'entrada', id: 'tpLink', type: 'url', maxlength: '500', inputmode: 'url', placeholder: 'https://...', value: t && t.link_pagamento ? t.link_pagamento : '', disabled: !ehDono() || null });   // o link, só o dono muda (rxsync-sistema DEC-577)
   const vl = el('input', { class: 'entrada', id: 'tpValor', type: 'text', maxlength: '12', inputmode: 'decimal', placeholder: '350,00', value: t && t.valor ? String(t.valor).replace('.', ',') : '' });
   const erro = el('div', { 'aria-live': 'polite' });
   const salvar = el('button', { class: 'btn pri', type: 'button', text: 'Salvar' });
   const f = folha(t ? 'Editar tipo de consulta' : 'Novo tipo de consulta', el('div', { class: 'form' }, campo('Nome (ex.: Primeira consulta, Retorno)', nome), campo('Duração (minutos, de 5 a 480)', dur),
-    campo('Prazo de retorno (dias; vazio se não tiver retorno)', pr), campo('Link de pagamento deste tipo (opcional; vazio = o link geral da clínica)', lk), asaasLigado() ? campo('Valor deste tipo, para o Asaas (opcional; vazio = o valor padrão da clínica)', vl) : null, erro,
+    campo('Prazo de retorno (dias; vazio se não tiver retorno)', pr), campo(ehDono() ? 'Link de pagamento deste tipo (opcional; vazio = o link geral da clínica)' : 'Link de pagamento deste tipo (só o dono da conta muda)', lk), asaasLigado() ? campo('Valor deste tipo, para o Asaas (opcional; vazio = o valor padrão da clínica)', vl) : null, erro,
     t ? el('div', { class: 'perigo-zona' }, btn('Remover este tipo', () => medAcao('agenda_tipo_ativo', { id: t.id, ativo: false }, () => { f.limpar(); f.fechar(); rapida('Tipo removido.', { desfazer: () => medAcao('agenda_tipo_ativo', { id: t.id, ativo: true }) }); if (MED.redesenhar) MED.redesenhar(); }), 'perigo-sec plena')) : null),
   { pe: [btn('Cancelar', () => f.fechar(), 'sec'), salvar] });
   salvar.addEventListener('click', () => {
@@ -367,7 +367,7 @@ tela('agenda/horarios/pagamento', {
     blocoCampos(['func_pagamento_link']),
     el('h2', { class: 'tit-bloco pilha', id: 'pagEscolhaTit', text: 'Como a clínica recebe' }), el('div', { id: 'pagEscolha' }, el('div', { class: 'cartao' }, esqueleto())),
     el('div', { id: 'pagAsaas', hidden: true }, el('div', { id: 'asaasBox' }), el('div', { class: 'pilha' }, blocoCampos(['pagamento_valor_padrao']))),
-    el('div', { class: 'pilha' }, blocoCampos(['pagamento_link', 'pagamento_texto', 'pagamento_no_lembrete'])),
+    el('div', { class: 'pilha' }, blocoCampos(['pagamento_link', 'pagamento_texto', 'pagamento_no_lembrete'], { oQue: 'o link de pagamento' })),
     el('div', { id: 'pagMedResumo' })],
   entrar: () => { dependenciasAplicar(); asaasCarregar(); pagResumo(); if (!sem('medicos')) medCarregar().then(pagResumo); }
 });
