@@ -126,7 +126,7 @@
      "/assets/icones/rxsync-192.png 40x40 alt=\"\""
     ]
    },
-   "pesoKB": 446.9
+   "pesoKB": 448.3
   },
   "conectar.html": {
    "seo": {
@@ -3124,10 +3124,10 @@
      "/assets/painel-da-clinica/hoje-pc.webp 1280x800 alt=\"Tela Hoje do painel: Precisa de você, com um pedido de pessoa, e as consultas do dia\"",
      "/assets/painel-da-clinica/agenda-pc.webp 1280x800 alt=\"Agenda do painel: as consultas do dia, de quem a assistente marcou e de quem a equipe marcou\"",
      "/assets/painel-da-clinica/pacientes-pc.webp 1280x800 alt=\"Tela Pacientes: a busca e a lista de pacientes com a próxima consulta, com os telefones escondidos\"",
-     "/assets/painel-da-clinica/resultados-pc.webp 1280x800 alt=\"Tela Resultados do painel: conversas, consultas marcadas pela assistente e pela equipe e a comparação com o período anterior\""
+     "/assets/painel-da-clinica/resultados-pc.webp 1280x800 alt=\"Tela Resultados do painel: as consultas marcadas pela assistente, as vagas repostas, as faltas e as confirmações, comparadas com o período anterior, e o gráfico por dia\""
     ]
    },
-   "pesoKB": 579.3
+   "pesoKB": 566.8
   },
   "material/clinica/index.html": {
    "seo": {
@@ -3215,10 +3215,10 @@
     "imagens": [
      "hoje.webp 1464x1446 alt=\"Tela Hoje do painel: o WhatsApp conectado, o bloco Precisa de você com uma paciente que pediu uma pessoa e duas consultas novas, e as consultas do dia\"",
      "agenda.webp 1464x1486 alt=\"Agenda do painel na visão da semana, com as consultas de dois médicos, as abas Consultas, Lista de espera e Documentos e o filtro por médico\"",
-     "resultados.webp 1464x1012 alt=\"Tela Resultados do painel, com os indicadores de conversas, consultas marcadas, taxa de agendamento, tempo da primeira resposta, confirmações, cancelamentos, faltas e lista de espera\""
+     "resultados.webp 1464x801 alt=\"Tela Resultados do painel, com as consultas marcadas pela assistente, as vagas repostas, a taxa de faltas e as confirmações de presença\""
     ]
    },
-   "pesoKB": 289.4
+   "pesoKB": 269.6
   },
   "onboarding.html": {
    "seo": {
@@ -3363,13 +3363,13 @@
      "/assets/painel-da-clinica/hoje-grande.webp 1840x1236 alt=\"Bloco Precisa de você em Hoje: um paciente que pediu para falar com uma pessoa, com os botões Abrir no WhatsApp e Resolvido\"",
      "/assets/painel-da-clinica/agenda-lista-grande.webp 1840x1236 alt=\"Agenda do painel em lista: as próximas consultas, com os filtros de novas, passadas, canceladas e não pagas\"",
      "/assets/painel-da-clinica/valores-grande.webp 1840x1236 alt=\"Tela Assistente, Valores, convênios e regras: os preços, as formas de pagamento e os convênios que a assistente usa nas respostas\"",
-     "/assets/painel-da-clinica/resultados-grande.webp 1840x1236 alt=\"Tela Resultados do painel: conversas, consultas marcadas pela assistente e pela equipe e a comparação com o período anterior\"",
+     "/assets/painel-da-clinica/resultados-grande.webp 1840x1236 alt=\"Tela Resultados do painel: as consultas marcadas pela assistente, as vagas repostas, as faltas e as confirmações, comparadas com o período anterior, e o gráfico por dia\"",
      "/assets/painel-da-clinica/pacientes-grande.webp 1840x1236 alt=\"Tela Pacientes: a busca e a lista de pacientes com a próxima consulta, com os telefones escondidos\"",
      "/assets/painel-da-clinica/equipe-grande.webp 1840x1236 alt=\"Tela Equipe: o dono e duas pessoas da equipe, cada uma com o próprio e-mail\"",
      "/assets/painel-da-clinica/receber-grande.webp 1840x1236 alt=\"Tela Receber dos pacientes: a escolha entre Meus links de pagamento e Asaas da clínica, o link da clínica e o link de cada tipo de consulta\""
     ]
    },
-   "pesoKB": 1184.1
+   "pesoKB": 1149
   },
   "painel/fonte/pagina.html": {
    "seo": {
@@ -3411,7 +3411,7 @@
      "/assets/icones/rxsync-192.png 40x40 alt=\"\""
     ]
    },
-   "pesoKB": 398.3
+   "pesoKB": 409
   },
   "precos/index.html": {
    "seo": {

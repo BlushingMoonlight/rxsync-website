@@ -139,6 +139,7 @@ body.teclado .acao-fixa { display: none; }
 .controles .cresce { flex: 1 1 auto; min-width: 0; }
 .filtros { display: flex; gap: var(--e-2); overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
 .filtros::-webkit-scrollbar { display: none; }
+.filtros.livres { flex-wrap: wrap; margin: var(--e-1) 0 0; }
 .filtros button { flex: none; min-height: var(--alvo); padding: 0 var(--e-3); border-radius: var(--r-botao); border: 1px solid var(--borda-campo); background: var(--superficie); color: var(--texto); font-weight: 500; cursor: pointer; white-space: nowrap; }
 .filtros button[aria-pressed="true"] { background: var(--primaria-suave); border-color: var(--primaria); color: var(--primaria); font-weight: 600; }
 
@@ -173,6 +174,9 @@ button.linha:active, a.linha:active { background: var(--superficie-2); }
 /* linha de consulta: a área que abre a consulta é um botão; o selo "Paga" fica fora dele (botão dentro de botão não vale) */
 .linha .linha-abrir { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--e-3); min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .linha > .etq { flex: none; }
+/* a presença na linha da consulta (rxsync-sistema DEC-597): no celular, embaixo do nome; nas telas largas, ao lado */
+.linha.com-acoes { flex-wrap: wrap; row-gap: var(--e-2); } .linha.com-acoes > .linha-botoes > .btn { white-space: nowrap; }
+@media (max-width: 767px) { .linha.com-acoes > .linha-botoes { flex: 1 0 100%; } }
 /* o selo "Paga / Não paga" é botão: 44 px para o dedo, 28 px no desenho */
 .linha > button.etq { position: relative; isolation: isolate; min-height: var(--alvo); padding: 0 10px; border: 0; background: none; cursor: pointer; }
 .linha > button.etq::before { content: ''; position: absolute; inset: 8px 0; z-index: -1; border-radius: var(--r-marcar); background: var(--superficie-2); }
@@ -265,6 +269,8 @@ textarea.entrada { resize: vertical; min-height: 88px; line-height: var(--l-corp
 .passos-ini #appCartao { margin-top: var(--e-2); }
 .numeros { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--e-3); }
 #hojeNumeros .numeros { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+#resRespostas { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+@media (min-width: 500px) and (max-width: 1199px) { #resRespostas { grid-template-columns: 1fr 1fr; } #resRespostas > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
 .indicador { padding: var(--e-4); background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-cartao); }
 .indicador .rot { font-size: var(--t-2); line-height: var(--l-2); color: var(--texto-2); }
 .indicador .val { font-size: var(--t-numero); line-height: var(--l-numero); letter-spacing: var(--ls-titulo); font-weight: 600; margin-top: 2px; white-space: nowrap; }
@@ -570,7 +576,7 @@ li { text-wrap: pretty; }
 .acoes-rapidas .btn { flex: 1 1 auto; white-space: nowrap; }
 #hojeData::first-letter { text-transform: uppercase; }
 /* os números em duas colunas: o último, quando sobra sozinho, ocupa a linha toda */
-@media (max-width: 499px) { .numeros, #hojeNumeros .numeros { grid-template-columns: 1fr 1fr; } .numeros > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (max-width: 499px) { .numeros, #hojeNumeros .numeros, #resRespostas { grid-template-columns: 1fr 1fr; } .numeros > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
 @media (min-width: 1024px) and (max-width: 1439px) { #hojeNumeros .numeros { grid-template-columns: 1fr 1fr; } #hojeNumeros .numeros > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
 #hojeAmanha:empty { display: none; }
 .tres-col:has(> :nth-child(2):last-child) { grid-template-columns: 96px minmax(0, 1fr); }
@@ -641,6 +647,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; } legend { padding: 0
 .mais-sobre > summary::after { content: ""; width: 6px; height: 6px; margin-top: -3px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); }
 .mais-sobre[open] > summary::after { transform: rotate(-135deg); margin-top: 3px; }
 .mais-sobre > .dica:first-of-type { margin-top: 0; }
+.dobra { border-top: 1px solid var(--borda); margin: 0; } .dobra > summary { width: 100%; justify-content: space-between; min-height: 52px; font-size: var(--t-corpo); font-weight: 600; color: var(--texto); } .dobra > :last-child { margin-bottom: var(--e-5); }
 #primTela:focus-visible { outline: none; }
 /* Três ações no celular: a primeira na linha dela, as outras duas lado a lado */
 @media (max-width: 479px) { .acoes-rapidas .btn:first-child:nth-last-child(3) { flex-basis: 100%; } }
