@@ -99,7 +99,7 @@ Pergunte em que agenda a assistente marca: na que a clínica usa hoje ou numa pr
 - **A clínica quer testar sem cartão e sem contrato longo.** O plano mensal não tem fidelidade.
 
 :::na-rxsync
-A assistente atende no número da clínica, marca na agenda do painel e manda os lembretes. Ela se apresenta como assistente virtual, não responde sobre sintomas, remédios ou exames e passa a conversa para a equipe quando o paciente pede uma pessoa ou fala de urgência. Os planos estão na página de [preços](/precos/).
+A assistente atende no número da clínica, marca na agenda do painel e manda os lembretes. Ela não responde sobre sintomas, remédios ou exames e passa a conversa para a equipe quando o paciente pede uma pessoa ou fala de urgência. Os planos estão na página de [preços](/precos/).
 :::
 
 :::perguntas
