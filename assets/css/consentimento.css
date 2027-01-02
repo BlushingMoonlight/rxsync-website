@@ -24,3 +24,9 @@
   .rxc-acoes{margin-top:8px}
   body:has(.rxc-aviso){padding-bottom:104px}
 }
+/* em criar a conta (body[data-aviso-no-fim], rxsync-sistema DEC-621), no celular e no iPad em pé, o aviso fica no fim da página, e não
+   por cima: ele cobria a caixa de aceite e o botão do formulário. Sem escolha, nada é medido */
+@media (max-width:1023px){
+  body[data-aviso-no-fim] .rxc-aviso{position:static;width:auto;max-width:480px;margin:var(--e-5) var(--e-4)}
+  body[data-aviso-no-fim]:has(.rxc-aviso){padding-bottom:0}
+}
